@@ -137,12 +137,22 @@
     },
     {
       "id": "item-11",
-      "name": "Mint Mojito Fizz",
+      "name": "VegeTable Sandwiches",
       "description": "Fresh lemon, crushed mint leaves, and chilled sparkling fizz.",
-      "price": 129,
-      "category": "Drinks",
+      "price": 59,
+      "category": "Sandwiches",
+      "image": "images/images (14).jpeg",
       "tag": "FEEL-GOOD SIP",
       "badge": "Super fresh",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-12",
+      "name": "Cheese VegeTable Sandwiches",
+      "price": 79,
+      "category": "Sandwiches",
+      "image": "images/images (15).jpeg",
       "veg": true,
       "available": true
     }
