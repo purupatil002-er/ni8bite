@@ -153,6 +153,7 @@
       "price": 79,
       "category": "Sandwiches",
       "image": "images/images (15).jpeg",
+      "tag": " Balaji Wafers ",
       "veg": true,
       "available": true
     },
@@ -162,6 +163,7 @@
       "price": 5,
       "category": "Snacks",
       "image": "images/images (24).jpeg",
+      "tag": " Balaji Wafers ",
       "veg": true,
       "available": true
     },
@@ -171,6 +173,7 @@
       "price": 5,
       "category": "Snacks",
       "image": "images/images (23).jpeg",
+      "tag": " Balaji Wafers ",
       "veg": true,
       "available": true
     },
@@ -180,6 +183,7 @@
       "price": 5,
       "category": "Snacks",
       "image": "images/images (22).jpeg",
+      "tag": " Balaji Wafers ",
       "veg": true,
       "available": true
     },
@@ -189,6 +193,7 @@
       "price": 5,
       "category": "Snacks",
       "image": "images/images (21).jpeg",
+      "tag": " Balaji Wafers ",
       "veg": true,
       "available": true
     },
@@ -198,6 +203,7 @@
       "price": 5,
       "category": "Snacks",
       "image": "images/images (20).jpeg",
+      "tag": " Balaji Wafers ",
       "veg": true,
       "available": true
     },
@@ -207,6 +213,7 @@
       "price": 5,
       "category": "Snacks",
       "image": "images/images (19).jpeg",
+      "tag": " Balaji Wafers ",
       "veg": true,
       "available": true
     },
@@ -216,6 +223,7 @@
       "price": 5,
       "category": "Snacks",
       "image": "images/images (18).jpeg",
+      "tag": " Balaji Wafers ",
       "veg": true,
       "available": true
     },
@@ -225,6 +233,7 @@
       "price": 3,
       "category": "Snacks",
       "image": "images/images (17).jpeg",
+      "tag": " Balaji Wafers ",
       "veg": true,
       "available": true
     },
@@ -234,6 +243,7 @@
       "price": 10,
       "category": "Snacks",
       "image": "images/download (1).jpeg",
+      "tag": " Balaji Wafers ",
       "veg": true,
       "available": true
     },
@@ -243,6 +253,7 @@
       "price": 10,
       "category": "Snacks",
       "image": "images/download.jpeg",
+      "tag": " Balaji Wafers ",
       "veg": true,
       "available": true
     }
