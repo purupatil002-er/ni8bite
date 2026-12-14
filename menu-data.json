@@ -161,6 +161,7 @@
       "name": "Crunchem Masala Masti",
       "price": 5,
       "category": "Snacks",
+      "image": "images/images (24).jpeg",
       "veg": true,
       "available": true
     },
@@ -169,6 +170,7 @@
       "name": "Crunchem Tomato Twist ",
       "price": 5,
       "category": "Snacks",
+      "image": "images/images (23).jpeg",
       "veg": true,
       "available": true
     },
@@ -177,6 +179,7 @@
       "name": "Crunchem Chaat Chaska",
       "price": 5,
       "category": "Snacks",
+      "image": "images/images (22).jpeg",
       "veg": true,
       "available": true
     },
@@ -185,6 +188,7 @@
       "name": "Chataka Pataka Tangy Tomato",
       "price": 5,
       "category": "Snacks",
+      "image": "images/images (21).jpeg",
       "veg": true,
       "available": true
     },
@@ -193,6 +197,7 @@
       "name": "Chataka Pataka Masala Masti",
       "price": 5,
       "category": "Snacks",
+      "image": "images/images (20).jpeg",
       "veg": true,
       "available": true
     },
@@ -201,6 +206,7 @@
       "name": "Wheels Masala",
       "price": 5,
       "category": "Snacks",
+      "image": "images/images (19).jpeg",
       "veg": true,
       "available": true
     },
@@ -209,6 +215,7 @@
       "name": "Aaloo Sev",
       "price": 5,
       "category": "Snacks",
+      "image": "images/images (18).jpeg",
       "veg": true,
       "available": true
     },
@@ -217,6 +224,7 @@
       "name": "Punjabi Tadka ",
       "price": 3,
       "category": "Snacks",
+      "image": "images/images (17).jpeg",
       "veg": true,
       "available": true
     },
@@ -225,6 +233,7 @@
       "name": "Crunchex Chilli Tadka",
       "price": 10,
       "category": "Snacks",
+      "image": "images/download (1).jpeg",
       "veg": true,
       "available": true
     },
@@ -233,6 +242,7 @@
       "name": "Rumbles Pudina Twist",
       "price": 10,
       "category": "Snacks",
+      "image": "images/download.jpeg",
       "veg": true,
       "available": true
     }
