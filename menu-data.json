@@ -137,11 +137,11 @@
     },
     {
       "id": "item-11",
-      "name": "VegeTable Sandwiches",
+      "name": "VegeTable Sandwich",
       "description": "Fresh lemon, crushed mint leaves, and chilled sparkling fizz.",
       "price": 59,
       "category": "Sandwiches",
-      "image": "images/images (14).jpeg",
+      "image": "images/images (16).jpeg",
       "tag": "FEEL-GOOD SIP",
       "badge": "Super fresh",
       "veg": true,
@@ -149,10 +149,90 @@
     },
     {
       "id": "item-12",
-      "name": "Cheese VegeTable Sandwiches",
+      "name": "Cheese VegeTable Sandwich",
       "price": 79,
       "category": "Sandwiches",
       "image": "images/images (15).jpeg",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-13",
+      "name": "Crunchem Masala Masti",
+      "price": 5,
+      "category": "Snacks",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-14",
+      "name": "Crunchem Tomato Twist ",
+      "price": 5,
+      "category": "Snacks",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-15",
+      "name": "Crunchem Chaat Chaska",
+      "price": 5,
+      "category": "Snacks",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-16",
+      "name": "Chataka Pataka Tangy Tomato",
+      "price": 5,
+      "category": "Snacks",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-17",
+      "name": "Chataka Pataka Masala Masti",
+      "price": 5,
+      "category": "Snacks",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-18",
+      "name": "Wheels Masala",
+      "price": 5,
+      "category": "Snacks",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-19",
+      "name": "Aaloo Sev",
+      "price": 5,
+      "category": "Snacks",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-20",
+      "name": "Punjabi Tadka ",
+      "price": 3,
+      "category": "Snacks",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-21",
+      "name": "Crunchex Chilli Tadka",
+      "price": 10,
+      "category": "Snacks",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-22",
+      "name": "Rumbles Pudina Twist",
+      "price": 10,
+      "category": "Snacks",
       "veg": true,
       "available": true
     }
