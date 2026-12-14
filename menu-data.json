@@ -8,11 +8,11 @@
     "menuNote": "Late-night delivery straight to your hostel gate or block. Prices shown in ₹."
   },
   "categories": [
-    "Bites",
-    "Burgers",
-    "Pizza",
-    "Drinks",
-    "Desserts"
+    "Maggiess",
+    "Friess",
+    "Sandwichess",
+    "Snackss",
+    "Drinkss"
   ],
   "items": [
     {
@@ -20,7 +20,6 @@
       "name": "Loaded Peri-Peri Fries",
       "description": "Crispy golden fries tossed in fiery peri-peri with cheesy hostel-special dip.",
       "price": 169,
-      "category": "Bites",
       "tag": "ALL-NIGHTER FUEL",
       "badge": "Crispy & spicy",
       "veg": true,
