@@ -4,7 +4,7 @@
     "tagline": "LATE NIGHT HOSTEL DELIVERY",
     "currency": "₹",
     "whatsappNumber": "917821020514",
-    "heroImage": "images/images.jpeg",
+    "heroImage": "images/maggie.jpeg",
     "menuNote": "Late-night delivery straight to your hostel gate or block. Prices shown in ₹."
   },
   "categories": [
@@ -20,6 +20,7 @@
       "name": "Classic Maggie ",
       "description": "Crispy golden fries tossed in fiery peri-peri with cheesy hostel-special dip.",
       "price": 29,
+      "image": "images/images1.jpeg",
       "tag": "ALL-NIGHTER FUEL",
       "veg": true,
       "available": true
