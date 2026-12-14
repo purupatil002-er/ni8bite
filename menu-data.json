@@ -8,21 +8,22 @@
     "menuNote": "Late-night delivery straight to your hostel gate or block. Prices shown in ₹."
   },
   "categories": [
-    "Maggiess",
-    "Friess",
-    "Sandwichess",
-    "Snackss",
-    "Drinkss",
+    "Maggies",
+    "Fries",
+    "Sandwiches",
+    "Snacks",
+    "Drinks"
   ],
   "items": [
     {
       "id": "item-01",
-      "name": "Classic Maggie ",
+      "name": "Classic Maggie",
       "description": "Crispy golden fries tossed in fiery peri-peri with cheesy hostel-special dip.",
       "price": 29,
       "category": "Maggies",
       "image": "images/images1.jpeg",
       "tag": "ALL-NIGHTER FUEL",
+      "badge": "Ready in 2 minutes",
       "veg": true,
       "available": true
     },
@@ -91,7 +92,7 @@
       "name": "Classic Fries",
       "description": "Rich tomato sauce, stretchy mozzarella, and oregano baked on a crisp crust.",
       "price": 59,
-      "category": "Friess",
+      "category": "Fries",
       "image": "images/images (6).jpeg",
       "tag": "SQUAD PICK",
       "badge": "Simply salted",
@@ -103,7 +104,7 @@
       "name": "Peri Peri Fries",
       "description": "Spicy chicken chunks, bell peppers, red paprika, and hot molten mozzarella.",
       "price": 69,
-      "category": "Friess",
+      "category": "Fries",
       "image": "images/e4278618-7ecd-4e14-8fa4-b99547bf5d06_e07ccb52-0693-44cf-852f-79a481c531f3.avif",
       "tag": "WAKE-UP SPICE",
       "badge": "For spice lovers",
@@ -116,6 +117,7 @@
       "description": "Strong double-shot espresso blended with chilled milk and rich cocoa.",
       "price": 169,
       "category": "Drinks",
+      "image": "",
       "tag": "STUDY BOOSTER",
       "badge": "High caffeine",
       "veg": true,
@@ -127,6 +129,7 @@
       "description": "Sweet mango punch with zesty lime and fizzy soda.",
       "price": 149,
       "category": "Drinks",
+      "image": "",
       "tag": "REFRESHING",
       "badge": "Cool & fruity",
       "veg": true,
@@ -138,19 +141,9 @@
       "description": "Fresh lemon, crushed mint leaves, and chilled sparkling fizz.",
       "price": 129,
       "category": "Drinks",
+      "image": "",
       "tag": "FEEL-GOOD SIP",
       "badge": "Super fresh",
-      "veg": true,
-      "available": true
-    },
-    {
-      "id": "item-12",
-      "name": "Hot Choco Lava Cake",
-      "description": "Warm dark chocolate cake with a molten gooey centre for post-exam therapy.",
-      "price": 189,
-      "category": "Desserts",
-      "tag": "3 AM CRAVING",
-      "badge": "Served warm",
       "veg": true,
       "available": true
     }
