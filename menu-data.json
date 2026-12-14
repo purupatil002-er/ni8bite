@@ -256,6 +256,24 @@
       "tag": " Balaji Wafers ",
       "veg": true,
       "available": true
+    },
+    {
+      "id": "item-23",
+      "name": "Hot Coffee",
+      "price": 25,
+      "category": "Drinks",
+      "image": "images/images (25).jpeg",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-24",
+      "name": "Bournvita (Hot)",
+      "price": 40,
+      "category": "Drinks",
+      "image": "images/images (26).jpeg",
+      "veg": true,
+      "available": true
     }
   ]
 }
