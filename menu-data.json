@@ -280,6 +280,18 @@
       "available": true
     },
     {
+      "id": "item-25",
+      "name": "Chai",
+      "description": "Freshly brewed Indian chai with aromatic tea leaves, milk and sugar.\t\t",
+      "price": 12,
+      "category": "Drinks",
+      "image": "images/images (28).jpeg",
+      "tag": "CHAI CLASSIC",
+      "badge": "Everyday favourite",
+      "veg": true,
+      "available": true
+    },
+    {
       "id": "item-23",
       "name": "Hot Coffee",
       "description": "Freshly prepared hot coffee to keep your study sessions going.\t\t",
@@ -300,18 +312,6 @@
       "image": "images/images (26).jpeg",
       "tag": "COMFORT IN A CUP",
       "badge": "Chocolate goodness",
-      "veg": true,
-      "available": true
-    },
-    {
-      "id": "item-25",
-      "name": "Chai",
-      "description": "Freshly brewed Indian chai with aromatic tea leaves, milk and sugar.\t\t",
-      "price": 12,
-      "category": "Drinks",
-      "image": "images/images (28).jpeg",
-      "tag": "CHAI CLASSIC",
-      "badge": "Everyday favourite",
       "veg": true,
       "available": true
     }
