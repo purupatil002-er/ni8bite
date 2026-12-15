@@ -232,11 +232,10 @@ textarea:focus-visible {
   padding: 0 5px;
   place-items: center;
   border-radius: 999px;
-  color: var(--white);
-  background: var(--red);
+  color: var(--ink);
+  background: var(--orange);
   font-size: 11px;
   font-weight: 800;
-  background-color: var(--orange);
 }
 
 /* Hero */
@@ -978,41 +977,11 @@ textarea:focus-visible {
   padding-block: 28px;
 }
 
-.footer-qr {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.footer-qr p {
+.footer-tagline {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
-}
-
-.qr-button {
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  gap: 8px;
-  padding: 0 14px;
-  border: 1px solid rgba(255, 216, 77, 0.4);
-  border-radius: 999px;
-  color: var(--yellow);
-  background: transparent;
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 700;
-  transition: color 180ms ease, background 180ms ease;
-}
-
-.qr-button:hover {
-  color: var(--ink);
-  background: var(--yellow);
-}
-
-.qr-button span {
-  font-size: 17px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .footer-bottom {
@@ -1586,7 +1555,7 @@ textarea:focus-visible {
   color: var(--yellow);
 }
 
-/* Track + QR dialogs */
+/* Track dialog */
 
 .qr-dialog {
   width: min(440px, calc(100% - 28px));
@@ -1693,111 +1662,6 @@ textarea:focus-visible {
 
 .track-lookup-form .place-btn {
   margin-top: 4px;
-}
-
-.qr-tabs {
-  display: flex;
-  gap: 6px;
-  margin: 14px 0 16px;
-  padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--ink);
-}
-
-.qr-tabs button {
-  flex: 1;
-  min-height: 34px;
-  border: 0;
-  border-radius: 999px;
-  color: #b9b4aa;
-  background: transparent;
-  cursor: pointer;
-  font-size: 11.5px;
-  font-weight: 700;
-}
-
-.qr-tabs button.is-active {
-  color: var(--ink);
-  background: var(--yellow);
-}
-
-.qr-table-field {
-  margin-bottom: 14px;
-}
-
-.qr-table-field label {
-  display: block;
-  margin-bottom: 7px;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.qr-table-field input {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  outline: 0;
-  color: var(--cream);
-  background: var(--ink);
-  font-family: inherit;
-  font-size: 13px;
-  text-align: center;
-}
-
-.qr-table-field input:focus {
-  border-color: rgba(255, 216, 77, 0.65);
-}
-
-.qr-frame {
-  display: grid;
-  width: 220px;
-  max-width: 100%;
-  aspect-ratio: 1;
-  margin: 22px auto 16px;
-  padding: 10px;
-  place-items: center;
-  border-radius: 18px;
-  background: #fff;
-}
-
-.qr-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.qr-target {
-  display: block;
-  overflow-wrap: anywhere;
-  margin: 0 auto 15px;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.5;
-}
-
-.qr-image-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 42px;
-  padding: 0 16px;
-  border-radius: 999px;
-  color: var(--ink);
-  background: var(--yellow);
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.qr-note {
-  margin: 15px 0 0;
-  color: #8f8b82;
-  font-size: 10px;
-  line-height: 1.6;
 }
 
 /* Toast */
@@ -2012,18 +1876,14 @@ textarea:focus-visible {
     gap: 0;
   }
 
-  .footer-main,
-  .footer-qr {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
   .footer-main {
-    gap: 22px;
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
   }
 
-  .footer-qr {
-    gap: 10px;
+  .footer-tagline {
+    text-align: center;
   }
 
   .footer-bottom {
