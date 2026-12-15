@@ -165,7 +165,7 @@
       <div class="about-card">
         <span class="about-card__icon" aria-hidden="true">🌙</span>
         <p class="eyebrow">How Ni8Bite works</p>
-        <h3>Scan. Order.<br>Track on WhatsApp.</h3>
+        <h3>Order. Track.<br>Paid via WhatsApp.</h3>
         <p>
           Enter your hostel block &amp; phone number at checkout. We’ll send your
           digital bill and live tracking link straight to WhatsApp and call you
@@ -189,7 +189,7 @@
           <small>LATE NIGHT HOSTEL DELIVERY</small>
         </span>
       </a>
-      
+      <p class="footer-tagline">Open all night for hostel students.</p>
     </div>
     <div class="shell footer-bottom">
       <span>© <span id="year">2025</span> Ni8Bite — Fueling late-night students</span>
@@ -242,36 +242,6 @@
       </form>
     </div>
   </dialog>
-
-  <!-- QR Generator Dialog -->
-  <dialog class="qr-dialog" id="qrDialog" aria-labelledby="qrTitle">
-    <div class="qr-dialog__content">
-      <button class="qr-close" id="qrClose" type="button" aria-label="Close QR window">×</button>
-      <p class="eyebrow">Ni8Bite QR codes</p>
-      <h2 id="qrTitle">Print &amp; share.</h2>
-      <p class="qr-description">
-        Hostel QR for notice boards, canteens, and WhatsApp groups. Kitchen QR for the chef &amp; delivery team.
-      </p>
-      <div class="qr-tabs" role="tablist">
-        <button type="button" data-qr="hostel" class="is-active" role="tab">Hostel Menu QR</button>
-        <button type="button" data-qr="kitchen" role="tab">Kitchen / Dispatch QR</button>
-      </div>
-      <div class="qr-table-field" id="qrHostelField">
-        <label for="qrHostelInput">Default hostel / block name (optional)</label>
-        <input id="qrHostelInput" type="text" maxlength="40" placeholder="e.g. Boys Hostel B">
-      </div>
-      <div class="qr-frame">
-        <img id="qrImage" src="" alt="QR code for Ni8Bite">
-      </div>
-      <code class="qr-target" id="qrTarget"></code>
-      <a class="qr-image-link" id="qrImageLink" href="#" target="_blank" rel="noopener noreferrer">
-        Open QR image to save or print ↗
-      </a>
-      <p class="qr-note">
-        Students scan the Hostel QR to order from their rooms. Your chef scans the Kitchen QR to receive orders and send WhatsApp bills.
-      </p>
-    </div>
-  </dialog> 
 
   <div class="toast" id="toast" role="status"></div>
 
@@ -613,7 +583,7 @@
     }
 
     /* ---------- Cart UI ---------- */
-    function updateDeliverySummary() {
+    function updateMinOrderHint() {
       const { count, total } = cartTotals();
       const blocked = total < MIN_ORDER_AMOUNT;
 
@@ -630,7 +600,6 @@
         warnEl.textContent = `Minimum order value is ${money(MIN_ORDER_AMOUNT)}. Add ${money(MIN_ORDER_AMOUNT - total)} more.`;
       }
 
-      // Keep the sticky order bar honest too
       if (count > 0) {
         if (blocked) {
           $("cartBarTotal").textContent = money(total);
@@ -1078,7 +1047,6 @@
 
     $("cartFoot").addEventListener("click", (event) => {
       if (event.target.closest("#placeBtn")) placeOrder();
-      if (event.target.closest(".change-qty")) return;
     });
 
     filterList.addEventListener("click", (event) => {
@@ -1132,61 +1100,6 @@
       if (event.key === "Escape" && cartDrawer.classList.contains("show")) closeCart();
     });
 
-    /* ---------- QR ---------- */
-    const qrDialog = $("qrDialog");
-    const qrImage = $("qrImage");
-    const qrTarget = $("qrTarget");
-    const qrImageLink = $("qrImageLink");
-    let qrMode = "hostel";
-
-    function buildQrTarget() {
-      const base = new URL(window.location.href);
-      base.search = "";
-      base.hash = "";
-      if (qrMode === "kitchen") return new URL("kitchen.html", base).href;
-      const hostel = ($("qrHostelInput").value || "").trim();
-      if (hostel) base.searchParams.set("hostel", hostel);
-      return base.href;
-    }
-
-    function refreshQr() {
-      const target = buildQrTarget();
-      const service = new URL("https://api.qrserver.com/v1/create-qr-code/");
-      service.searchParams.set("size", "400x400");
-      service.searchParams.set("margin", "14");
-      service.searchParams.set("data", target);
-      qrImage.src = service.toString();
-      qrImageLink.href = service.toString();
-      qrTarget.textContent = target;
-    }
-
-    $("qrOpen").addEventListener("click", () => {
-      qrMode = "hostel";
-      document.querySelectorAll(".qr-tabs button").forEach((button) => {
-        button.classList.toggle("is-active", button.dataset.qr === "hostel");
-      });
-      $("qrHostelField").hidden = false;
-      refreshQr();
-      qrDialog.showModal();
-    });
-
-    document.querySelectorAll(".qr-tabs button").forEach((button) => {
-      button.addEventListener("click", () => {
-        qrMode = button.dataset.qr;
-        document.querySelectorAll(".qr-tabs button").forEach((entry) => {
-          entry.classList.toggle("is-active", entry === button);
-        });
-        $("qrHostelField").hidden = qrMode !== "hostel";
-        refreshQr();
-      });
-    });
-
-    $("qrHostelInput").addEventListener("input", refreshQr);
-    $("qrClose").addEventListener("click", () => qrDialog.close());
-    qrDialog.addEventListener("click", (event) => {
-      if (event.target === qrDialog) qrDialog.close();
-    });
-
     /* ---------- Boot ---------- */
     $("year").textContent = new Date().getFullYear();
 
@@ -1208,6 +1121,7 @@
       renderCards();
       updateMenu();
       renderCartUI();
+      updateMinOrderHint();
 
       if (orderParam) {
         const opened = await openOrderTrackerById(orderParam);
