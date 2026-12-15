@@ -280,6 +280,17 @@
       "available": true
     },
     {
+      "id": "item-23",
+      "name": "Masala Sev Murmura",
+      "price": 5,
+      "category": "Snacks",
+      "image": "images/images (29).jpeg",
+      "tag": "MASALA SPICY",
+      "badge": "Some Spicy",
+      "veg": true,
+      "available": true
+    },
+    {
       "id": "item-25",
       "name": "Chai",
       "description": "Freshly brewed Indian chai with aromatic tea leaves, milk and sugar.\t\t",
