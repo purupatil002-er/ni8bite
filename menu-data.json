@@ -292,6 +292,16 @@
       "available": true
     },
     {
+      "id": "item-24",
+      "name": "Sev Murmura",
+      "description": "Classic Sev With Crispy Serving",
+      "price": 5,
+      "category": "Snacks",
+      "image": "images/images (30).jpeg",
+      "veg": true,
+      "available": true
+    },
+    {
       "id": "item-25",
       "name": "Chai",
       "description": "Freshly brewed Indian chai with aromatic tea leaves, milk and sugar.\t\t",
