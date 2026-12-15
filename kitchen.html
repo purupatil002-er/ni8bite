@@ -5,15 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#10100f">
-  <title>NightBite — Kitchen &amp; Dispatch</title>
-
+  <title>Ni8Bite — Kitchen &amp; Dispatch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-
   <style>
     :root {
       color-scheme: dark;
@@ -32,17 +30,15 @@
     }
     button, a { font: inherit; color: inherit; text-decoration: none; }
     h1, h2, h3 { font-family: "Outfit", sans-serif; }
-
     /* Gate */
     .gate { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; }
-    .gate-card { width: min(360px, 100%); padding: 32px 26px; border: 1px solid var(--border); border-radius: 24px; background: var(--panel); text-align: center; }
-    .gate-mark { display: grid; width: 54px; height: 54px; margin: 0 auto 16px; place-items: center; border-radius: 16px; background: var(--yellow); color: var(--ink); font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 800; transform: rotate(-5deg); }
+    .gate-card { width: min(370px, 100%); padding: 32px 26px; border: 1px solid var(--border); border-radius: 24px; background: var(--panel); text-align: center; }
+    .gate-mark { display: grid; width: 54px; height: 54px; margin: 0 auto 16px; place-items: center; border-radius: 16px; background: var(--yellow); color: var(--ink); font-family: "Outfit", sans-serif; font-size: 23px; font-weight: 800; transform: rotate(-5deg); }
     .gate-card h1 { margin: 0; font-size: 22px; }
     .gate-card p { margin: 8px 0 18px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
     .gate-card input { width: 100%; margin-bottom: 10px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; outline: 0; background: var(--ink); color: var(--cream); text-align: center; font-size: 14px; }
     .gate-card input:focus { border-color: rgba(255,216,77,.6); }
     .gate-err { color: var(--red); font-size: 11.5px; margin: 0 0 10px; }
-
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; background: transparent; cursor: pointer; font-size: 12px; font-weight: 700; transition: all .15s ease; }
     .btn:hover { border-color: rgba(255,216,77,.55); color: var(--yellow); }
     .btn-primary { border-color: transparent; background: linear-gradient(110deg, var(--yellow), var(--orange)); color: var(--ink); }
@@ -53,27 +49,23 @@
     .btn-green:hover { border-color: var(--green); color: var(--green); background: rgba(134,216,154,.1); }
     .btn-red { border-color: rgba(255,120,95,.4); color: var(--red); }
     .btn-red:hover { border-color: var(--red); color: var(--red); background: rgba(255,120,95,.08); }
-
     /* Shell */
     .shell { max-width: 1120px; margin: 0 auto; padding: 0 18px 60px; }
     .topbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border); background: rgba(16,16,15,.94); backdrop-filter: blur(14px); }
     .brand { display: flex; align-items: center; gap: 10px; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 15px; }
     .brand em { color: var(--yellow); font-style: normal; }
-    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: var(--yellow); color: var(--ink); font-size: 21px; transform: rotate(-5deg); }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: var(--yellow); color: var(--ink); font-size: 18px; transform: rotate(-5deg); }
     .live { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: var(--panel-2); color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
     .live::before { width: 7px; height: 7px; border-radius: 50%; background: var(--green); content: ""; box-shadow: 0 0 10px var(--green); animation: blink 2s infinite; }
     .live.off::before { background: var(--red); box-shadow: 0 0 10px var(--red); animation: none; }
     @keyframes blink { 50% { opacity: .35; } }
-
     .tabs { display: flex; gap: 7px; margin: 18px 0 20px; overflow-x: auto; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tabs button { flex: 0 0 auto; min-height: 38px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: #c6c1b8; cursor: pointer; font-size: 12.5px; font-weight: 600; }
     .tabs button b { margin-left: 7px; padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,.08); font-size: 11px; }
     .tabs button.is-active { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
     .tabs button.is-active b { background: rgba(0,0,0,.16); }
-
     .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-
     .order {
       display: flex; flex-direction: column; padding: 16px;
       border: 1px solid var(--border); border-radius: 18px; background: var(--panel);
@@ -84,7 +76,6 @@
     .order-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 11px; border-bottom: 1px solid var(--border); }
     .order-id { display: block; color: var(--yellow); font-family: "Outfit", sans-serif; font-size: 19px; letter-spacing: .03em; }
     .order-time { color: var(--muted); font-size: 11px; }
-
     .student-box {
       display: grid; gap: 5px; margin-top: 11px; padding: 10px 12px;
       border-radius: 12px; background: var(--panel-2); font-size: 12px;
@@ -93,7 +84,6 @@
     .student-box span { color: var(--muted); }
     .student-contacts { display: flex; gap: 7px; margin-top: 6px; }
     .student-contacts a { flex: 1; }
-
     .order-items { margin: 12px 0; padding: 0; list-style: none; }
     .order-items li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 13px; }
     .order-items li span { color: var(--cream); }
@@ -105,40 +95,34 @@
     .order-total strong { color: var(--yellow); font-family: "Outfit", sans-serif; font-size: 16px; }
     .order-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .order-actions .btn { flex: 1; min-width: 120px; }
-
     .empty-board { grid-column: 1 / -1; padding: 50px 20px; border: 1px dashed var(--border); border-radius: 18px; color: var(--muted); text-align: center; font-size: 13px; line-height: 1.8; }
     .empty-board strong { display: block; margin-bottom: 5px; color: var(--cream); font-size: 15px; }
-
     .warning { margin: 14px 0 0; padding: 12px 15px; border: 1px solid rgba(255,120,95,.35); border-radius: 14px; background: rgba(255,120,95,.08); color: #f0cdc6; font-size: 12px; line-height: 1.7; }
-
     @media (max-width: 640px) {
       .board { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
   <!-- Passcode gate -->
   <div class="gate" id="gate">
     <form class="gate-card" id="gateForm">
-      <span class="gate-mark" aria-hidden="true">N</span>
-      <h1>NightBite Kitchen &amp; Dispatch</h1>
+      <span class="gate-mark" aria-hidden="true">N8</span>
+      <h1>Ni8Bite Kitchen &amp; Dispatch</h1>
       <p>Enter the kitchen passcode to manage live hostel orders.</p>
       <input type="password" id="gateInput" placeholder="Passcode" autocomplete="current-password" required>
       <p class="gate-err" id="gateError" hidden>Wrong passcode. Try again.</p>
       <button class="btn btn-primary btn-block" type="submit">Open dispatch board</button>
     </form>
   </div>
-
   <!-- Kitchen board -->
   <div id="app" hidden>
     <div class="shell">
       <header class="topbar">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true">N</span>
-          <span>NightBite <em>Kitchen &amp; Dispatch</em></span>
+          <span class="brand-mark" aria-hidden="true">N8</span>
+          <span>Ni8Bite <em>Kitchen &amp; Dispatch</em></span>
         </div>
-
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <span class="live" id="liveDot">Live</span>
           <button class="btn btn-sm" id="soundBtn" type="button">🔔 Enable alerts</button>
@@ -146,30 +130,25 @@
           <button class="btn btn-sm btn-red" id="logoutBtn" type="button">Exit</button>
         </div>
       </header>
-
       <div class="warning" id="setupWarning" hidden>
         Firebase isn't connected yet. Add your keys to <code>firebase-config.js</code> so student orders reach this screen.
       </div>
-
       <nav class="tabs" id="tabs" aria-label="Order status">
         <button type="button" data-tab="confirmed" class="is-active">Confirmed <b id="cConfirmed">0</b></button>
         <button type="button" data-tab="preparing">Preparing <b id="cPrep">0</b></button>
         <button type="button" data-tab="out_for_delivery">Out for Delivery <b id="cOut">0</b></button>
         <button type="button" data-tab="delivered">Delivered <b id="cDone">0</b></button>
       </nav>
-
       <section class="board" id="board"></section>
     </div>
   </div>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
     import { firebaseConfig, CAFE_ID } from "./firebase-config.js";
 
     const PASSCODE = "chef2024";          // ← change this passcode if you like
-    const AUTH_KEY = "nightbiteKitchenAuth";
-
+    const AUTH_KEY = "ni8biteKitchenAuth";
     const $ = (id) => document.getElementById(id);
 
     let db = null;
@@ -226,9 +205,8 @@
       const itemsText = (order.items || [])
         .map((item) => `• ${item.qty}x ${item.name} — ${symbol}${item.price * item.qty}`)
         .join("\n");
-
       return [
-        `🌙 *NIGHTBITE — ORDER UPDATE & ONLINE BILL*`,
+        `🌙 *NI8BITE — ORDER UPDATE & ONLINE BILL*`,
         `━━━━━━━━━━━━━━━━━━`,
         `*Order ID:* ${order.orderId}`,
         `*Current Status:* ${statusLabel(order.status)}`,
@@ -246,7 +224,6 @@
     }
 
     /* ---------- Auth gate ---------- */
-
     function unlock() {
       $("gate").hidden = true;
       $("app").hidden = false;
@@ -272,7 +249,6 @@
     });
 
     /* ---------- Sound ---------- */
-
     function unlockAudio() {
       try {
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
@@ -295,7 +271,6 @@
       soundOn = true;
       $("soundBtn").textContent = "🔔 Alerts on";
       $("soundBtn").classList.add("btn-green");
-
       if ("Notification" in window && Notification.permission === "default") {
         try { await Notification.requestPermission(); } catch (error) { /* ignore */ }
       }
@@ -323,14 +298,13 @@
     let titleTimer = null;
     function flashTitle() {
       if (!document.hidden) return;
-      const original = "NightBite — Kitchen & Dispatch";
+      const original = "Ni8Bite — Kitchen & Dispatch";
       let flip = false;
       clearInterval(titleTimer);
       titleTimer = setInterval(() => {
         document.title = flip ? original : "🔔 NEW HOSTEL ORDER";
         flip = !flip;
       }, 900);
-
       window.addEventListener("focus", () => {
         clearInterval(titleTimer);
         document.title = original;
@@ -338,7 +312,6 @@
     }
 
     /* ---------- Data ---------- */
-
     const configured =
       firebaseConfig &&
       firebaseConfig.databaseURL &&
@@ -353,7 +326,6 @@
         render();
         return;
       }
-
       try {
         db = getDatabase(initializeApp(firebaseConfig));
         fbReady = true;
@@ -380,20 +352,18 @@
           if ("Notification" in window && Notification.permission === "granted") {
             try {
               const first = orders[fresh[0]] || {};
-              new Notification("New NightBite Hostel Order", {
+              new Notification("New Ni8Bite Hostel Order", {
                 body: `${fresh[0]} · ${first.customerName || "Student"} · ${first.address || ""}`
               });
             } catch (error) { /* ignore */ }
           }
         }
-
         initialised = true;
         render();
       });
     }
 
     /* ---------- Rendering ---------- */
-
     function timeAgo(ts) {
       const seconds = Math.max(0, Math.floor((Date.now() - ts) / 1000));
       if (seconds < 60) return "just now";
@@ -404,13 +374,12 @@
     }
 
     function money(amount, currency) {
-      return (currency || "₹") + Number(amount).toLocaleString("en-IN");
+      return (currency || "₹") + Number(amount || 0).toLocaleString("en-IN");
     }
 
     function statusButtons(order) {
       const id = esc(order.orderId);
       const s = normalizeStatus(order.status);
-
       switch (s) {
         case "confirmed":
           return `
@@ -429,7 +398,6 @@
 
     function render() {
       const list = Object.values(orders);
-
       $("cConfirmed").textContent = list.filter((o) => normalizeStatus(o.status) === "confirmed").length;
       $("cPrep").textContent = list.filter((o) => normalizeStatus(o.status) === "preparing").length;
       $("cOut").textContent = list.filter((o) => normalizeStatus(o.status) === "out_for_delivery").length;
@@ -446,7 +414,6 @@
           out_for_delivery: ["No riders out right now", "Tap “Out for Delivery” when the order leaves for the hostel."],
           delivered: ["No delivered orders yet", "Completed hostel deliveries are saved here."]
         }[activeTab];
-
         $("board").innerHTML = `<div class="empty-board"><strong>${messages[0]}</strong>${messages[1]}</div>`;
         return;
       }
@@ -468,7 +435,6 @@
               </div>
               <span class="live" style="animation:none;">${esc(statusLabel(s))}</span>
             </div>
-
             <div class="student-box">
               <div><span>Student:</span> <strong>${esc(order.customerName || "Hostel Student")}</strong></div>
               <div><span>Phone:</span> <strong>${esc(order.phone || "—")}</strong></div>
@@ -480,7 +446,6 @@
                 </a>
               </div>
             </div>
-
             <ul class="order-items">
               ${(order.items || []).map((item) => `
                 <li>
@@ -488,14 +453,11 @@
                   <b>${money(item.price * item.qty, order.currency)}</b>
                 </li>`).join("")}
             </ul>
-
             ${order.note ? `<p class="order-note">📝 ${esc(order.note)}</p>` : ""}
-
             <div class="order-total">
               <span>Total Bill</span>
               <strong>${money(order.total, order.currency)}</strong>
             </div>
-
             <div class="order-actions">${statusButtons(order)}</div>
           </article>`;
       }).join("");
@@ -514,11 +476,9 @@
     $("board").addEventListener("click", async (event) => {
       const button = event.target.closest("[data-act]");
       if (!button || !fbReady) return;
-
       const { act, id } = button.dataset;
       button.disabled = true;
       button.textContent = "Updating…";
-
       try {
         await update(ref(db, `orders/${CAFE_ID}/${id}`), { status: act });
       } catch (error) {
