@@ -1,977 +1,627 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NI8BITE — Midnight Kitchen (10 PM to 3 AM) | Students &amp; Night Shifts</title>
-  <meta name="description" content="Fresh Maggi, fries, sandwiches, snacks, drinks and combos delivered between 10 PM and 3 AM. Minimum order ₹50, QR ordering and WhatsApp order updates." />
-  <link rel="stylesheet" href="./styles.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
-</head>
-<body>
-  <!-- Utility bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <span id="kitchenStatusText"><span class="live-dot"></span>Checking midnight kitchen hours…</span>
-      <span>Hostels · PGs · Hospitals · Night offices &nbsp;/&nbsp; Minimum order ₹50</span>
-    </div>
-  </div>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10100f">
+  <meta
+    name="description"
+    content="Explore the Cafe Zorko digital menu — fresh bites, bold flavours, and good vibes."
+  >
 
-  <!-- Header -->
+  <title>Cafe Zorko | Fresh Bites, Bold Vibes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
   <header class="site-header">
-    <div class="container nav-row">
-      <a href="#top" class="logo" aria-label="NI8BITE home">
-        <span class="logo-mark" aria-hidden="true"></span>
-        <span class="logo-text">
-          <span class="logo-name">NI<span class="text-chilli">8</span>BITE</span>
-          <span class="logo-sub">Midnight Kitchen</span>
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="Cafe Zorko home">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <span class="brand-text">
+          <strong>CAFE <span>ZORKO</span></strong>
+          <small>FRESH BITES. BOLD VIBES.</small>
         </span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#moods">Recommendations</a>
+
+      <nav class="main-nav" aria-label="Main navigation">
         <a href="#menu">Menu</a>
-        <a href="#qr">QR Ordering</a>
-        <a href="#whatsapp">WhatsApp Status</a>
-        <a href="./kitchen.html" style="color: var(--haldi);">Kitchen Board →</a>
+        <a href="#about">About</a>
       </nav>
-      <div class="nav-actions">
-        <a id="headerWaBtn" class="btn btn-ghost" target="_blank" rel="noreferrer">WhatsApp</a>
-        <button id="openBasketBtn" class="btn btn-red" type="button">
-          Basket <span id="basketBadge" class="badge-count" hidden>0</span>
-        </button>
-      </div>
+
+      <a class="header-cta" href="#menu">
+        View menu <span aria-hidden="true">↘</span>
+      </a>
     </div>
-    <div id="refBanner" class="ref-banner" hidden></div>
   </header>
 
-  <!-- Hero -->
-  <section id="top" class="hero stars">
-    <div class="container hero-grid">
-      <div>
-        <span class="hero-pill"><strong>Tonight</strong> 10:00 PM — 3:00 AM · Every night</span>
-        <h1>Good food for the <span class="serif-accent text-haldi">hours</span> nobody else serves.</h1>
-        <p class="hero-copy">
-          NI8BITE is a midnight kitchen for students finishing one more chapter and people carrying the night shift.
-          Fresh Maggi, peri peri fries, grilled sandwiches, momos and kadak chai — delivered hot to your hostel gate,
-          PG or workplace in about 30 minutes.
+  <main>
+    <section class="hero shell" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Good mood, served daily</p>
+
+        <h1>
+          Come hungry.<br>
+          <span>Leave happy.</span>
+        </h1>
+
+        <p class="hero-description">
+          Comfort-food favourites, little pick-me-ups, and bold flavours
+          worth coming back for. Welcome to Cafe Zorko.
         </p>
-        <div class="hero-cta">
-          <a href="#menu" class="btn btn-red btn-lg">Explore tonight's menu →</a>
-          <a href="#qr" class="btn btn-ghost btn-lg">Scan &amp; order</a>
+
+        <div class="hero-actions">
+          <a class="button-primary" href="#menu">
+            Explore the menu <span aria-hidden="true">↘</span>
+          </a>
+
+          <div class="service-note">
+            <span class="service-dot" aria-hidden="true"></span>
+            <span>Dine-in <i>•</i> takeaway <i>•</i> good vibes</span>
+          </div>
         </div>
-        <div id="preorderNotice" class="preorder-note" hidden></div>
+
+        <p class="hero-footnote">
+          <span aria-hidden="true">✦</span>
+          Big flavour, no boring bites.
+        </p>
       </div>
 
       <div class="hero-visual">
-        <div class="hero-arch">
-          <img src="https://images.pexels.com/photos/39999747/pexels-photo-39999747.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Steaming spicy Maggi noodles bowl in midnight lighting" />
-          <div class="hero-overlay-card">
-            <div>
-              <small style="color: var(--haldi); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; font-size: 10px;">Tonight's No. 1</small>
-              <div style="font-family: var(--font-display); font-size: 18px; font-weight: 600; margin-top: 2px;">2 AM Masala Maggi <span class="text-haldi">₹70</span></div>
+        <div class="hero-orbit" aria-hidden="true"></div>
+
+        <div class="hero-photo-wrap">
+          <img
+            class="hero-photo"
+            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=1100&amp;q=85"
+            alt="A Cafe Zorko-style burger with fresh toppings"
+          >
+        </div>
+
+        <div class="hero-sticker" aria-hidden="true">
+          <span>GOOD</span>
+          <strong>FOOD</strong>
+          <span>GOOD MOOD</span>
+        </div>
+
+        <div class="hero-label" aria-hidden="true">
+          <span>THE</span>
+          <strong>ZORKO</strong>
+          <span>FAVOURITE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefit-strip" aria-label="Cafe highlights">
+      <div class="shell benefit-grid">
+        <div class="benefit-item">
+          <span class="benefit-symbol" aria-hidden="true">✦</span>
+          <span>Big, bold flavours</span>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-symbol" aria-hidden="true">✳</span>
+          <span>Made for good company</span>
+        </div>
+        <div class="benefit-item">
+          <span class="benefit-symbol" aria-hidden="true">↗</span>
+          <span>Something for every craving</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section shell" id="menu">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The Cafe Zorko menu</p>
+          <h2>Good things <span>are cooking.</span></h2>
+          <p class="section-intro">
+            Take a look around and find your next favourite.
+          </p>
+        </div>
+
+        <label class="search-box">
+          <span class="sr-only">Search the menu</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.3"></circle>
+            <path d="m15.5 15.5 4.2 4.2"></path>
+          </svg>
+          <input
+            id="menuSearch"
+            type="search"
+            placeholder="Search the menu"
+            autocomplete="off"
+          >
+        </label>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-list" role="group" aria-label="Filter menu by category">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="bites" aria-pressed="false">Bites</button>
+          <button class="filter-btn" type="button" data-filter="burgers" aria-pressed="false">Burgers</button>
+          <button class="filter-btn" type="button" data-filter="pizza" aria-pressed="false">Pizza</button>
+          <button class="filter-btn" type="button" data-filter="drinks" aria-pressed="false">Drinks</button>
+          <button class="filter-btn" type="button" data-filter="desserts" aria-pressed="false">Desserts</button>
+        </div>
+
+        <p class="result-count" id="resultCount" aria-live="polite">12 dishes</p>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <article class="menu-card" data-category="bites">
+          <div class="menu-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Golden fries served with seasoning"
+              loading="lazy"
+            >
+            <span class="dish-tag">CROWD PLEASER</span>
+          </div>
+          <div class="menu-card__body">
+            <div class="menu-card__top">
+              <div>
+                <h3>Loaded Peri-Peri Fries</h3>
+                <p>Golden fries, peri-peri seasoning, and our house dip.</p>
+              </div>
+              <strong class="menu-price">₹169</strong>
             </div>
-            <button id="heroAddBtn" class="btn btn-cream" type="button">Add +</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="container">
-      <dl class="hero-stats">
-        <div class="hero-stat"><dt>10 PM–3 AM</dt><dd>Five hours, every night</dd></div>
-        <div class="hero-stat"><dt>≈30 min</dt><dd>Stove to hostel gate</dd></div>
-        <div class="hero-stat"><dt>₹50</dt><dd>Minimum order — honestly</dd></div>
-        <div class="hero-stat"><dt>₹199+</dt><dd>Free delivery threshold</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- Marquee -->
-  <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Masala Maggi</span><span>•</span><span>Peri Peri Fries</span><span>•</span><span>Chilli Cheese Toast</span><span>•</span>
-      <span>Steamed Momos</span><span>•</span><span>Kadak Chai</span><span>•</span><span>Cold Coffee</span><span>•</span>
-      <span>Minimum Order ₹50</span><span>•</span><span>Open 10 PM to 3 AM</span><span>•</span>
-      <span>Masala Maggi</span><span>•</span><span>Peri Peri Fries</span><span>•</span><span>Chilli Cheese Toast</span><span>•</span>
-      <span>Steamed Momos</span><span>•</span><span>Kadak Chai</span><span>•</span><span>Cold Coffee</span><span>•</span>
-      <span>Minimum Order ₹50</span><span>•</span><span>Open 10 PM to 3 AM</span>
-    </div>
-  </div>
-
-  <!-- Mood Recommendations -->
-  <section id="moods" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Kitchen recommendations</p>
-          <h2 class="section-title">Tell us what kind of <span class="serif-accent text-olive">night</span> it is.</h2>
-        </div>
-        <p class="section-sub">Exam tomorrow, night-shift break, hostel room party or just a little hungry — pick the mood and add the complete fix in one tap.</p>
-      </div>
-      <div id="moodTabs" class="mood-tabs"></div>
-      <div id="moodPanel" class="surface mood-panel"></div>
-    </div>
-  </section>
-
-  <!-- Menu -->
-  <section id="menu" class="section section-coal">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">The midnight menu · 26 items</p>
-          <h2 class="section-title">Cooked to order. <span class="serif-accent text-haldi">Priced for real life.</span></h2>
-        </div>
-        <div style="width: 100%; max-width: 360px;">
-          <input id="searchInput" class="field" type="search" placeholder="Search Maggi, fries, sandwiches, chai…" aria-label="Search menu" />
-        </div>
-      </div>
-
-      <div class="menu-toolbar">
-        <div id="categoryPills" class="cat-pills"></div>
-        <div class="menu-controls">
-          <button id="vegOnlyBtn" class="cat-pill" type="button">Veg only: Off</button>
-          <select id="sortSelect" class="field" style="width: auto;" aria-label="Sort menu">
-            <option value="popular">Most ordered tonight</option>
-            <option value="fast">Fastest first</option>
-            <option value="low">Price: low to high</option>
-            <option value="high">Price: high to low</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="menuGrid" class="menu-grid"></div>
-    </div>
-  </section>
-
-  <!-- QR Ordering -->
-  <section id="qr" class="section section-sand">
-    <div class="container qr-grid">
-      <div>
-        <p class="eyebrow light">QR ordering · no app</p>
-        <h2 class="section-title">A menu on every <span class="serif-accent" style="color: var(--chilli-dark);">hostel wall.</span></h2>
-        <p class="section-sub" style="margin-top: 18px;">
-          Print these QR posters for hostels, libraries, PGs and night offices. Every scan carries its poster location to the kitchen board automatically.
-        </p>
-        <div id="qrPlaceBtns" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;"></div>
-        <p id="qrWhereText" style="margin-top: 14px; font-size: 13.5px; font-weight: 700; color: rgba(16,19,14,0.68);"></p>
-        <button class="btn btn-red" style="margin-top: 22px;" type="button" onclick="window.print()">Print QR Poster</button>
-      </div>
-
-      <div id="qr-poster" class="qr-poster">
-        <div class="qr-poster-top stars">
-          <div style="font-family: var(--font-display); font-size: 24px; font-weight: 700;">NI<span class="text-chilli">8</span>BITE</div>
-          <p style="margin: 20px 0 6px; font-family: var(--font-display); font-size: 36px; line-height: 1; font-weight: 600;">Hungry at <span class="serif-accent text-haldi">2 AM?</span></p>
-          <p style="margin: 0; font-size: 13px; color: rgba(199,205,183,0.72);">Maggi · Fries · Sandwiches · Snacks · Chai</p>
-        </div>
-        <div class="qr-poster-bottom">
-          <div class="qr-box"><div id="posterQrCanvas"></div></div>
-          <p style="margin: 16px 0 4px; font-family: var(--font-display); font-size: 20px; font-weight: 700;">Scan to Order</p>
-          <p id="posterSub" style="margin: 0; font-size: 12.5px; font-weight: 600; color: rgba(16,19,14,0.62);"></p>
-          <div style="display: flex; justify-content: center; gap: 8px; margin-top: 16px; font-size: 10.5px; font-weight: 800;">
-            <span style="background: var(--chilli); color: #fff; padding: 5px 11px; border-radius: 999px;">10 PM–3 AM</span>
-            <span style="background: var(--haldi); color: var(--midnight); padding: 5px 11px; border-radius: 999px;">MIN ₹50</span>
-            <span style="background: var(--olive-deep); color: var(--cream); padding: 5px 11px; border-radius: 999px;">≈30 MIN</span>
-          </div>
-        </div>
-      </div>
-
-      <div style="display: grid; gap: 14px;">
-        <div class="qr-side-card">
-          <div class="qr-box" style="padding: 8px;"><div id="waQrCanvas"></div></div>
-          <div>
-            <h3 style="margin: 0; font-family: var(--font-display); font-size: 18px;">Order on WhatsApp</h3>
-            <p style="margin: 6px 0 0; font-size: 13px; color: rgba(16,19,14,0.66);">Scan to open a pre-typed chat with the NI8BITE kitchen.</p>
-          </div>
-        </div>
-        <div class="qr-side-card">
-          <div class="qr-box" style="padding: 8px;"><div id="trackQrCanvas"></div></div>
-          <div>
-            <h3 style="margin: 0; font-family: var(--font-display); font-size: 18px;">Live Order Status</h3>
-            <p style="margin: 6px 0 0; font-size: 13px; color: rgba(16,19,14,0.66);">Scan and enter your NI8 order code to track stove to gate.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WhatsApp & Order Tracking -->
-  <section id="whatsapp" class="section stars">
-    <div class="container split-2">
-      <div>
-        <p class="eyebrow">WhatsApp order status</p>
-        <h2 class="section-title">You study. <span class="serif-accent text-olive">We keep you posted.</span></h2>
-        <p class="section-sub" style="margin-top: 18px; max-width: 520px;">
-          Place an order once, send your bill to our kitchen on WhatsApp, and receive updates when your order moves to
-          <strong style="color: var(--cream);">In preparation</strong>, <strong style="color: var(--cream);">Out for delivery</strong> and <strong style="color: var(--cream);">Delivered</strong>.
-        </p>
-
-        <form id="trackForm" class="surface" style="margin-top: 28px; padding: 22px;">
-          <label class="label-sm" for="trackInput">Track an order live</label>
-          <div style="display: flex; gap: 10px;">
-            <input id="trackInput" class="field" placeholder="Enter order code (e.g. NI8-2417)" style="text-transform: uppercase;" />
-            <button class="btn btn-cream" type="submit">Track</button>
-          </div>
-          <div id="trackResult" style="margin-top: 16px;"></div>
-        </form>
-      </div>
-
-      <div class="phone-mock">
-        <div class="phone-screen">
-          <div class="phone-head">
-            <span class="logo-mark" style="width: 36px; height: 36px;"></span>
-            <div>
-              <strong style="display: block; font-size: 14px;">NI8BITE Kitchen</strong>
-              <small style="color: var(--olive-soft);">online · 10:00 PM to 3:00 AM</small>
+            <div class="menu-card__bottom">
+              <span class="food-type"><span class="food-mark food-mark--veg"></span> Veg</span>
+              <span class="card-extra">Crispy &amp; spicy</span>
             </div>
           </div>
-          <div class="chat-feed stars">
-            <div class="bubble-out">Hi NI8BITE! Placed order <strong>NI8-2417</strong> — Exam Night Combo + 2 chai. Hostel Block C, Room 204.</div>
-            <div class="bubble-in"><strong>Order NI8-2417 · In preparation</strong><br />Your Maggi is on the stove. Chai goes on last so it arrives hot.</div>
-            <div class="bubble-in"><strong>Order NI8-2417 · Out for delivery</strong><br />Rider Ravi has left the kitchen. He'll call you at the hostel gate in ~10 min.</div>
-            <div class="bubble-in"><strong>Delivered.</strong> Eat hot — all the best for tomorrow's paper!</div>
+        </article>
+
+        <article class="menu-card" data-category="bites">
+          <div class="menu-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Crispy golden chicken bites"
+              loading="lazy"
+            >
+            <span class="dish-tag">CRUNCHY PICK</span>
           </div>
+          <div class="menu-card__body">
+            <div class="menu-card__top">
+              <div>
+                <h3>Crispy Chicken Bites</h3>
+                <p>Juicy chicken bites with a cool, creamy dip.</p>
+              </div>
+              <strong class="menu-price">₹219</strong>
+            </div>
+            <div class="menu-card__bottom">
+              <span class="food-type"><span class="food-mark food-mark--nonveg"></span> Non-veg</span>
+              <span class="card-extra">Made for sharing</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="bites">
+          <div class="menu-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Freshly prepared paneer wrap"
+              loading="lazy"
+            >
+            <span class="dish-tag">FRESH FAVOURITE</span>
+          </div>
+          <div class="menu-card__body">
+            <div class="menu-card__top">
+              <div>
+                <h3>Paneer Tikka Wrap</h3>
+                <p>Spiced paneer, crunchy vegetables, and mint chutney.</p>
+              </div>
+              <strong class="menu-price">₹229</strong>
+            </div>
+            <div class="menu-card__bottom">
+              <span class="food-type"><span class="food-mark food-mark--veg"></span> Veg</span>
+              <span class="card-extra">A satisfying bite</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="burgers">
+          <div class="menu-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="A stacked burger with cheese and fresh toppings"
+              loading="lazy"
+            >
+            <span class="dish-tag">ZORKO SIGNATURE</span>
+          </div>
+          <div class="menu-card__body">
+            <div class="menu-card__top">
+              <div>
+                <h3>Zorko Crunch Burger</h3>
+                <p>Crispy veggie patty, melty cheese, and Zorko sauce.</p>
+              </div>
+              <strong class="menu-price">₹249</strong>
+            </div>
+            <div class="menu-card__bottom">
+              <span class="food-type"><span class="food-mark food-mark--veg"></span> Veg</span>
+              <span class="card-extra">House favourite</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="burgers">
+          <div class="menu-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Smoky chicken burger with lettuce and sauce"
+              loading="lazy"
+            >
+            <span class="dish-tag">BESTSELLER</span>
+          </div>
+          <div class="menu-card__body">
+            <div class="menu-card__top">
+              <div>
+                <h3>Smoky BBQ Chicken Burger</h3>
+                <p>Grilled chicken, smoky BBQ sauce, and crisp lettuce.</p>
+              </div>
+              <strong class="menu-price">₹299</strong>
+            </div>
+            <div class="menu-card__bottom">
+              <span class="food-type"><span class="food-mark food-mark--nonveg"></span> Non-veg</span>
+              <span class="card-extra">Smoky &amp; savoury</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="burgers">
+          <div class="menu-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Cheeseburger with a toasted bun"
+              loading="lazy"
+            >
+            <span class="dish-tag">CHEESY FAVOURITE</span>
+          </div>
+          <div class="menu-card__body">
+            <div class="menu-card__top">
+              <div>
+                <h3>Double Cheese Veg Burger</h3>
+                <p>Spiced veggie patty, double cheese, and tangy mayo.</p>
+              </div>
+              <strong class="menu-price">₹279</strong>
+            </div>
+            <div class="menu-card__bottom">
+              <span class="food-type"><span class="food-mark food-mark--veg"></span> Veg</span>
+              <span class="card-extra">Extra cheesy</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="pizza">
+          <div class="menu-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Classic pizza topped with tomato and cheese"
+              loading="lazy"
+            >
+            <span class="dish-tag">A CLASSIC</span>
+          </div>
+          <div class="menu-card__body">
+            <div class="menu-card__top">
+              <div>
+                <h3>Margherita Melt</h3>
+                <p>Tomato, mozzarella, and basil on a crisp base.</p>
+              </div>
+              <strong class="menu-price">₹299</strong>
+            </div>
+            <div class="menu-card__bottom">
+              <span class="food-type"><span class="food-mark food-mark--veg"></span> Veg</span>
+              <span class="card-extra">Simple &amp; lovely</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="pizza">
+          <div class="menu-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Freshly baked pizza with colourful toppings"
+              loading="lazy"
+            >
+            <span class="dish-tag">A LITTLE HEAT</span>
+          </div>
+          <div class="menu-card__body">
+            <div class="menu-card__top">
+              <div>
+                <h3>Firecracker Chicken Pizza</h3>
+                <p>Smoky chicken, peppers, chilli, and mozzarella.</p>
+              </div>
+              <strong class="menu-price">₹379</strong>
+            </div>
+            <div class="menu-card__bottom">
+              <span class="food-type"><span class="food-mark food-mark--nonveg"></span> Non-veg</span>
+              <span class="card-extra">For spice lovers</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="drinks">
+          <div class="menu-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Chilled iced coffee in a glass"
+              loading="lazy"
+            >
+            <span class="dish-tag">CHILLED PICK</span>
+          </div>
+          <div class="menu-card__body">
+            <div class="menu-card__top">
+              <div>
+                <h3>Iced Cafe Latte</h3>
+                <p>Espresso and chilled milk, poured over ice.</p>
+              </div>
+              <strong class="menu-price">₹169</strong>
+            </div>
+            <div class="menu-card__bottom">
+              <span class="food-type"><span class="food-mark food-mark--veg"></span> Veg</span>
+              <span class="card-extra">Coffee break ready</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="drinks">
+          <div class="menu-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Bright, refreshing fruit drink"
+              loading="lazy"
+            >
+            <span class="dish-tag">FRUITY FAVOURITE</span>
+          </div>
+          <div class="menu-card__body">
+            <div class="menu-card__top">
+              <div>
+                <h3>Mango Sunshine Cooler</h3>
+                <p>Ripe mango, citrus, and a little sparkle.</p>
+              </div>
+              <strong class="menu-price">₹149</strong>
+            </div>
+            <div class="menu-card__bottom">
+              <span class="food-type"><span class="food-mark food-mark--veg"></span> Veg</span>
+              <span class="card-extra">Cool &amp; fruity</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="drinks">
+          <div class="menu-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd47?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Fresh lemonade with citrus and mint"
+              loading="lazy"
+            >
+            <span class="dish-tag">FEEL-GOOD SIP</span>
+          </div>
+          <div class="menu-card__body">
+            <div class="menu-card__top">
+              <div>
+                <h3>Classic Lemonade</h3>
+                <p>Fresh lemon, mint, and just-right sweetness.</p>
+              </div>
+              <strong class="menu-price">₹129</strong>
+            </div>
+            <div class="menu-card__bottom">
+              <span class="food-type"><span class="food-mark food-mark--veg"></span> Veg</span>
+              <span class="card-extra">Freshly refreshing</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="desserts">
+          <div class="menu-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+              alt="Rich chocolate cake for dessert"
+              loading="lazy"
+            >
+            <span class="dish-tag">SWEET FINISH</span>
+          </div>
+          <div class="menu-card__body">
+            <div class="menu-card__top">
+              <div>
+                <h3>Choco Lava Cake</h3>
+                <p>Warm chocolate cake with a gooey centre.</p>
+              </div>
+              <strong class="menu-price">₹189</strong>
+            </div>
+            <div class="menu-card__bottom">
+              <span class="food-type"><span class="food-mark food-mark--veg"></span> Veg</span>
+              <span class="card-extra">Save room for this</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-state" id="emptyState" hidden>
+        No dishes found. Try another search or category.
+      </p>
+
+      <p class="menu-note">
+        Prices shown in ₹. Please ask our team about ingredients and allergens.
+      </p>
+    </section>
+
+    <section class="about-section shell" id="about">
+      <div class="about-copy">
+        <p class="eyebrow">The Cafe Zorko feeling</p>
+        <h2>Good food.<br><span>Better company.</span></h2>
+        <p>
+          Whether it’s a quick coffee, a bite with friends, or something
+          sweet to end the day, there’s always room for one more good moment.
+        </p>
+        <a class="text-link" href="#menu">
+          Find your next favourite <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="about-card">
+        <span class="about-card__icon" aria-hidden="true">✦</span>
+        <p class="eyebrow">Your kind of place</p>
+        <h3>Stay for one bite.<br>Stay for the whole vibe.</h3>
+        <p>
+          Fresh favourites, a welcoming table, and good things to share.
+          That’s the Cafe Zorko way.
+        </p>
+        <div class="about-pills">
+          <span>Made with care</span>
+          <span>Served with a smile</span>
         </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-main">
+      <a class="brand" href="#home" aria-label="Cafe Zorko back to top">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <span class="brand-text">
+          <strong>CAFE <span>ZORKO</span></strong>
+          <small>FRESH BITES. BOLD VIBES.</small>
+        </span>
+      </a>
+
+      <div class="footer-qr">
+        <p>Cafe owner? Make a QR for your tables.</p>
+        <button class="qr-button" id="qrOpen" type="button">
+          <span aria-hidden="true">▦</span> Generate table QR
+        </button>
       </div>
     </div>
-  </section>
 
-  <!-- Footer -->
-  <footer class="site-footer stars">
-    <div class="container footer-grid">
-      <div>
-        <div class="logo">
-          <span class="logo-mark"></span>
-          <span class="logo-text">
-            <span class="logo-name">NI<span class="text-chilli">8</span>BITE</span>
-            <span class="logo-sub">Midnight Kitchen</span>
-          </span>
-        </div>
-        <p class="text-mist" style="margin-top: 16px; font-size: 14px; max-width: 320px;">
-          A five-hour midnight kitchen for late-night students and night-shift workers. Minimum order ₹50.
-        </p>
-      </div>
-      <div>
-        <p class="label-sm" style="color: var(--haldi);">Hours</p>
-        <p class="text-mist" style="font-size: 14px;">10:00 PM – 3:00 AM<br />Last order 2:50 AM<br />Minimum order ₹50</p>
-      </div>
-      <div>
-        <p class="label-sm" style="color: var(--haldi);">Quick links</p>
-        <p style="display: flex; flex-direction: column; gap: 8px; font-size: 14px;">
-          <a href="#menu">Full menu</a>
-          <a href="#qr">QR posters</a>
-          <a href="#whatsapp">Track order</a>
-          <a href="./kitchen.html">Kitchen dashboard</a>
-        </p>
-      </div>
-      <div>
-        <p class="label-sm" style="color: var(--haldi);">Kitchen</p>
-        <p id="footerAddress" class="text-mist" style="font-size: 14px;">Shop 8, Campus Road, Near City College Gate</p>
-      </div>
+    <div class="shell footer-bottom">
+      <span>© <span id="year">2025</span> Cafe Zorko</span>
+      <a href="#home">Back to top ↑</a>
     </div>
   </footer>
 
-  <!-- Basket & Checkout Drawer -->
-  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true">
-    <aside class="drawer" role="dialog" aria-label="Basket and checkout">
-      <div class="drawer-head">
-        <div>
-          <h2 id="drawerTitle" style="margin: 0; font-family: var(--font-display); font-size: 22px;">Tonight's basket</h2>
-          <small id="drawerSub" class="text-mist">Minimum order ₹50 · Free delivery over ₹199</small>
-        </div>
-        <button id="closeDrawerBtn" class="btn btn-ghost" style="padding: 8px 14px;" type="button">✕</button>
-      </div>
-      <div id="drawerBody" class="drawer-body"></div>
-      <div id="drawerFoot" class="drawer-foot"></div>
-    </aside>
-  </div>
+  <dialog class="qr-dialog" id="qrDialog" aria-labelledby="qrTitle">
+    <div class="qr-dialog__content">
+      <button class="qr-close" id="qrClose" type="button" aria-label="Close QR window">×</button>
 
-  <div id="toast" class="toast" hidden></div>
+      <p class="eyebrow">Cafe Zorko table QR</p>
+      <h2 id="qrTitle">Ready for your tables.</h2>
+      <p class="qr-description">
+        This QR code opens the current Cafe Zorko menu page.
+      </p>
+
+      <div class="qr-frame">
+        <img id="qrImage" src="" alt="QR code that opens the Cafe Zorko digital menu">
+      </div>
+
+      <code class="qr-target" id="qrTarget"></code>
+
+      <a
+        class="qr-image-link"
+        id="qrImageLink"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open QR image to save or print ↗
+      </a>
+
+      <p class="qr-note">
+        Host this page online before printing the QR code. QR preview requires an internet connection.
+      </p>
+    </div>
+  </dialog>
 
   <script>
-    const ORDERS_KEY = "ni8bite_orders_v1";
-    const SETTINGS_KEY = "ni8bite_settings_v1";
-    const CART_KEY = "ni8bite_cart_v1";
-    const PLACE_TYPES = ["Hostel", "PG", "Office", "Hospital", "Home", "Library"];
-    const QR_PLACES = [
-      { id: "hostel", label: "Hostel", source: "QR · Hostel", where: "Notice board, mess hall door or common room" },
-      { id: "library", label: "Library", source: "QR · Library", where: "Reading hall entrance and water cooler" },
-      { id: "night-office", label: "Night office", source: "QR · Night office", where: "Pantry, security desk or hospital staff room" },
-      { id: "pg", label: "PG / Co-living", source: "QR · PG", where: "Reception desk and lift lobby" }
-    ];
+    const categoryButtons = [...document.querySelectorAll(".filter-btn")];
+    const menuCards = [...document.querySelectorAll(".menu-card")];
+    const searchInput = document.getElementById("menuSearch");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
 
-    let DATA = null;
-    let state = {
-      cart: JSON.parse(localStorage.getItem(CART_KEY) || "{}"),
-      category: "All",
-      search: "",
-      vegOnly: false,
-      sort: "popular",
-      mood: "exam",
-      step: "cart",
-      coupon: "",
-      couponMsg: "",
-      qrPlace: QR_PLACES[0],
-      source: "Website",
-      placed: null,
-      form: {
-        customerName: "",
-        mobile: "",
-        placeType: "Hostel",
-        address: "",
-        landmark: "",
-        slot: "ASAP",
-        paymentMethod: "UPI",
-        note: "",
-        recommendation: ""
-      }
-    };
+    let activeCategory = "all";
 
-    const rupees = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
-    const waLink = (phone, text) => "https://wa.me/" + String(phone).replace(/\D/g, "") + "?text=" + encodeURIComponent(text);
+    function updateMenu() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
 
-    function getSettings() {
-      const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
-      return saved || (DATA ? DATA.brand.defaultSettings : { whatsapp: "919876543210", upi: "ni8bite@upi", address: "Shop 8, Campus Road" });
-    }
+      menuCards.forEach((card) => {
+        const categoryMatches =
+          activeCategory === "all" || card.dataset.category === activeCategory;
+        const searchMatches = card.textContent.toLowerCase().includes(searchTerm);
+        const shouldShow = categoryMatches && searchMatches;
 
-    function getOrders() {
-      const list = JSON.parse(localStorage.getItem(ORDERS_KEY) || "null");
-      if (Array.isArray(list) && list.length) return list;
-      const seed = [
-        {
-          id: 1,
-          code: "NI8-2417",
-          customerName: "Aarav Sharma",
-          mobile: "9876543210",
-          placeType: "Hostel",
-          address: "Boys Hostel Block C, Room 204, City College",
-          landmark: "Call at the hostel gate",
-          note: "Extra spicy please. Exam tomorrow.",
-          recommendation: "Please add bun maska to the menu!",
-          slot: "ASAP",
-          source: "QR · Hostel",
-          items: [
-            { id: "exam-combo", name: "Exam Night Combo", price: 149, qty: 1, category: "Combos" },
-            { id: "chai", name: "Kadak Masala Chai", price: 30, qty: 2, category: "Drinks" }
-          ],
-          subtotal: 209,
-          discount: 0,
-          coupon: "",
-          deliveryFee: 0,
-          total: 209,
-          paymentMethod: "UPI",
-          status: "placed",
-          rider: "",
-          createdAt: new Date(Date.now() - 3 * 60000).toISOString(),
-          updatedAt: new Date(Date.now() - 3 * 60000).toISOString()
+        card.hidden = !shouldShow;
+
+        if (shouldShow) {
+          visibleCount += 1;
         }
-      ];
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(seed));
-      return seed;
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.hidden = false;
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => { el.hidden = true; }, 4000);
-    }
-
-    function getKitchenTiming() {
-      const now = new Date();
-      const h = now.getHours() + now.getMinutes() / 60;
-      const open = h >= 22 || h < 3;
-      let mins;
-      if (open) {
-        const close = new Date(now);
-        close.setHours(3, 0, 0, 0);
-        if (h >= 22) close.setDate(close.getDate() + 1);
-        mins = Math.round((close - now) / 60000);
-      } else {
-        const start = new Date(now);
-        start.setHours(22, 0, 0, 0);
-        mins = Math.round((start - now) / 60000);
-      }
-      const hh = Math.floor(mins / 60), mm = mins % 60;
-      const human = hh > 0 ? hh + "h " + mm + "m" : mm + " min";
-      return { open, human, label: open ? "Open now · closes in " + human : "Opens 10 PM · in " + human };
-    }
-
-    function itemById(id) {
-      return DATA.items.find((i) => i.id === id);
-    }
-
-    function cartTotals() {
-      const lines = Object.entries(state.cart)
-        .map(([id, qty]) => ({ item: itemById(id), qty }))
-        .filter((l) => l.item && l.qty > 0);
-      const count = lines.reduce((s, l) => s + l.qty, 0);
-      const subtotal = lines.reduce((s, l) => s + l.item.price * l.qty, 0);
-      const couponObj = state.coupon && DATA.coupons[state.coupon];
-      let discount = 0;
-      if (couponObj && couponObj.type === "percent") {
-        discount = Math.min(couponObj.cap, Math.round((subtotal * couponObj.value) / 100));
-      }
-      const deliveryFee =
-        subtotal === 0 || subtotal >= DATA.brand.freeDeliveryAt || (couponObj && couponObj.freeDelivery)
-          ? 0
-          : DATA.brand.deliveryFee;
-      const total = subtotal - discount + deliveryFee;
-      const short = Math.max(0, DATA.brand.minOrder - subtotal);
-      return { lines, count, subtotal, discount, deliveryFee, total, short };
-    }
-
-    function setQty(id, qty) {
-      if (qty <= 0) delete state.cart[id];
-      else state.cart[id] = Math.min(20, qty);
-      localStorage.setItem(CART_KEY, JSON.stringify(state.cart));
-      renderAll();
-    }
-
-    function makeQr(elId, value, size) {
-      const box = document.getElementById(elId);
-      if (!box) return;
-      box.innerHTML = "";
-      if (window.QRCode) {
-        new QRCode(box, { text: value, width: size, height: size, colorDark: "#10130e", colorLight: "#ffffff" });
-      } else {
-        const img = document.createElement("img");
-        img.src = "https://api.qrserver.com/v1/create-qr-code/?size=" + size + "x" + size + "&data=" + encodeURIComponent(value);
-        img.width = size;
-        img.height = size;
-        img.alt = "QR Code";
-        box.appendChild(img);
-      }
-    }
-
-    function buildWhatsAppOrderMessage(order) {
-      const lines = order.items.map((i) => "• " + i.qty + " × " + i.name + " — " + rupees(i.price * i.qty)).join("\n");
-      return [
-        "Hi NI8BITE! I just placed order *" + order.code + "* 🌙",
-        "",
-        lines,
-        "",
-        "Subtotal " + rupees(order.subtotal) + (order.discount ? " · Discount −" + rupees(order.discount) : "") + " · Delivery " + (order.deliveryFee === 0 ? "FREE" : rupees(order.deliveryFee)),
-        "*Total: " + rupees(order.total) + "* (" + order.paymentMethod + ")",
-        "",
-        "Name: " + order.customerName,
-        "Mobile: " + order.mobile,
-        order.placeType + " address: " + order.address + (order.landmark ? " (" + order.landmark + ")" : ""),
-        "Timing: " + order.slot,
-        order.note ? "Kitchen note: " + order.note : "",
-        order.recommendation ? "Recommendation: " + order.recommendation : "",
-        "",
-        "Please send my order status updates here on WhatsApp."
-      ].filter(Boolean).join("\n");
-    }
-
-    function renderClock() {
-      const k = getKitchenTiming();
-      document.getElementById("kitchenStatusText").innerHTML =
-        '<span class="live-dot ' + (k.open ? "" : "closed") + '"></span>' + k.label;
-      const notice = document.getElementById("preorderNotice");
-      if (!k.open) {
-        notice.hidden = false;
-        notice.innerHTML =
-          'The kitchen fires up at <strong style="color:var(--haldi);">10:00 PM</strong> — ' + k.human +
-          " from now. Place a pre-order below and we will start cooking the moment we open.";
-      } else {
-        notice.hidden = true;
-      }
-    }
-
-    function renderMoods() {
-      document.getElementById("moodTabs").innerHTML = DATA.moods
-        .map(
-          (m) =>
-            '<button class="mood-tab ' + (state.mood === m.id ? "active" : "") + '" data-mood="' + m.id + '">' +
-            '<span class="mood-time">' + m.time + '</span><span class="mood-label">' + m.label + "</span></button>"
-        )
-        .join("");
-
-      const active = DATA.moods.find((m) => m.id === state.mood) || DATA.moods[0];
-      const pickItems = active.picks.map(itemById).filter(Boolean);
-      const bundlePrice = pickItems.reduce((s, i) => s + i.price, 0);
-
-      document.getElementById("moodPanel").innerHTML =
-        '<div class="mood-left">' +
-        '<p class="mood-big-time">' + active.time + "</p>" +
-        '<p style="margin:18px 0 0;font-size:16.5px;color:rgba(242,238,225,0.85);">' + active.line + "</p>" +
-        '<button id="addMoodFixBtn" class="btn btn-red" style="margin-top:24px;" type="button">Add full fix · ' + rupees(bundlePrice) + " →</button>" +
-        "</div>" +
-        '<div class="mood-picks">' +
-        pickItems
-          .map(
-            (m) =>
-              '<div class="surface" style="overflow:hidden;border-radius:20px;">' +
-              '<img src="' + m.img + '" alt="' + m.name + '" style="height:132px;width:100%;object-fit:cover;" />' +
-              '<div style="padding:14px;">' +
-              '<small style="color:var(--olive-soft);font-weight:800;text-transform:uppercase;font-size:10px;">' + m.category + "</small>" +
-              '<div style="font-weight:800;margin-top:4px;min-height:42px;">' + m.name + "</div>" +
-              '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">' +
-              '<span style="font-family:var(--font-display);font-size:19px;font-weight:600;">' + rupees(m.price) + "</span>" +
-              renderQtyControl(m.id) +
-              "</div></div></div>"
-          )
-          .join("") +
-        "</div>";
-
-      document.querySelectorAll("[data-mood]").forEach((b) => {
-        b.onclick = () => {
-          state.mood = b.dataset.mood;
-          renderMoods();
-        };
-      });
-      const fixBtn = document.getElementById("addMoodFixBtn");
-      if (fixBtn) {
-        fixBtn.onclick = () => {
-          active.picks.forEach((id) => setQty(id, (state.cart[id] || 0) + 1));
-          openDrawer("cart");
-        };
-      }
-      bindQtyButtons(document.getElementById("moodPanel"));
-    }
-
-    function renderQtyControl(id) {
-      const qty = state.cart[id] || 0;
-      if (qty > 0) {
-        return (
-          '<span class="qty-pill">' +
-          '<button type="button" data-dec="' + id + '">−</button>' +
-          "<span>" + qty + "</span>" +
-          '<button type="button" data-inc="' + id + '">+</button>' +
-          "</span>"
-        );
-      }
-      return '<button type="button" class="btn btn-cream" style="padding:8px 14px;font-size:12.5px;" data-inc="' + id + '">Add +</button>';
-    }
-
-    function bindQtyButtons(root) {
-      root.querySelectorAll("[data-inc]").forEach((b) => {
-        b.onclick = () => setQty(b.dataset.inc, (state.cart[b.dataset.inc] || 0) + 1);
-      });
-      root.querySelectorAll("[data-dec]").forEach((b) => {
-        b.onclick = () => setQty(b.dataset.dec, (state.cart[b.dataset.dec] || 0) - 1);
-      });
-    }
-
-    function renderMenu() {
-      document.getElementById("categoryPills").innerHTML = DATA.categories
-        .map(
-          (c) =>
-            '<button type="button" class="cat-pill ' + (state.category === c ? "active" : "") + '" data-cat="' + c + '">' + c + "</button>"
-        )
-        .join("");
-
-      document.querySelectorAll("[data-cat]").forEach((b) => {
-        b.onclick = () => {
-          state.category = b.dataset.cat;
-          renderMenu();
-        };
       });
 
-      let list = DATA.items.filter(
-        (m) =>
-          (state.category === "All" || m.category === state.category) &&
-          (!state.vegOnly || m.veg) &&
-          (m.name + " " + m.desc + " " + m.category).toLowerCase().includes(state.search.toLowerCase())
-      );
-      if (state.sort === "low") list.sort((a, b) => a.price - b.price);
-      else if (state.sort === "high") list.sort((a, b) => b.price - a.price);
-      else if (state.sort === "fast") list.sort((a, b) => a.mins - b.mins);
-      else list.sort((a, b) => b.ordersTonight - a.ordersTonight);
-
-      const grid = document.getElementById("menuGrid");
-      if (!list.length) {
-        grid.innerHTML = '<div class="surface" style="grid-column:1/-1;padding:48px;text-align:center;"><h3>Nothing by that name tonight</h3><p class="text-mist">Try Maggi, fries, sandwich or chai.</p></div>';
-        return;
-      }
-
-      grid.innerHTML = list
-        .map(
-          (m) =>
-            '<article class="surface surface-hover dish-card">' +
-            '<div class="dish-img-wrap">' +
-            '<img src="' + m.img + '" alt="' + m.name + '" loading="lazy" />' +
-            (m.tag ? '<span class="dish-tag">' + m.tag + "</span>" : "") +
-            '<span class="dish-mins">' + m.mins + " min</span>" +
-            "</div>" +
-            '<div class="dish-body">' +
-            '<div class="dish-title-row">' +
-            '<span class="veg-dot ' + (m.veg ? "" : "nonveg") + '" title="' + (m.veg ? "Vegetarian" : "Contains egg") + '"></span>' +
-            '<h3 class="dish-name">' + m.name + "</h3>" +
-            "</div>" +
-            '<div class="dish-meta"><span>★ ' + m.rating.toFixed(1) + "</span><span>•</span><span>" + m.ordersTonight + " tonight</span>" + (m.spice ? "<span>• " + "🌶".repeat(m.spice) + "</span>" : "") + "</div>" +
-            '<p class="dish-desc">' + m.desc + "</p>" +
-            '<div class="dish-foot">' +
-            '<div><span class="dish-price">' + rupees(m.price) + "</span>" + (m.mrp ? '<span class="dish-mrp">' + rupees(m.mrp) + "</span>" : "") + "</div>" +
-            renderQtyControl(m.id) +
-            "</div></div></article>"
-        )
-        .join("");
-
-      bindQtyButtons(grid);
+      resultCount.textContent =
+        `${visibleCount} ${visibleCount === 1 ? "dish" : "dishes"}`;
+      emptyState.hidden = visibleCount !== 0;
     }
 
-    function renderQrSection() {
-      const settings = getSettings();
-      const base = location.origin && location.origin !== "null" ? location.origin + location.pathname : "https://ni8bite.in/";
-      document.getElementById("qrPlaceBtns").innerHTML = QR_PLACES.map(
-        (p) =>
-          '<button type="button" class="cat-pill" style="' +
-          (state.qrPlace.id === p.id
-            ? "background:var(--ink);color:var(--haldi);border-color:var(--ink);"
-            : "background:rgba(255,255,255,0.55);color:var(--ink);border-color:rgba(16,19,14,0.18);") +
-          '" data-qr="' + p.id + '">' + p.label + "</button>"
-      ).join("");
+    categoryButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.filter;
 
-      document.querySelectorAll("[data-qr]").forEach((b) => {
-        b.onclick = () => {
-          state.qrPlace = QR_PLACES.find((p) => p.id === b.dataset.qr) || QR_PLACES[0];
-          renderQrSection();
-        };
-      });
-
-      document.getElementById("qrWhereText").textContent = "Best placement: " + state.qrPlace.where;
-      document.getElementById("posterSub").textContent = state.qrPlace.label + " QR · Use EXAMNIGHT for free delivery";
-
-      makeQr("posterQrCanvas", base + "?ref=" + state.qrPlace.id + "#menu", 176);
-      makeQr("waQrCanvas", waLink(settings.whatsapp, "Hi NI8BITE! I scanned your QR code and want to order."), 96);
-      makeQr("trackQrCanvas", base + "#whatsapp", 96);
-    }
-
-    function renderDrawer() {
-      const { lines, count, subtotal, discount, deliveryFee, total, short } = cartTotals();
-      const badge = document.getElementById("basketBadge");
-      badge.textContent = count;
-      badge.hidden = count === 0;
-
-      const title = document.getElementById("drawerTitle");
-      const body = document.getElementById("drawerBody");
-      const foot = document.getElementById("drawerFoot");
-
-      if (state.step === "done" && state.placed) {
-        const o = state.placed;
-        const settings = getSettings();
-        title.textContent = "Order Confirmed · " + o.code;
-        body.innerHTML =
-          '<div class="surface stars" style="padding:26px;text-align:center;background:rgba(52,64,43,0.45);">' +
-          '<p class="label-sm" style="color:var(--haldi);">Your order code</p>' +
-          '<div style="font-family:var(--font-display);font-size:44px;font-weight:700;">' + o.code + "</div>" +
-          '<p class="text-mist">' + rupees(o.total) + " · " + o.paymentMethod + " · " + o.slot + "</p>" +
-          "</div>" +
-          '<a href="' + waLink(settings.whatsapp, buildWhatsAppOrderMessage(o)) + '" target="_blank" rel="noreferrer" class="btn btn-wa btn-lg" style="width:100%;margin-top:16px;">Send Order &amp; Get Status on WhatsApp</a>' +
-          '<div class="surface" style="padding:18px;margin-top:16px;">' +
-          '<p class="label-sm">Delivering to</p>' +
-          '<p style="margin:0;font-weight:800;">' + o.customerName + " · " + o.mobile + "</p>" +
-          '<p class="text-mist" style="margin:6px 0 0;font-size:13.5px;">' + o.placeType + " — " + o.address + (o.landmark ? " (" + o.landmark + ")" : "") + "</p>" +
-          (o.recommendation ? '<p style="margin:10px 0 0;font-size:13px;color:var(--haldi-soft);">Your recommendation: ' + o.recommendation + "</p>" : "") +
-          "</div>" +
-          '<p class="text-mist" style="font-size:13px;text-align:center;margin-top:16px;">Open <a href="./kitchen.html" style="color:var(--haldi);text-decoration:underline;">kitchen.html</a> to manage this order live.</p>';
-        foot.innerHTML = '<button id="backToMenuBtn" class="btn btn-ghost" style="width:100%;" type="button">Back to menu</button>';
-        document.getElementById("backToMenuBtn").onclick = () => {
-          state.step = "cart";
-          closeDrawer();
-        };
-        return;
-      }
-
-      if (!lines.length) {
-        title.textContent = "Tonight's basket";
-        body.innerHTML = '<div style="text-align:center;padding:54px 16px;"><h3>Nothing in your basket yet</h3><p class="text-mist">Minimum order is only ₹50 — a Samosa Duo already qualifies.</p></div>';
-        foot.innerHTML = "";
-        return;
-      }
-
-      if (state.step === "cart") {
-        title.textContent = "Tonight's basket";
-        const pct = Math.min(100, (subtotal / (short > 0 ? DATA.brand.minOrder : DATA.brand.freeDeliveryAt)) * 100);
-        body.innerHTML =
-          '<div class="meter ' + (short > 0 ? "short" : "") + '">' +
-          '<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;">' +
-          "<span>" + (short > 0 ? "Add " + rupees(short) + " more — minimum order is ₹" + DATA.brand.minOrder : subtotal >= DATA.brand.freeDeliveryAt ? "Free delivery unlocked!" : rupees(DATA.brand.freeDeliveryAt - subtotal) + " away from free delivery") + "</span>" +
-          "<span>" + rupees(subtotal) + "</span>" +
-          "</div>" +
-          '<div class="meter-bar"><div class="meter-fill" style="width:' + pct + '%;"></div></div>' +
-          "</div>" +
-          lines
-            .map(
-              (l) =>
-                '<div class="surface" style="display:flex;gap:12px;padding:12px;margin-bottom:10px;align-items:center;">' +
-                '<img src="' + l.item.img + '" alt="" style="width:68px;height:68px;border-radius:14px;object-fit:cover;" />' +
-                '<div style="flex:1;"><div style="font-weight:800;">' + l.item.name + '</div><div class="text-mist" style="font-size:13px;">' + rupees(l.item.price * l.qty) + "</div></div>" +
-                renderQtyControl(l.item.id) +
-                "</div>"
-            )
-            .join("") +
-          '<div class="surface" style="padding:16px;margin-top:16px;">' +
-          '<label class="label-sm" for="couponInput">Student / night-shift code (NI8FIRST or EXAMNIGHT)</label>' +
-          '<div style="display:flex;gap:8px;">' +
-          '<input id="couponInput" class="field" value="' + state.coupon + '" placeholder="NI8FIRST" style="text-transform:uppercase;" />' +
-          '<button id="applyCouponBtn" class="btn btn-cream" type="button">Apply</button>' +
-          "</div>" +
-          (state.couponMsg ? '<p style="margin:8px 0 0;font-size:12.5px;color:var(--haldi);">' + state.couponMsg + "</p>" : "") +
-          "</div>";
-
-        bindQtyButtons(body);
-        document.getElementById("applyCouponBtn").onclick = () => {
-          const code = document.getElementById("couponInput").value.trim().toUpperCase();
-          if (DATA.coupons[code]) {
-            state.coupon = code;
-            state.couponMsg = "Applied — " + DATA.coupons[code].label;
-          } else {
-            state.coupon = "";
-            state.couponMsg = "Invalid code. Try NI8FIRST or EXAMNIGHT.";
-          }
-          renderDrawer();
-        };
-
-        foot.innerHTML =
-          '<div style="display:grid;gap:6px;font-size:13.5px;margin-bottom:14px;">' +
-          '<div style="display:flex;justify-content:space-between;"><span class="text-mist">Food total</span><span>' + rupees(subtotal) + "</span></div>" +
-          (discount ? '<div style="display:flex;justify-content:space-between;color:var(--chilli);"><span>' + state.coupon + "</span><span>−" + rupees(discount) + "</span></div>" : "") +
-          '<div style="display:flex;justify-content:space-between;"><span class="text-mist">Delivery</span><span>' + (deliveryFee === 0 ? "FREE" : rupees(deliveryFee)) + "</span></div>" +
-          '<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding-top:8px;border-top:1px solid var(--line);"><span>To pay</span><span>' + rupees(total) + "</span></div>" +
-          "</div>" +
-          '<button id="goCheckoutBtn" class="btn btn-red btn-lg" style="width:100%;" type="button" ' + (short > 0 ? "disabled" : "") + ">" +
-          (short > 0 ? "Minimum order ₹50 — add " + rupees(short) + " more" : "Add billing address & confirm →") +
-          "</button>";
-
-        const btn = document.getElementById("goCheckoutBtn");
-        if (btn && short === 0) {
-          btn.onclick = () => {
-            state.step = "checkout";
-            renderDrawer();
-          };
-        }
-        return;
-      }
-
-      // Checkout step
-      title.textContent = "Billing address & confirm";
-      const settings = getSettings();
-      const f = state.form;
-      body.innerHTML =
-        '<div style="display:grid;gap:14px;">' +
-        '<div><label class="label-sm">Full Name *</label><input id="fName" class="field" value="' + f.customerName + '" placeholder="Aarav Sharma" /></div>' +
-        '<div><label class="label-sm">WhatsApp Mobile Number (10 digits) *</label><input id="fMobile" class="field" inputmode="tel" value="' + f.mobile + '" placeholder="9876543210" /></div>' +
-        '<div><label class="label-sm">Place Type</label><select id="fPlace" class="field">' +
-        PLACE_TYPES.map((p) => '<option value="' + p + '" ' + (f.placeType === p ? "selected" : "") + ">" + p + "</option>").join("") +
-        "</select></div>" +
-        '<div><label class="label-sm">Full Billing &amp; Delivery Address *</label><textarea id="fAddr" class="field" rows="2" placeholder="Boys Hostel Block C, Room 204, City College">' + f.address + "</textarea></div>" +
-        '<div><label class="label-sm">Landmark / Gate Instructions</label><input id="fLand" class="field" value="' + f.landmark + '" placeholder="Call at hostel gate" /></div>' +
-        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">' +
-        '<div><label class="label-sm">Delivery Timing</label><select id="fSlot" class="field"><option>ASAP</option><option>10:00–11:00 PM</option><option>11:00 PM–12:00 AM</option><option>12:00–1:00 AM</option><option>1:00–2:00 AM</option><option>2:00–3:00 AM</option></select></div>' +
-        '<div><label class="label-sm">Payment</label><select id="fPay" class="field"><option value="UPI" ' + (f.paymentMethod === "UPI" ? "selected" : "") + '>UPI QR</option><option value="Cash on delivery" ' + (f.paymentMethod === "Cash on delivery" ? "selected" : "") + ">Cash on delivery</option></select></div>' +
-        "</div>" +
-        (f.paymentMethod === "UPI"
-          ? '<div class="surface" style="display:flex;gap:14px;align-items:center;padding:14px;"><div class="qr-box" style="padding:6px;"><div id="upiQrCanvas"></div></div><div><strong>Scan to pay ' + rupees(total) + '</strong><p class="text-mist" style="margin:4px 0 0;font-size:12.5px;">UPI ID: ' + settings.upi + "</p></div></div>"
-          : "") +
-        '<div><label class="label-sm">Note for the Kitchen</label><input id="fNote" class="field" value="' + f.note + '" placeholder="Extra spicy, 2 forks, keep chai separate…" /></div>' +
-        '<div><label class="label-sm" style="color:var(--haldi);">Your Recommendation for NI8BITE</label><textarea id="fRec" class="field" rows="2" placeholder="Suggest a new dish or combo for the 2 AM menu…">' + f.recommendation + "</textarea></div>" +
-        '<p id="checkoutErr" style="color:#f0a08f;font-size:13px;font-weight:700;margin:0;" hidden></p>' +
-        "</div>";
-
-      if (f.paymentMethod === "UPI") {
-        makeQr("upiQrCanvas", "upi://pay?pa=" + encodeURIComponent(settings.upi) + "&pn=NI8BITE&am=" + total + "&cu=INR", 88);
-      }
-
-      document.getElementById("fPay").onchange = (e) => {
-        syncForm();
-        state.form.paymentMethod = e.target.value;
-        renderDrawer();
-      };
-
-      foot.innerHTML =
-        '<div style="display:flex;gap:10px;">' +
-        '<button id="backCartBtn" class="btn btn-ghost" type="button">← Basket</button>' +
-        '<button id="confirmOrderBtn" class="btn btn-red btn-lg" style="flex:1;" type="button">Place Order · ' + rupees(total) + "</button>" +
-        "</div>";
-
-      document.getElementById("backCartBtn").onclick = () => {
-        syncForm();
-        state.step = "cart";
-        renderDrawer();
-      };
-      document.getElementById("confirmOrderBtn").onclick = submitOrder;
-    }
-
-    function syncForm() {
-      const val = (id) => (document.getElementById(id) ? document.getElementById(id).value : "");
-      if (document.getElementById("fName")) {
-        state.form = {
-          customerName: val("fName").trim(),
-          mobile: val("fMobile").replace(/\D/g, "").slice(-10),
-          placeType: val("fPlace") || "Hostel",
-          address: val("fAddr").trim(),
-          landmark: val("fLand").trim(),
-          slot: val("fSlot") || "ASAP",
-          paymentMethod: val("fPay") || "UPI",
-          note: val("fNote").trim(),
-          recommendation: val("fRec").trim()
-        };
-      }
-    }
-
-    async function submitOrder() {
-      syncForm();
-      const err = document.getElementById("checkoutErr");
-      const { lines, subtotal, discount, deliveryFee, total, short } = cartTotals();
-      if (short > 0) {
-        err.textContent = "Minimum order is ₹" + DATA.brand.minOrder + ".";
-        err.hidden = false;
-        return;
-      }
-      if (state.form.customerName.length < 2) {
-        err.textContent = "Please enter your full name.";
-        err.hidden = false;
-        return;
-      }
-      if (state.form.mobile.length !== 10) {
-        err.textContent = "Please enter a valid 10-digit WhatsApp mobile number.";
-        err.hidden = false;
-        return;
-      }
-      if (state.form.address.length < 10) {
-        err.textContent = "Please enter your complete billing & delivery address.";
-        err.hidden = false;
-        return;
-      }
-
-      const code = "NI8-" + Math.floor(1000 + Math.random() * 9000);
-      const order = {
-        id: Date.now(),
-        code,
-        ...state.form,
-        source: state.source,
-        items: lines.map((l) => ({ id: l.item.id, name: l.item.name, price: l.item.price, qty: l.qty, category: l.item.category })),
-        subtotal,
-        discount,
-        coupon: state.coupon,
-        deliveryFee,
-        total,
-        status: "placed",
-        rider: "",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-      };
-
-      // Save locally so kitchen.html gets it immediately in the same browser
-      const orders = getOrders();
-      orders.unshift(order);
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
-
-      // Also sync to backend API if hosted with Next.js
-      try {
-        await fetch("/api/orders", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...state.form, source: state.source, coupon: state.coupon, items: order.items.map((i) => ({ id: i.id, qty: i.qty })) })
+        categoryButtons.forEach((item) => {
+          const isActive = item === button;
+          item.classList.toggle("is-active", isActive);
+          item.setAttribute("aria-pressed", String(isActive));
         });
-      } catch (_) {}
 
-      state.placed = order;
-      state.cart = {};
-      state.coupon = "";
-      state.couponMsg = "";
-      localStorage.setItem(CART_KEY, "{}");
-      state.step = "done";
-      renderAll();
-      showToast("Order " + code + " sent to kitchen!");
-    }
+        updateMenu();
+      });
+    });
 
-    function openDrawer(step) {
-      if (step) state.step = step;
-      document.getElementById("drawerBackdrop").classList.add("open");
-      document.getElementById("drawerBackdrop").setAttribute("aria-hidden", "false");
-      renderDrawer();
-    }
+    searchInput.addEventListener("input", updateMenu);
 
-    function closeDrawer() {
-      document.getElementById("drawerBackdrop").classList.remove("open");
-      document.getElementById("drawerBackdrop").setAttribute("aria-hidden", "true");
-    }
+    const qrDialog = document.getElementById("qrDialog");
+    const qrImage = document.getElementById("qrImage");
+    const qrTarget = document.getElementById("qrTarget");
+    const qrImageLink = document.getElementById("qrImageLink");
 
-    function renderAll() {
-      renderMoods();
-      renderMenu();
-      renderDrawer();
-    }
+    document.getElementById("qrOpen").addEventListener("click", () => {
+      const menuUrl = new URL(window.location.href);
+      menuUrl.search = "";
+      menuUrl.hash = "";
 
-    async function init() {
-      try {
-        const res = await fetch("./menu-data.json");
-        DATA = await res.json();
-      } catch (_) {
-        showToast("Serve these files with VS Code Live Server or a web server so menu-data.json loads.");
-        return;
+      const qrServiceUrl = new URL("https://api.qrserver.com/v1/create-qr-code/");
+      qrServiceUrl.searchParams.set("size", "360x360");
+      qrServiceUrl.searchParams.set("margin", "12");
+      qrServiceUrl.searchParams.set("data", menuUrl.href);
+
+      qrImage.src = qrServiceUrl.toString();
+      qrImageLink.href = qrServiceUrl.toString();
+      qrTarget.textContent = menuUrl.href;
+
+      qrDialog.showModal();
+    });
+
+    document.getElementById("qrClose").addEventListener("click", () => {
+      qrDialog.close();
+    });
+
+    qrDialog.addEventListener("click", (event) => {
+      if (event.target === qrDialog) {
+        qrDialog.close();
       }
+    });
 
-      const settings = getSettings();
-      document.getElementById("headerWaBtn").href = waLink(settings.whatsapp, "Hi NI8BITE! I want to order for tonight.");
-      document.getElementById("footerAddress").textContent = settings.address;
-
-      const ref = new URLSearchParams(location.search).get("ref");
-      const foundPlace = QR_PLACES.find((p) => p.id === ref);
-      if (foundPlace) {
-        state.source = foundPlace.source;
-        const banner = document.getElementById("refBanner");
-        banner.textContent = "Scanned " + foundPlace.label + " QR — use code EXAMNIGHT for free delivery tonight.";
-        banner.hidden = false;
-      }
-
-      document.getElementById("openBasketBtn").onclick = () => openDrawer(state.step === "done" ? "cart" : state.step);
-      document.getElementById("closeDrawerBtn").onclick = closeDrawer;
-      document.getElementById("drawerBackdrop").onclick = (e) => {
-        if (e.target.id === "drawerBackdrop") closeDrawer();
-      };
-      document.getElementById("heroAddBtn").onclick = () => {
-        setQty("masala-maggi", (state.cart["masala-maggi"] || 0) + 1);
-        showToast("Added 2 AM Masala Maggi to basket");
-      };
-      document.getElementById("searchInput").oninput = (e) => {
-        state.search = e.target.value;
-        renderMenu();
-      };
-      document.getElementById("vegOnlyBtn").onclick = (e) => {
-        state.vegOnly = !state.vegOnly;
-        e.target.textContent = "Veg only: " + (state.vegOnly ? "On" : "Off");
-        e.target.classList.toggle("active", state.vegOnly);
-        renderMenu();
-      };
-      document.getElementById("sortSelect").onchange = (e) => {
-        state.sort = e.target.value;
-        renderMenu();
-      };
-      document.getElementById("trackForm").onsubmit = (e) => {
-        e.preventDefault();
-        const code = document.getElementById("trackInput").value.trim().toUpperCase();
-        const order = getOrders().find((o) => o.code === code);
-        const box = document.getElementById("trackResult");
-        if (!order) {
-          box.innerHTML = '<p style="color:#f0a08f;font-size:13.5px;margin:0;">Order not found. Try NI8-2417 or place a new order above.</p>';
-          return;
-        }
-        const labels = { placed: "Order Placed", preparing: "In Preparation", on_the_way: "Out for Delivery", delivered: "Delivered", cancelled: "Cancelled" };
-        box.innerHTML =
-          '<div style="padding:14px;border-radius:16px;background:rgba(8,10,8,0.5);border:1px solid var(--line);">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-          "<strong>" + order.code + " · " + order.customerName + "</strong>" +
-          '<span class="status-chip status-' + order.status + '">' + (labels[order.status] || order.status) + "</span>" +
-          "</div>" +
-          '<p class="text-mist" style="margin:8px 0 0;font-size:13px;">' + order.items.map((i) => i.qty + "× " + i.name).join(", ") + " · Total " + rupees(order.total) + "</p>" +
-          (order.rider ? '<p style="margin:6px 0 0;font-size:13px;color:var(--haldi);">Rider: ' + order.rider + "</p>" : "") +
-          "</div>";
-      };
-
-      renderClock();
-      setInterval(renderClock, 30000);
-      renderAll();
-      renderQrSection();
-    }
-
-    window.addEventListener("DOMContentLoaded", init);
+    document.getElementById("year").textContent = new Date().getFullYear();
+    updateMenu();
   </script>
 </body>
 </html>
