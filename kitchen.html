@@ -1,1023 +1,473 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#d9232d">
-  <title>Ni8Bite — Kitchen &amp; Dispatch</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #fffaf5;
-      --white: #ffffff;
-      --surface-soft: #fff6db;
-      --ink: #1e1916;
-      --muted: #6e6259;
-      --red: #d9232d;
-      --red-dark: #b31822;
-      --red-soft: #ffecee;
-      --yellow: #ffc700;
-      --yellow-dark: #9a6d00;
-      --green: #15803d;
-      --green-soft: #dcfce7;
-      --border: rgba(30, 25, 22, 0.12);
-      --shadow: 0 10px 28px rgba(217, 35, 45, 0.08);
-    }
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    body {
-      min-width: 320px;
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse at 90% 0%, rgba(255, 199, 0, 0.18), transparent 28rem),
-        radial-gradient(ellipse at 0% 100%, rgba(217, 35, 45, 0.08), transparent 28rem),
-        var(--bg);
-      font-family: "DM Sans", sans-serif;
-      font-size: 14px;
-    }
-    button, a { font: inherit; color: inherit; text-decoration: none; }
-    h1, h2, h3 { font-family: "Outfit", sans-serif; }
-
-    /* Gate */
-    .gate {
-      position: fixed;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background:
-        radial-gradient(circle at top right, rgba(255, 199, 0, 0.25), transparent 45%),
-        radial-gradient(circle at bottom left, rgba(217, 35, 45, 0.14), transparent 45%),
-        var(--bg);
-    }
-    .gate-card {
-      width: min(370px, 100%);
-      padding: 34px 28px;
-      border: 2px solid var(--red);
-      border-radius: 24px;
-      background: var(--white);
-      box-shadow: 0 22px 50px rgba(217, 35, 45, 0.14);
-      text-align: center;
-    }
-    .gate-mark {
-      display: grid;
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 16px;
-      place-items: center;
-      border-radius: 16px;
-      background: var(--red);
-      color: var(--yellow);
-      font-family: "Outfit", sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-      transform: rotate(-5deg);
-      box-shadow: 0 8px 18px rgba(217, 35, 45, 0.28);
-    }
-    .gate-card h1 { margin: 0; font-size: 22px; color: var(--ink); }
-    .gate-card p { margin: 8px 0 18px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
-    .gate-card input {
-      width: 100%;
-      margin-bottom: 10px;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      outline: 0;
-      background: var(--bg);
-      color: var(--ink);
-      text-align: center;
-      font-size: 14px;
-    }
-    .gate-card input:focus { border-color: var(--red); background: var(--white); }
-    .gate-err { color: var(--red); font-size: 12px; font-weight: 600; margin: 0 0 10px; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 38px;
-      padding: 0 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      background: var(--white);
-      color: var(--ink);
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      transition: all 0.16s ease;
-    }
-    .btn:hover { border-color: var(--red); color: var(--red); }
-    .btn-primary { border-color: var(--red); background: var(--red); color: var(--white); }
-    .btn-primary:hover { background: var(--red-dark); border-color: var(--red-dark); color: var(--white); }
-    .btn-yellow { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
-    .btn-yellow:hover { filter: brightness(0.95); color: var(--ink); }
-    .btn-block { width: 100%; }
-    .btn-sm { min-height: 34px; padding: 0 12px; font-size: 11.5px; }
-    .btn-green { border-color: rgba(21, 128, 61, 0.35); background: var(--green-soft); color: var(--green); }
-    .btn-green:hover { border-color: var(--green); background: var(--green); color: var(--white); }
-    .btn-red { border-color: rgba(217, 35, 45, 0.35); background: var(--red-soft); color: var(--red); }
-    .btn-red:hover { border-color: var(--red); background: var(--red); color: var(--white); }
-
-    /* Topbar */
-    .topbar-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: var(--red);
-      color: var(--white);
-      box-shadow: 0 6px 20px rgba(217, 35, 45, 0.2);
-    }
-    .shell { max-width: 1120px; margin: 0 auto; padding: 0 18px 60px; }
-    .topbar-wrap .shell { padding-bottom: 0; }
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 0;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: "Outfit", sans-serif;
-      font-weight: 800;
-      font-size: 17px;
-      color: var(--white);
-    }
-    .brand em { color: var(--yellow); font-style: normal; }
-    .brand-mark {
-      display: grid;
-      width: 40px;
-      height: 40px;
-      place-items: center;
-      border-radius: 12px;
-      background: var(--yellow);
-      color: var(--red-dark);
-      font-size: 16px;
-      font-weight: 800;
-      transform: rotate(-5deg);
-    }
-    .topbar .btn {
-      border-color: rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--white);
-    }
-    .topbar .btn:hover {
-      border-color: var(--yellow);
-      background: var(--yellow);
-      color: var(--ink);
-    }
-    .topbar .btn-green {
-      border-color: var(--yellow);
-      background: var(--yellow);
-      color: var(--ink);
-    }
-    .topbar .btn-red {
-      border-color: rgba(255, 255, 255, 0.45);
-      background: rgba(0, 0, 0, 0.22);
-      color: var(--white);
-    }
-    .live {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--white);
-      color: var(--ink);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-    .live::before {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      content: "";
-      box-shadow: 0 0 8px rgba(21, 128, 61, 0.6);
-      animation: blink 2s infinite;
-    }
-    .live.off::before { background: var(--red); box-shadow: none; animation: none; }
-    @keyframes blink { 50% { opacity: 0.35; } }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin: 20px 0 22px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tabs button {
-      flex: 0 0 auto;
-      min-height: 40px;
-      padding: 0 16px;
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      background: var(--white);
-      color: var(--ink);
-      cursor: pointer;
-      font-size: 12.5px;
-      font-weight: 700;
-      transition: all 0.16s ease;
-    }
-    .tabs button:hover { border-color: var(--red); color: var(--red); }
-    .tabs button b {
-      margin-left: 7px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 11px;
-    }
-    .tabs button.is-active {
-      border-color: var(--red);
-      background: var(--red);
-      color: var(--white);
-    }
-    .tabs button.is-active b { background: var(--yellow); color: var(--ink); }
-
-    /* Order Cards */
-    .board {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 16px;
-    }
-    .order {
-      display: flex;
-      flex-direction: column;
-      padding: 18px;
-      border: 1.5px solid var(--border);
-      border-top: 5px solid var(--red);
-      border-radius: 18px;
-      background: var(--white);
-      box-shadow: var(--shadow);
-    }
-    .order[data-status="confirmed"] { border-top-color: var(--red); animation: pop 350ms ease; }
-    .order[data-status="preparing"] { border-top-color: var(--yellow); }
-    .order[data-status="out_for_delivery"] { border-top-color: var(--green); }
-    @keyframes pop { from { transform: scale(0.97); opacity: 0; } }
-
-    .order-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .order-id {
-      display: block;
-      color: var(--red);
-      font-family: "Outfit", sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-    .order-time { color: var(--muted); font-size: 11px; }
-    .order-status-pill {
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .student-box {
-      display: grid;
-      gap: 5px;
-      margin-top: 12px;
-      padding: 11px 13px;
-      border: 1px solid rgba(255, 199, 0, 0.45);
-      border-radius: 12px;
-      background: var(--surface-soft);
-      font-size: 12px;
-    }
-    .student-box strong { color: var(--ink); }
-    .student-box span { color: var(--muted); }
-    .student-contacts { display: flex; gap: 7px; margin-top: 6px; }
-    .student-contacts a { flex: 1; }
-
-    .order-items { margin: 12px 0; padding: 0; list-style: none; }
-    .order-items li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 6px 0;
-      border-bottom: 1px dashed rgba(30, 25, 22, 0.08);
-      font-size: 13px;
-    }
-    .order-items li:last-child { border-bottom: 0; }
-    .order-items li span { color: var(--ink); font-weight: 500; }
-    .order-items li span i {
-      display: inline-block;
-      min-width: 24px;
-      color: var(--red);
-      font-style: normal;
-      font-weight: 800;
-      margin-right: 4px;
-    }
-    .order-items li b { color: var(--muted); font-weight: 600; white-space: nowrap; }
-
-    .order-note {
-      margin: 0 0 12px;
-      padding: 9px 12px;
-      border-left: 3px solid var(--red);
-      border-radius: 8px;
-      background: var(--red-soft);
-      color: var(--red-dark);
-      font-size: 11.5px;
-      font-weight: 500;
-      line-height: 1.5;
-    }
-
-    .order-summary {
-      display: grid;
-      gap: 5px;
-      margin-top: 4px;
-      padding-top: 10px;
-      border-top: 1.5px dashed var(--border);
-    }
-    .order-summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .order-summary-row strong { color: var(--ink); font-weight: 700; }
-    .order-summary-total {
-      margin-top: 4px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--ink);
-      font-weight: 700;
-    }
-    .order-summary-total strong {
-      color: var(--red);
-      font-family: "Outfit", sans-serif;
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .order-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .order-actions .btn { flex: 1; min-width: 120px; }
-
-    .empty-board {
-      grid-column: 1 / -1;
-      padding: 50px 20px;
-      border: 2px dashed rgba(217, 35, 45, 0.25);
-      border-radius: 18px;
-      background: var(--white);
-      color: var(--muted);
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-    .empty-board strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 15px; }
-
-    .warning {
-      margin: 16px 0 0;
-      padding: 12px 15px;
-      border: 1.5px solid var(--red);
-      border-radius: 14px;
-      background: var(--red-soft);
-      color: var(--red-dark);
-      font-size: 12px;
-      line-height: 1.7;
-    }
-
-    /* ===== QR CODE STYLES START (remove if not needed) ===== */
-    .qr-dialog-k {
-      width: min(420px, calc(100% - 28px));
-      max-height: calc(100dvh - 32px);
-      margin: auto;
-      padding: 0;
-      overflow: auto;
-      border: 2px solid var(--red);
-      border-radius: 22px;
-      background: var(--white);
-      color: var(--ink);
-      box-shadow: 0 24px 70px rgba(30, 25, 22, 0.3);
-    }
-    .qr-dialog-k::backdrop {
-      background: rgba(30, 25, 22, 0.55);
-      backdrop-filter: blur(4px);
-    }
-    .qr-content-k {
-      position: relative;
-      padding: 26px 22px;
-      text-align: center;
-    }
-    .qr-close-k {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 32px;
-      height: 32px;
-      border: 1.5px solid var(--border);
-      border-radius: 50%;
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 20px;
-      line-height: 1;
-      cursor: pointer;
-    }
-    .qr-close-k:hover { border-color: var(--red); color: var(--red); }
-    .qr-content-k h2 { margin: 0 0 6px; font-size: 22px; color: var(--ink); }
-    .qr-desc-k { margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .qr-tabs-k {
-      display: flex;
-      gap: 6px;
-      padding: 4px;
-      margin-bottom: 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      background: var(--bg);
-    }
-    .qr-tabs-k button {
-      flex: 1;
-      min-height: 34px;
-      border: 0;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .qr-tabs-k button.is-active { background: var(--red); color: var(--white); }
-    .qr-frame-k {
-      width: 200px;
-      max-width: 100%;
-      aspect-ratio: 1;
-      margin: 0 auto 12px;
-      padding: 8px;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      background: #ffffff;
-    }
-    .qr-frame-k img { width: 100%; height: 100%; object-fit: contain; }
-    .qr-target-k {
-      display: block;
-      margin-bottom: 12px;
-      word-break: break-all;
-      color: var(--muted);
-      font-size: 10px;
-    }
-    .qr-link-k {
-      display: inline-flex;
-      min-height: 38px;
-      align-items: center;
-      justify-content: center;
-      padding: 0 16px;
-      border-radius: 999px;
-      background: var(--red);
-      color: var(--white);
-      font-size: 12px;
-      font-weight: 700;
-    }
-    /* ===== QR CODE STYLES END ===== */
-
-    @media (max-width: 640px) {
-      .board { grid-template-columns: 1fr; }
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NI8BITE — Kitchen Operations Dashboard</title>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
-  <!-- Passcode gate -->
-  <div class="gate" id="gate">
-    <form class="gate-card" id="gateForm">
-      <span class="gate-mark" aria-hidden="true">N8</span>
-      <h1>Ni8Bite Kitchen &amp; Dispatch</h1>
-      <p>Enter the kitchen passcode to manage live hostel orders.</p>
-      <input type="password" id="gateInput" placeholder="Passcode" autocomplete="current-password" required>
-      <p class="gate-err" id="gateError" hidden>Wrong passcode. Try again.</p>
-      <button class="btn btn-primary btn-block" type="submit">Open dispatch board</button>
+<body class="stars">
+  <!-- PIN Gate -->
+  <div id="pinGate" style="min-height: 100vh; display: grid; place-items: center; padding: 24px;">
+    <form id="pinForm" class="surface" style="width: 100%; max-width: 420px; padding: 36px;">
+      <div class="logo">
+        <span class="logo-mark"></span>
+        <span class="logo-text">
+          <span class="logo-name">NI<span class="text-chilli">8</span>BITE</span>
+          <span class="logo-sub">Kitchen Operations</span>
+        </span>
+      </div>
+      <h1 style="margin: 28px 0 0; font-family: var(--font-display); font-size: 40px; line-height: 1; letter-spacing: -0.04em;">
+        Kitchen <span class="serif-accent text-olive">only, please.</span>
+      </h1>
+      <p class="text-mist" style="margin-top: 12px; font-size: 14.5px;">
+        Manage preparation, out-for-delivery status, rider assignment, billing addresses, customer recommendations and WhatsApp updates.
+      </p>
+      <label class="label-sm" for="pinInput" style="margin-top: 22px;">Kitchen PIN (Demo: 8888)</label>
+      <input id="pinInput" class="field" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align: center; font-size: 24px; letter-spacing: 0.5em;" />
+      <p id="pinErr" style="color: #f0a08f; font-size: 13px; font-weight: 700; margin: 10px 0 0;" hidden></p>
+      <button class="btn btn-red btn-lg" style="width: 100%; margin-top: 18px;" type="submit">Open Kitchen Board</button>
+      <a href="./index.html" class="text-mist" style="display: block; text-align: center; margin-top: 16px; font-size: 13px; font-weight: 700;">← Back to customer website</a>
     </form>
   </div>
 
-  <!-- Kitchen board -->
-  <div id="app" hidden>
-    <div class="topbar-wrap">
-      <div class="shell">
-        <header class="topbar">
-          <div class="brand">
-            <span class="brand-mark" aria-hidden="true">N8</span>
-            <span>Ni8<em>Bite</em> Kitchen &amp; Dispatch</span>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <span class="live" id="liveDot">Live</span>
-            <button class="btn btn-sm" id="soundBtn" type="button">🔔 Enable alerts</button>
-
-            <!-- ========== QR CODE START (remove this button if needed) ========== -->
-            <button class="btn btn-sm" id="qrOpenBtn" type="button">▦ QR Codes</button>
-            <!-- ========== QR CODE END ========== -->
-
-            <a class="btn btn-sm" href="index.html" target="_blank" rel="noopener">Menu ↗</a>
-            <button class="btn btn-sm btn-red" id="logoutBtn" type="button">Exit</button>
-          </div>
-        </header>
+  <!-- Main Kitchen App -->
+  <div id="kitchenApp" hidden>
+    <header class="site-header">
+      <div class="container nav-row">
+        <a href="./index.html" class="logo">
+          <span class="logo-mark"></span>
+          <span class="logo-text">
+            <span class="logo-name">NI<span class="text-chilli">8</span>BITE</span>
+            <span class="logo-sub">Kitchen Board</span>
+          </span>
+        </a>
+        <div class="nav-actions">
+          <span id="clockBadge" class="status-chip status-on_the_way">Live · 10 PM–3 AM</span>
+          <button id="openSettingsBtn" class="btn btn-ghost" type="button">WhatsApp &amp; UPI</button>
+          <a href="./index.html" class="btn btn-haldi">Customer Site</a>
+          <button id="lockBtn" class="btn btn-ghost" type="button">Lock</button>
+        </div>
       </div>
-    </div>
+    </header>
 
-    <div class="shell">
-      <div class="warning" id="setupWarning" hidden>
-        Firebase isn't connected yet. Add your keys to <code>firebase-config.js</code> so student orders reach this screen.
+    <main class="container" style="padding-top: 36px; padding-bottom: 72px;">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Kitchen operations</p>
+          <h1 class="section-title">Tonight at <span class="serif-accent text-olive">the stove</span></h1>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <input id="searchOrders" class="field" placeholder="Search code, name, mobile, hostel…" style="width: 260px;" />
+          <button id="refreshBtn" class="btn btn-ghost" type="button">Refresh</button>
+        </div>
       </div>
-      <nav class="tabs" id="tabs" aria-label="Order status">
-        <button type="button" data-tab="confirmed" class="is-active">Confirmed <b id="cConfirmed">0</b></button>
-        <button type="button" data-tab="preparing">Preparing <b id="cPrep">0</b></button>
-        <button type="button" data-tab="out_for_delivery">Out for Delivery <b id="cOut">0</b></button>
-        <button type="button" data-tab="delivered">Delivered <b id="cDone">0</b></button>
-      </nav>
-      <section class="board" id="board"></section>
-    </div>
+
+      <!-- KPIs -->
+      <div id="kpiGrid" class="kpi-grid"></div>
+
+      <!-- Customer Recommendations -->
+      <section id="recsBox" class="surface" style="margin-top: 18px; padding: 20px; background: rgba(52, 64, 43, 0.36);" hidden>
+        <p class="label-sm" style="color: var(--haldi);">Customer Recommendations</p>
+        <div id="recsList" style="display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px;"></div>
+      </section>
+
+      <!-- Tabs -->
+      <div id="statusTabs" class="cat-pills" style="margin-top: 28px;"></div>
+
+      <!-- Orders Grid -->
+      <div id="ordersGrid" class="order-grid"></div>
+    </main>
   </div>
 
-  <!-- ========== QR CODE START (Menu Card QR + Kitchen QR dialog) ========== -->
-  <dialog class="qr-dialog-k" id="qrDialog" aria-labelledby="qrTitleK">
-    <div class="qr-content-k">
-      <button class="qr-close-k" id="qrClose" type="button" aria-label="Close">×</button>
-      <h2 id="qrTitleK">Ni8Bite QR Codes</h2>
-      <p class="qr-desc-k">
-        Scan the <strong>Menu Card QR</strong> to order food, or the <strong>Kitchen QR</strong> to open this dispatch board.
-      </p>
-
-      <div class="qr-tabs-k">
-        <button type="button" data-qr="menu" class="is-active">Menu Card QR</button>
-        <button type="button" data-qr="kitchen">Kitchen QR</button>
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="drawer-backdrop" aria-hidden="true" style="justify-content: center; align-items: center; padding: 20px;">
+    <form id="settingsForm" class="surface" style="width: 100%; max-width: 460px; padding: 28px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="margin: 0; font-family: var(--font-display);">Your Real Numbers</h2>
+        <button id="closeSettingsBtn" class="btn btn-ghost" style="padding: 6px 12px;" type="button">✕</button>
       </div>
-
-      <div class="qr-frame-k">
-        <img id="qrImage" src="" alt="QR code">
+      <p class="text-mist" style="font-size: 13.5px;">These update the WhatsApp buttons, QR posters and UPI payment QR on index.html.</p>
+      <div style="display: grid; gap: 14px; margin-top: 16px;">
+        <div><label class="label-sm">Kitchen WhatsApp (with country code)</label><input id="setWa" class="field" placeholder="919876543210" /></div>
+        <div><label class="label-sm">UPI ID</label><input id="setUpi" class="field" placeholder="ni8bite@upi" /></div>
+        <div><label class="label-sm">Kitchen Address</label><input id="setAddr" class="field" /></div>
       </div>
+      <button class="btn btn-red btn-lg" style="width: 100%; margin-top: 20px;" type="submit">Save Settings</button>
+    </form>
+  </div>
 
-      <code class="qr-target-k" id="qrTarget"></code>
+  <div id="toast" class="toast" hidden></div>
 
-      <a class="qr-link-k" id="qrImageLink" href="#" target="_blank" rel="noopener noreferrer">
-        Open QR image ↗
-      </a>
-    </div>
-  </dialog>
-  <!-- ========== QR CODE END ========== -->
+  <script>
+    const ORDERS_KEY = "ni8bite_orders_v1";
+    const SETTINGS_KEY = "ni8bite_settings_v1";
+    const PIN_SESSION = "ni8bite_kitchen_unlocked";
+    const RIDERS = ["Ravi", "Aman", "Suresh", "Owner"];
+    const STATUSES = [
+      { id: "placed", label: "Order placed", short: "New", msg: "We've received your order and the kitchen has it." },
+      { id: "preparing", label: "In preparation", short: "Cooking", msg: "Your food is on the stove right now." },
+      { id: "on_the_way", label: "Out for delivery", short: "On the way", msg: "Your rider has left the kitchen. Keep your phone nearby." },
+      { id: "delivered", label: "Delivered", short: "Delivered", msg: "Delivered. Eat it while it's hot — good night!" }
+    ];
+    const NEXT_STATUS = {
+      placed: { to: "preparing", label: "Start cooking" },
+      preparing: { to: "on_the_way", label: "Out for delivery" },
+      on_the_way: { to: "delivered", label: "Mark delivered" }
+    };
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
-    import { firebaseConfig, CAFE_ID } from "./firebase-config.js";
+    let KITCHEN_PIN = "8888";
+    let DEFAULT_SETTINGS = { whatsapp: "919876543210", upi: "ni8bite@upi", address: "Shop 8, Campus Road, Near City College Gate" };
+    let activeTab = "live";
+    let searchTerm = "";
 
-    const PASSCODE = "chef2024";
-    const AUTH_KEY = "ni8biteKitchenAuth";
-    const $ = (id) => document.getElementById(id);
+    const rupees = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+    const waLink = (phone, text) => "https://wa.me/" + String(phone).replace(/\D/g, "") + "?text=" + encodeURIComponent(text);
+    const statusLabel = (id) => (id === "cancelled" ? "Cancelled" : (STATUSES.find((s) => s.id === id) || {}).label || id);
 
-    let db = null;
-    let fbReady = false;
-    let orders = {};
-    let activeTab = "confirmed";
-    let initialised = false;
-    let soundOn = false;
-    let audioCtx = null;
-
-    function esc(value) {
-      return String(value ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.hidden = true; }, 4500);
     }
 
-    function normalizeStatus(status) {
-      if (!status || status === "new") return "confirmed";
-      if (status === "ready") return "out_for_delivery";
-      if (status === "completed") return "delivered";
-      return status;
+    function getSettings() {
+      return JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null") || DEFAULT_SETTINGS;
     }
 
-    function statusLabel(status) {
-      const s = normalizeStatus(status);
-      return {
-        confirmed: "Order Confirmed ✅",
-        preparing: "Preparing in Kitchen 🍳",
-        out_for_delivery: "Out for Delivery 🛵",
-        delivered: "Delivered 🎉",
-        cancelled: "Cancelled ❌"
-      }[s] || "Order Confirmed ✅";
+    function getOrders() {
+      const list = JSON.parse(localStorage.getItem(ORDERS_KEY) || "null");
+      if (Array.isArray(list) && list.length) return list;
+      const seed = [
+        {
+          id: 101,
+          code: "NI8-2417",
+          customerName: "Aarav Sharma",
+          mobile: "9876543210",
+          placeType: "Hostel",
+          address: "Boys Hostel Block C, Room 204, City College",
+          landmark: "Call at the hostel gate",
+          note: "Extra spicy please. Exam tomorrow.",
+          recommendation: "Please add bun maska to the 2 AM menu!",
+          slot: "ASAP",
+          source: "QR · Hostel",
+          items: [
+            { id: "exam-combo", name: "Exam Night Combo", price: 149, qty: 1, category: "Combos" },
+            { id: "chai", name: "Kadak Masala Chai", price: 30, qty: 2, category: "Drinks" }
+          ],
+          subtotal: 209,
+          discount: 0,
+          coupon: "",
+          deliveryFee: 0,
+          total: 209,
+          paymentMethod: "UPI",
+          status: "placed",
+          rider: "",
+          createdAt: new Date(Date.now() - 4 * 60000).toISOString(),
+          updatedAt: new Date(Date.now() - 4 * 60000).toISOString()
+        },
+        {
+          id: 102,
+          code: "NI8-2416",
+          customerName: "Priya Nair",
+          mobile: "9812345678",
+          placeType: "Hospital",
+          address: "City Hospital, Ward 4 staff room, 2nd floor",
+          landmark: "Ask for night nurse Priya",
+          note: "Less oil in the sandwich",
+          recommendation: "Filter coffee combo for hospital shifts would help.",
+          slot: "ASAP",
+          source: "QR · Night office",
+          items: [{ id: "shift-combo", name: "Night Shift Combo", price: 249, qty: 1, category: "Combos" }],
+          subtotal: 249,
+          discount: 0,
+          coupon: "",
+          deliveryFee: 0,
+          total: 249,
+          paymentMethod: "UPI",
+          status: "preparing",
+          rider: "",
+          createdAt: new Date(Date.now() - 12 * 60000).toISOString(),
+          updatedAt: new Date(Date.now() - 6 * 60000).toISOString()
+        }
+      ];
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(seed));
+      return seed;
     }
 
-    function cleanPhone(raw) {
-      const digits = String(raw || "").replace(/\D/g, "");
-      if (digits.length === 10) return "91" + digits;
-      return digits;
+    function saveOrders(list) {
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
     }
 
-    function buildCustomerTrackUrl(orderId) {
-      const url = new URL("index.html", window.location.href);
-      url.search = "";
-      url.hash = "";
-      url.searchParams.set("order", orderId);
-      return url.href;
-    }
-
-    function buildStudentWhatsAppMessage(order) {
-      const symbol = order.currency || "₹";
-      const trackUrl = buildCustomerTrackUrl(order.orderId);
-      const orderSubtotal = Number(order.subtotal ?? order.total ?? 0);
-      const orderDeliveryFee = Number(order.deliveryFee ?? 0);
-      const orderTotal = Number(order.total ?? (orderSubtotal + orderDeliveryFee));
-      const distanceLine =
-        order.distanceKm !== undefined && order.distanceKm !== null
-          ? ` (${order.distanceKm} km)`
-          : "";
-
-      const itemsText = (order.items || [])
-        .map((item) => `• ${item.qty}x ${item.name} — ${symbol}${item.price * item.qty}`)
-        .join("\n");
-
+    function customerWhatsAppMsg(o) {
+      const st = STATUSES.find((s) => s.id === o.status);
+      const lines = o.items.map((i) => "• " + i.qty + " × " + i.name + " — " + rupees(i.price * i.qty)).join("\n");
       return [
-        `🌙 *NI8BITE — ORDER UPDATE & ONLINE BILL*`,
-        `━━━━━━━━━━━━━━━━━━`,
-        `*Order ID:* ${order.orderId}`,
-        `*Current Status:* ${statusLabel(order.status)}`,
-        `*Student:* ${order.customerName || "Student"}`,
-        `*Drop Point:* ${order.address || order.table || "Hostel"}`,
-        order.distanceKm !== undefined && order.distanceKm !== null
-          ? `*Distance:* ${order.distanceKm} km`
-          : null,
-        `━━━━━━━━━━━━━━━━━━`,
-        `*Items:*`,
-        itemsText,
-        `━━━━━━━━━━━━━━━━━━`,
-        `*Subtotal:* ${symbol}${orderSubtotal}`,
-        `*Delivery${distanceLine}:* ${orderDeliveryFee === 0 ? "FREE" : symbol + orderDeliveryFee}`,
-        `*TOTAL BILL:* ${symbol}${orderTotal}`,
-        `━━━━━━━━━━━━━━━━━━`,
-        `📍 *Track your order live here:*`,
-        trackUrl
+        "Hi " + o.customerName.split(" ")[0] + "! This is *NI8BITE* 🌙",
+        "",
+        "*Order " + o.code + ": " + statusLabel(o.status) + "*",
+        st ? st.msg : "",
+        o.status === "on_the_way" && o.rider ? "Rider: " + o.rider : "",
+        "",
+        lines,
+        "",
+        "Total: *" + rupees(o.total) + "* (" + o.paymentMethod + ")",
+        "Deliver to: " + o.address + (o.landmark ? ", " + o.landmark : ""),
+        "",
+        "Kitchen open 10 PM – 3 AM. Reply here if you need anything."
       ].filter(Boolean).join("\n");
     }
 
-    /* ---------- Auth gate ---------- */
-    function unlock() {
-      $("gate").hidden = true;
-      $("app").hidden = false;
-      start();
+    function updateOrder(id, patch) {
+      const orders = getOrders().map((o) => (o.id === id ? { ...o, ...patch, updatedAt: new Date().toISOString() } : o));
+      saveOrders(orders);
+      renderDashboard();
+      const updated = orders.find((o) => o.id === id);
+      if (updated && patch.status) {
+        showToast(updated.code + " updated to “" + statusLabel(patch.status) + "”. Tap WhatsApp to notify " + updated.customerName.split(" ")[0] + ".");
+      }
     }
 
-    $("gateForm").addEventListener("submit", (event) => {
-      event.preventDefault();
-      if ($("gateInput").value === PASSCODE) {
-        sessionStorage.setItem(AUTH_KEY, "1");
-        $("gateError").hidden = true;
-        unlock();
+    function printBill(o) {
+      const s = getSettings();
+      const w = window.open("", "_blank", "width=400,height=620");
+      if (!w) return;
+      w.document.write(
+        "<html><head><title>" + o.code + "</title><style>body{font-family:monospace;width:270px;margin:16px auto;color:#111}h1{text-align:center;margin:0}hr{border:0;border-top:1px dashed #111}.r{display:flex;justify-content:space-between}</style></head><body>" +
+        "<h1>NI8BITE</h1><p style='text-align:center;'>10 PM – 3 AM<br>" + s.address + "</p><hr>" +
+        "<div class='r'><b>" + o.code + "</b><span>" + o.paymentMethod + "</span></div>" +
+        "<p>" + o.customerName + " · " + o.mobile + "<br>" + o.placeType + " — " + o.address + (o.landmark ? "<br>(" + o.landmark + ")" : "") + "</p>" +
+        (o.note ? "<p><b>NOTE:</b> " + o.note + "</p>" : "") + "<hr>" +
+        o.items.map((i) => "<div class='r'><span>" + i.qty + "× " + i.name + "</span><span>₹" + i.price * i.qty + "</span></div>").join("") + "<hr>" +
+        "<div class='r'><b>TOTAL</b><b>₹" + o.total + "</b></div><hr><p style='text-align:center;'>Thank you. Good night!</p>" +
+        "<script>window.print()</" + "script></body></html>"
+      );
+      w.document.close();
+    }
+
+    function renderDashboard() {
+      const orders = getOrders();
+      const activeOrders = orders.filter((o) => o.status !== "cancelled");
+      const revenue = activeOrders.reduce((s, o) => s + o.total, 0);
+      const waiting = orders.filter((o) => o.status === "placed").length;
+      const cooking = orders.filter((o) => o.status === "preparing").length;
+      const onWay = orders.filter((o) => o.status === "on_the_way").length;
+      const qrCount = orders.filter((o) => (o.source || "").startsWith("QR")).length;
+
+      document.getElementById("kpiGrid").innerHTML = [
+        { num: rupees(revenue), label: "Sales on this board", sub: activeOrders.length + " orders" },
+        { num: waiting, label: "New orders waiting", sub: "Need kitchen start" },
+        { num: cooking, label: "In preparation", sub: onWay + " out for delivery" },
+        { num: qrCount, label: "From QR posters", sub: "Hostel, library & office" }
+      ]
+        .map(
+          (k) =>
+            '<div class="surface kpi-card"><div class="kpi-num">' + k.num + '</div><div style="font-weight:800;font-size:13.5px;">' + k.label + '</div><div class="text-mist" style="font-size:12.5px;">' + k.sub + "</div></div>"
+        )
+        .join("");
+
+      const recs = orders.filter((o) => o.recommendation);
+      const recsBox = document.getElementById("recsBox");
+      if (recs.length) {
+        recsBox.hidden = false;
+        document.getElementById("recsList").innerHTML = recs
+          .slice(0, 8)
+          .map(
+            (o) =>
+              '<div class="surface" style="min-width:260px;padding:14px;background:rgba(8,10,8,0.5);">' +
+              '<p style="margin:0;font-family:var(--font-serif);font-size:19px;">“' + o.recommendation + '”</p>' +
+              '<small class="text-mist" style="display:block;margin-top:8px;">' + o.customerName + " · " + o.placeType + " · " + o.code + "</small></div>"
+          )
+          .join("");
       } else {
-        $("gateError").hidden = false;
-        $("gateInput").value = "";
-        $("gateInput").focus();
+        recsBox.hidden = true;
       }
-    });
 
-    $("logoutBtn").addEventListener("click", () => {
-      sessionStorage.removeItem(AUTH_KEY);
-      location.reload();
-    });
+      const tabs = [
+        { id: "live", label: "Live board", n: orders.filter((o) => !["delivered", "cancelled"].includes(o.status)).length },
+        ...STATUSES.map((s) => ({ id: s.id, label: s.short, n: orders.filter((o) => o.status === s.id).length })),
+        { id: "all", label: "All orders", n: orders.length }
+      ];
+      document.getElementById("statusTabs").innerHTML = tabs
+        .map(
+          (t) =>
+            '<button type="button" class="cat-pill ' + (activeTab === t.id ? "active" : "") + '" data-tab="' + t.id + '">' + t.label + " (" + t.n + ")</button>"
+        )
+        .join("");
+      document.querySelectorAll("[data-tab]").forEach((b) => {
+        b.onclick = () => {
+          activeTab = b.dataset.tab;
+          renderDashboard();
+        };
+      });
 
-    /* ---------- Sound ---------- */
-    function unlockAudio() {
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.frequency.value = 660;
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
-        osc.connect(gain).connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.22);
-      } catch (error) { /* ignore */ }
-    }
+      const priority = { placed: 0, preparing: 1, on_the_way: 2, delivered: 3, cancelled: 4 };
+      const list = orders
+        .filter((o) => (activeTab === "all" ? true : activeTab === "live" ? !["delivered", "cancelled"].includes(o.status) : o.status === activeTab))
+        .filter((o) => (o.code + " " + o.customerName + " " + o.mobile + " " + o.address).toLowerCase().includes(searchTerm.toLowerCase()))
+        .sort((a, b) => (priority[a.status] ?? 9) - (priority[b.status] ?? 9) || new Date(b.createdAt) - new Date(a.createdAt));
 
-    async function enableAlerts() {
-      unlockAudio();
-      soundOn = true;
-      $("soundBtn").textContent = "🔔 Alerts on";
-      $("soundBtn").classList.add("btn-green");
-      if ("Notification" in window && Notification.permission === "default") {
-        try { await Notification.requestPermission(); } catch (error) { /* ignore */ }
+      const grid = document.getElementById("ordersGrid");
+      if (!list.length) {
+        grid.innerHTML = '<div class="surface" style="grid-column:1/-1;padding:48px;text-align:center;"><h3>No orders in this column</h3><p class="text-mist">Orders placed on index.html appear here automatically.</p></div>';
+        return;
       }
-    }
 
-    $("soundBtn").addEventListener("click", enableAlerts);
+      grid.innerHTML = list
+        .map((o) => {
+          const at = STATUSES.findIndex((s) => s.id === o.status);
+          const next = NEXT_STATUS[o.status];
+          return (
+            '<article class="surface" style="overflow:hidden;">' +
+            '<div class="order-card-head">' +
+            '<strong style="font-family:var(--font-display);font-size:21px;">' + o.code + "</strong>" +
+            '<span class="status-chip status-' + o.status + '">' + statusLabel(o.status) + "</span>" +
+            '<span class="text-mist" style="margin-left:auto;font-size:12px;font-weight:700;">' + (o.source || "Website") + "</span>" +
+            "</div>" +
+            '<div class="order-card-body">' +
+            o.items
+              .map(
+                (i) =>
+                  '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:14.5px;">' +
+                  '<span><strong style="background:var(--haldi);color:var(--midnight);padding:2px 8px;border-radius:8px;margin-right:8px;">' + i.qty + "</strong>" + i.name + "</span>" +
+                  '<span class="text-mist">' + rupees(i.price * i.qty) + "</span></div>"
+              )
+              .join("") +
+            (o.note ? '<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(223,74,50,0.12);border:1px solid rgba(223,74,50,0.3);color:#f0a08f;font-size:13px;font-weight:700;">Kitchen note: ' + o.note + "</div>" : "") +
+            '<div style="margin-top:12px;padding:14px;border-radius:16px;background:rgba(8,10,8,0.45);border:1px solid var(--line);">' +
+            '<div style="font-weight:800;">' + o.customerName + ' <span class="text-mist">· ' + o.mobile + "</span></div>" +
+            '<div class="text-mist" style="font-size:13px;margin-top:4px;"><strong style="color:var(--cream);">' + o.placeType + ".</strong> " + o.address + (o.landmark ? " — “" + o.landmark + "”" : "") + "</div>" +
+            '<div style="font-size:12px;color:var(--olive-soft);font-weight:700;margin-top:6px;">Timing: ' + o.slot + " · " + o.paymentMethod + " · Total " + rupees(o.total) + "</div>" +
+            "</div>" +
+            (o.recommendation ? '<p style="margin:10px 0 0;font-size:13px;color:var(--haldi-soft);">Recommendation: ' + o.recommendation + "</p>" : "") +
+            '<div class="step-btns">' +
+            STATUSES.map(
+              (s, idx) =>
+                '<button type="button" class="step-btn ' + (idx === at ? "current" : idx < at ? "done" : "") + '" data-status="' + s.id + '" data-oid="' + o.id + '">' + s.short + "</button>"
+            ).join("") +
+            "</div>" +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;">' +
+            (next && o.status !== "cancelled"
+              ? '<button type="button" class="btn btn-red" data-next="' + next.to + '" data-oid="' + o.id + '">' + next.label + "</button>"
+              : "") +
+            '<a class="btn btn-wa" target="_blank" rel="noreferrer" href="' + waLink("91" + o.mobile, customerWhatsAppMsg(o)) + '">WhatsApp ' + o.customerName.split(" ")[0] + "</a>" +
+            '<a class="btn btn-ghost" href="tel:+91' + o.mobile + '">Call</a>' +
+            '<button type="button" class="btn btn-ghost" data-print="' + o.id + '">Bill</button>' +
+            '<select class="field" style="width:auto;padding:8px 10px;font-size:12.5px;" data-rider="' + o.id + '">' +
+            '<option value="">No rider</option>' +
+            RIDERS.map((r) => '<option value="' + r + '" ' + (o.rider === r ? "selected" : "") + ">" + r + "</option>").join("") +
+            "</select>" +
+            "</div></div></article>"
+          );
+        })
+        .join("");
 
-    function beep() {
-      if (!soundOn || !audioCtx) return;
-      const now = audioCtx.currentTime;
-      [0, 0.2].forEach((offset, index) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = index === 0 ? 880 : 1180;
-        gain.gain.setValueAtTime(0.0001, now + offset);
-        gain.gain.exponentialRampToValueAtTime(0.25, now + offset + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.18);
-        osc.connect(gain).connect(audioCtx.destination);
-        osc.start(now + offset);
-        osc.stop(now + offset + 0.2);
+      grid.querySelectorAll("[data-status]").forEach((b) => {
+        b.onclick = () => {
+          const id = Number(b.dataset.oid);
+          const st = b.dataset.status;
+          const ord = getOrders().find((x) => x.id === id);
+          updateOrder(id, { status: st, ...(st === "on_the_way" && ord && !ord.rider ? { rider: "Ravi" } : {}) });
+        };
+      });
+      grid.querySelectorAll("[data-next]").forEach((b) => {
+        b.onclick = () => {
+          const id = Number(b.dataset.oid);
+          const st = b.dataset.next;
+          const ord = getOrders().find((x) => x.id === id);
+          updateOrder(id, { status: st, ...(st === "on_the_way" && ord && !ord.rider ? { rider: "Ravi" } : {}) });
+        };
+      });
+      grid.querySelectorAll("[data-rider]").forEach((sel) => {
+        sel.onchange = () => updateOrder(Number(sel.dataset.rider), { rider: sel.value });
+      });
+      grid.querySelectorAll("[data-print]").forEach((b) => {
+        b.onclick = () => {
+          const ord = getOrders().find((x) => x.id === Number(b.dataset.print));
+          if (ord) printBill(ord);
+        };
       });
     }
 
-    let titleTimer = null;
-    function flashTitle() {
-      if (!document.hidden) return;
-      const original = "Ni8Bite — Kitchen & Dispatch";
-      let flip = false;
-      clearInterval(titleTimer);
-      titleTimer = setInterval(() => {
-        document.title = flip ? original : "🔔 NEW HOSTEL ORDER";
-        flip = !flip;
-      }, 900);
-      window.addEventListener("focus", () => {
-        clearInterval(titleTimer);
-        document.title = original;
-      }, { once: true });
+    function unlock() {
+      document.getElementById("pinGate").hidden = true;
+      document.getElementById("kitchenApp").hidden = false;
+      renderDashboard();
     }
 
-    /* ---------- Data ---------- */
-    const configured =
-      firebaseConfig &&
-      firebaseConfig.databaseURL &&
-      !firebaseConfig.databaseURL.includes("PASTE") &&
-      !firebaseConfig.apiKey.includes("PASTE");
-
-    function start() {
-      if (!configured) {
-        $("setupWarning").hidden = false;
-        $("liveDot").classList.add("off");
-        $("liveDot").textContent = "Offline";
-        render();
-        return;
-      }
+    async function init() {
       try {
-        db = getDatabase(initializeApp(firebaseConfig));
-        fbReady = true;
-      } catch (error) {
-        $("setupWarning").hidden = false;
-        return;
-      }
+        const res = await fetch("./menu-data.json");
+        const data = await res.json();
+        if (data.brand && data.brand.kitchenPin) KITCHEN_PIN = data.brand.kitchenPin;
+        if (data.brand && data.brand.defaultSettings) DEFAULT_SETTINGS = data.brand.defaultSettings;
+      } catch (_) {}
 
-      onValue(ref(db, `orders/${CAFE_ID}`), (snap) => {
-        const next = snap.val() || {};
-        const beforeConfirmed = Object.values(orders)
-          .filter((o) => normalizeStatus(o.status) === "confirmed")
-          .map((o) => o.orderId);
-        const afterConfirmed = Object.values(next)
-          .filter((o) => normalizeStatus(o.status) === "confirmed")
-          .map((o) => o.orderId);
-        const fresh = afterConfirmed.filter((id) => !beforeConfirmed.includes(id));
+      if (sessionStorage.getItem(PIN_SESSION) === "1") unlock();
 
-        orders = next;
-
-        if (initialised && fresh.length) {
-          beep();
-          flashTitle();
-          if ("Notification" in window && Notification.permission === "granted") {
-            try {
-              const first = orders[fresh[0]] || {};
-              new Notification("New Ni8Bite Hostel Order", {
-                body: `${fresh[0]} · ${first.customerName || "Student"} · ${first.address || ""}`
-              });
-            } catch (error) { /* ignore */ }
-          }
+      document.getElementById("pinForm").onsubmit = (e) => {
+        e.preventDefault();
+        const val = document.getElementById("pinInput").value.trim();
+        if (val === KITCHEN_PIN) {
+          sessionStorage.setItem(PIN_SESSION, "1");
+          unlock();
+        } else {
+          const err = document.getElementById("pinErr");
+          err.textContent = "Wrong PIN. Demo PIN is " + KITCHEN_PIN + ".";
+          err.hidden = false;
         }
-        initialised = true;
-        render();
+      };
+
+      document.getElementById("lockBtn").onclick = () => {
+        sessionStorage.removeItem(PIN_SESSION);
+        document.getElementById("kitchenApp").hidden = true;
+        document.getElementById("pinGate").hidden = false;
+        document.getElementById("pinInput").value = "";
+      };
+
+      document.getElementById("refreshBtn").onclick = renderDashboard;
+      document.getElementById("searchOrders").oninput = (e) => {
+        searchTerm = e.target.value;
+        renderDashboard();
+      };
+
+      const modal = document.getElementById("settingsModal");
+      document.getElementById("openSettingsBtn").onclick = () => {
+        const s = getSettings();
+        document.getElementById("setWa").value = s.whatsapp;
+        document.getElementById("setUpi").value = s.upi;
+        document.getElementById("setAddr").value = s.address;
+        modal.classList.add("open");
+      };
+      document.getElementById("closeSettingsBtn").onclick = () => modal.classList.remove("open");
+      document.getElementById("settingsForm").onsubmit = (e) => {
+        e.preventDefault();
+        localStorage.setItem(
+          SETTINGS_KEY,
+          JSON.stringify({
+            whatsapp: document.getElementById("setWa").value.replace(/\D/g, "") || DEFAULT_SETTINGS.whatsapp,
+            upi: document.getElementById("setUpi").value.trim() || DEFAULT_SETTINGS.upi,
+            address: document.getElementById("setAddr").value.trim() || DEFAULT_SETTINGS.address
+          })
+        );
+        modal.classList.remove("open");
+        showToast("Settings saved for index.html & kitchen.html.");
+      };
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === ORDERS_KEY && sessionStorage.getItem(PIN_SESSION) === "1") {
+          renderDashboard();
+          showToast("New order received on the kitchen board!");
+        }
       });
+      setInterval(() => {
+        if (sessionStorage.getItem(PIN_SESSION) === "1") renderDashboard();
+      }, 4000);
     }
 
-    /* ---------- Rendering ---------- */
-    function timeAgo(ts) {
-      const seconds = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-      if (seconds < 60) return "just now";
-      const minutes = Math.floor(seconds / 60);
-      if (minutes < 60) return `${minutes} min ago`;
-      const hours = Math.floor(minutes / 60);
-      return `${hours} h ${minutes % 60} min ago`;
-    }
-
-    function money(amount, currency) {
-      return (currency || "₹") + Number(amount || 0).toLocaleString("en-IN");
-    }
-
-    function statusButtons(order) {
-      const id = esc(order.orderId);
-      const s = normalizeStatus(order.status);
-      switch (s) {
-        case "confirmed":
-          return `
-            <button class="btn btn-primary" type="button" data-act="preparing" data-id="${id}">🍳 Start Preparing</button>
-            <button class="btn btn-red" type="button" data-act="cancelled" data-id="${id}">Cancel</button>`;
-        case "preparing":
-          return `
-            <button class="btn btn-yellow" type="button" data-act="out_for_delivery" data-id="${id}">🛵 Out for Delivery</button>`;
-        case "out_for_delivery":
-          return `
-            <button class="btn btn-primary" type="button" data-act="delivered" data-id="${id}">✅ Complete Delivery</button>`;
-        default:
-          return "";
-      }
-    }
-
-    function render() {
-      const list = Object.values(orders);
-      $("cConfirmed").textContent = list.filter((o) => normalizeStatus(o.status) === "confirmed").length;
-      $("cPrep").textContent = list.filter((o) => normalizeStatus(o.status) === "preparing").length;
-      $("cOut").textContent = list.filter((o) => normalizeStatus(o.status) === "out_for_delivery").length;
-      $("cDone").textContent = list.filter((o) => normalizeStatus(o.status) === "delivered").length;
-
-      const shown = list
-        .filter((o) => normalizeStatus(o.status) === activeTab)
-        .sort((a, b) => (activeTab === "delivered" ? b.createdAt - a.createdAt : a.createdAt - b.createdAt));
-
-      if (!shown.length) {
-        const messages = {
-          confirmed: ["No new hostel orders", "New student orders pop up here automatically with a sound alert."],
-          preparing: ["Nothing in the kitchen", "Tap “Start Preparing” on a confirmed order."],
-          out_for_delivery: ["No riders out right now", "Tap “Out for Delivery” when the order leaves for the hostel."],
-          delivered: ["No delivered orders yet", "Completed hostel deliveries are saved here."]
-        }[activeTab];
-        $("board").innerHTML = `<div class="empty-board"><strong>${messages[0]}</strong>${messages[1]}</div>`;
-        return;
-      }
-
-      $("board").innerHTML = shown.map((order) => {
-        const s = normalizeStatus(order.status);
-        const waPhone = cleanPhone(order.phone || "");
-        const waText = encodeURIComponent(buildStudentWhatsAppMessage(order));
-        const waHref = waPhone
-          ? `https://wa.me/${waPhone}?text=${waText}`
-          : `https://wa.me/?text=${waText}`;
-
-        const orderSubtotal = Number(order.subtotal ?? order.total ?? 0);
-        const orderDeliveryFee = Number(order.deliveryFee ?? 0);
-        const orderTotal = Number(order.total ?? (orderSubtotal + orderDeliveryFee));
-        const distanceLabel =
-          order.distanceKm !== undefined && order.distanceKm !== null
-            ? ` (${esc(String(order.distanceKm))} km)`
-            : "";
-
-        return `
-          <article class="order" data-status="${esc(s)}">
-            <div class="order-top">
-              <div>
-                <strong class="order-id">${esc(order.orderId)}</strong>
-                <span class="order-time" data-ts="${order.createdAt}">${timeAgo(order.createdAt)}</span>
-              </div>
-              <span class="order-status-pill">${esc(statusLabel(s))}</span>
-            </div>
-            <div class="student-box">
-              <div><span>Student:</span> <strong>${esc(order.customerName || "Hostel Student")}</strong></div>
-              <div><span>Phone:</span> <strong>${esc(order.phone || "—")}</strong></div>
-              <div><span>Hostel Drop:</span> <strong>${esc(order.address || order.table || "—")}</strong></div>
-              ${order.distanceKm !== undefined && order.distanceKm !== null ? `<div><span>Distance:</span> <strong>${esc(String(order.distanceKm))} km</strong></div>` : ""}
-              <div class="student-contacts">
-                ${order.phone ? `<a class="btn btn-sm" href="tel:${esc(order.phone)}">📞 Call Student</a>` : ""}
-                <a class="btn btn-sm btn-green" href="${waHref}" target="_blank" rel="noopener noreferrer">
-                  💬 WhatsApp Bill &amp; Track
-                </a>
-              </div>
-            </div>
-            <ul class="order-items">
-              ${(order.items || []).map((item) => `
-                <li>
-                  <span><i>${item.qty}×</i>${esc(item.name)}</span>
-                  <b>${money(item.price * item.qty, order.currency)}</b>
-                </li>`).join("")}
-            </ul>
-            ${order.note ? `<p class="order-note">📝 ${esc(order.note)}</p>` : ""}
-
-            <div class="order-summary">
-              <div class="order-summary-row">
-                <span>Subtotal</span>
-                <strong>${money(orderSubtotal, order.currency)}</strong>
-              </div>
-              <div class="order-summary-row">
-                <span>Delivery${distanceLabel}</span>
-                <strong>${orderDeliveryFee === 0 ? "FREE" : money(orderDeliveryFee, order.currency)}</strong>
-              </div>
-              <div class="order-summary-row order-summary-total">
-                <span>Total Bill</span>
-                <strong>${money(orderTotal, order.currency)}</strong>
-              </div>
-            </div>
-
-            <div class="order-actions">${statusButtons(order)}</div>
-          </article>`;
-      }).join("");
-    }
-
-    $("tabs").addEventListener("click", (event) => {
-      const button = event.target.closest("button[data-tab]");
-      if (!button) return;
-      activeTab = button.dataset.tab;
-      $("tabs").querySelectorAll("button").forEach((entry) => {
-        entry.classList.toggle("is-active", entry === button);
-      });
-      render();
-    });
-
-    $("board").addEventListener("click", async (event) => {
-      const button = event.target.closest("[data-act]");
-      if (!button || !fbReady) return;
-      const { act, id } = button.dataset;
-      button.disabled = true;
-      button.textContent = "Updating…";
-      try {
-        await update(ref(db, `orders/${CAFE_ID}/${id}`), { status: act });
-      } catch (error) {
-        button.disabled = false;
-        button.textContent = "Retry";
-      }
-    });
-
-    setInterval(() => {
-      document.querySelectorAll("[data-ts]").forEach((node) => {
-        node.textContent = timeAgo(Number(node.dataset.ts));
-      });
-    }, 30000);
-
-    /* ========== QR CODE SCRIPT START (remove if not needed) ========== */
-    const qrDialog = $("qrDialog");
-    const qrOpenBtn = $("qrOpenBtn");
-    let qrMode = "menu";
-
-    function buildKitchenQrTarget() {
-      const base = new URL(window.location.href);
-      base.search = "";
-      base.hash = "";
-      if (qrMode === "kitchen") return new URL("kitchen.html", base).href;
-      return new URL("index.html", base).href;
-    }
-
-    function refreshKitchenQr() {
-      if (!qrDialog) return;
-      const target = buildKitchenQrTarget();
-      const service = new URL("https://api.qrserver.com/v1/create-qr-code/");
-      service.searchParams.set("size", "380x380");
-      service.searchParams.set("margin", "14");
-      service.searchParams.set("data", target);
-      $("qrImage").src = service.toString();
-      $("qrImageLink").href = service.toString();
-      $("qrTarget").textContent = target;
-    }
-
-    qrOpenBtn?.addEventListener("click", () => {
-      if (!qrDialog) return;
-      qrMode = "menu";
-      qrDialog.querySelectorAll(".qr-tabs-k button").forEach((button) => {
-        button.classList.toggle("is-active", button.dataset.qr === "menu");
-      });
-      refreshKitchenQr();
-      qrDialog.showModal();
-    });
-
-    qrDialog?.querySelectorAll(".qr-tabs-k button").forEach((button) => {
-      button.addEventListener("click", () => {
-        qrMode = button.dataset.qr;
-        qrDialog.querySelectorAll(".qr-tabs-k button").forEach((entry) => {
-          entry.classList.toggle("is-active", entry === button);
-        });
-        refreshKitchenQr();
-      });
-    });
-
-    $("qrClose")?.addEventListener("click", () => qrDialog?.close());
-    qrDialog?.addEventListener("click", (event) => {
-      if (event.target === qrDialog) qrDialog.close();
-    });
-    /* ========== QR CODE SCRIPT END ========== */
-
-    if (sessionStorage.getItem(AUTH_KEY) === "1") unlock();
+    window.addEventListener("DOMContentLoaded", init);
   </script>
 </body>
 </html>
