@@ -2009,3 +2009,235 @@ textarea:focus-visible {
     animation-iteration-count: 1 !important;
   }
 }
+/* ============================================================
+   MINIMUM ORDER ₹50 + DISTANCE DELIVERY + QR CODE STYLES
+   ============================================================ */
+
+.distance-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-km {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quick-km button {
+  padding: 6px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.quick-km button:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.km-hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.cart-summary {
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border: 1.5px dashed var(--border);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.summary-row strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.summary-total {
+  margin: 6px 0 0 !important;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.summary-total span {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.summary-total strong {
+  color: var(--red);
+  font-family: "Outfit", sans-serif;
+  font-size: 20px;
+}
+
+.cart-warn--min {
+  border-color: var(--red);
+  background: var(--red-soft);
+  color: var(--red-dark);
+  font-weight: 600;
+}
+
+.cart-foot {
+  max-height: 72dvh;
+  overflow-y: auto;
+}
+
+.footer-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.footer-qr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1.5px solid var(--yellow);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--yellow);
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 800;
+  transition: all 0.16s ease;
+}
+
+.footer-qr-btn:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--red-dark);
+}
+
+/* QR dialog internals (dialog box styles already exist in styles.css) */
+.qr-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 14px 0 16px;
+  padding: 4px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.qr-tabs button {
+  flex: 1;
+  min-height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.qr-tabs button.is-active {
+  background: var(--red);
+  color: var(--white);
+}
+
+.qr-table-field {
+  margin-bottom: 14px;
+}
+
+.qr-table-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.qr-table-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  outline: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 13px;
+  text-align: center;
+}
+
+.qr-table-field input:focus {
+  border-color: var(--red);
+}
+
+.qr-frame {
+  display: grid;
+  width: 220px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 20px auto 14px;
+  padding: 10px;
+  place-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.qr-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qr-target {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.qr-image-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.qr-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+  .footer-right {
+    justify-content: flex-start;
+  }
+}
