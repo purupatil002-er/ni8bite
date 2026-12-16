@@ -148,7 +148,7 @@
       </p>
 
       <p class="menu-note" id="menuNote">
-        Late-night delivery straight to your hostel gate or block. Prices shown in ₹.
+        Late-night delivery straight to your hostel gate or block. Minimum order ₹50. Free delivery within 2 km.
       </p>
     </section>
 
@@ -158,7 +158,7 @@
         <h2>Curfew rules?<br><span>Zero problem.</span></h2>
         <p>
           We know the struggle — it’s 1:30 AM, assignments are due, the mess food
-          was terrible, and hostel gates are locked. Place your order in seconds,
+          was terrible, and hostel gates are locked. Place your order above ₹50,
           get your online bill on WhatsApp, and watch your order move from
           <strong>Confirmed → Preparing → Out for Delivery → Delivered</strong>.
         </p>
@@ -171,13 +171,13 @@
         <p class="eyebrow">How Ni8Bite works</p>
         <h3>Order. Track.<br>Paid via WhatsApp.</h3>
         <p>
-          Enter your hostel block &amp; phone number at checkout. We’ll send your
-          digital bill and live tracking link straight to WhatsApp and call you
-          when our rider reaches your drop point.
+          Enter your hostel block, distance &amp; phone number at checkout.
+          Free delivery within 2 km — beyond that, simple per-km delivery charges apply.
+          We’ll send your digital bill and live tracking link on WhatsApp.
         </p>
         <div class="about-pills">
-          <span>No leaving hostel</span>
-          <span>Live 4-step tracker</span>
+          <span>Min order ₹50</span>
+          <span>Free delivery ≤ 2 km</span>
           <span>WhatsApp digital bill</span>
         </div>
       </div>
@@ -193,7 +193,16 @@
           <small>LATE NIGHT HOSTEL DELIVERY</small>
         </span>
       </a>
-      <p class="footer-tagline">Open all night for hostel students.</p>
+
+      <div class="footer-right">
+        <p class="footer-tagline">Open all night for hostel students.</p>
+
+        <!-- ========== QR CODE START (remove this button + dialog + script if not needed) ========== -->
+        <button class="footer-qr-btn" id="qrOpen" type="button">
+          <span aria-hidden="true">▦</span> Generate QR Codes
+        </button>
+        <!-- ========== QR CODE END ========== -->
+      </div>
     </div>
     <div class="shell footer-bottom">
       <span>© <span id="year">2025</span> Ni8Bite — Fueling late-night students</span>
@@ -247,12 +256,55 @@
     </div>
   </dialog>
 
+  <!-- ========== QR CODE START (Menu Card QR + Kitchen QR dialog) ========== -->
+  <dialog class="qr-dialog" id="qrDialog" aria-labelledby="qrTitle">
+    <div class="qr-dialog__content">
+      <button class="qr-close" id="qrClose" type="button" aria-label="Close QR window">×</button>
+      <p class="eyebrow">Ni8Bite QR Codes</p>
+      <h2 id="qrTitle">Print &amp; Scan</h2>
+      <p class="qr-description">
+        Scan the <strong>Menu Card QR</strong> to order food, or the <strong>Kitchen QR</strong> for the kitchen &amp; dispatch board.
+      </p>
+
+      <div class="qr-tabs" role="tablist">
+        <button type="button" data-qr="menu" class="is-active" role="tab">Menu Card QR</button>
+        <button type="button" data-qr="kitchen" role="tab">Kitchen QR</button>
+      </div>
+
+      <div class="qr-table-field" id="qrHostelField">
+        <label for="qrHostelInput">Default hostel / block name (optional)</label>
+        <input id="qrHostelInput" type="text" maxlength="40" placeholder="e.g. Boys Hostel B">
+      </div>
+
+      <div class="qr-frame">
+        <img id="qrImage" src="" alt="QR code for Ni8Bite">
+      </div>
+
+      <code class="qr-target" id="qrTarget"></code>
+
+      <a class="qr-image-link" id="qrImageLink" href="#" target="_blank" rel="noopener noreferrer">
+        Open QR image to save or print ↗
+      </a>
+
+      <p class="qr-note">
+        Menu Card QR opens the ordering page. Kitchen QR opens <code>kitchen.html</code> for the chef/rider.
+      </p>
+    </div>
+  </dialog>
+  <!-- ========== QR CODE END ========== -->
+
   <div class="toast" id="toast" role="status"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getDatabase, ref, set, get, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
     import { firebaseConfig, CAFE_ID } from "./firebase-config.js";
+
+    /* ========== ORDER RULES (edit here if you want to change) ========== */
+    const MIN_ORDER_AMOUNT = 50;          // Minimum cart subtotal to place an order (₹)
+    const FREE_DELIVERY_KM = 2;           // Free delivery up to this distance (km)
+    const DELIVERY_CHARGE_PER_KM = 10;    // ₹ per extra km above FREE_DELIVERY_KM
+    /* ================================================================== */
 
     const CART_KEY = "nightbiteCart";
     const CUSTOMER_KEY = "nightbiteCustomer";
@@ -277,6 +329,7 @@
     let fbReady = false;
     let placing = false;
     let stopTracking = null;
+    let deliveryDistance = 1;
 
     const params = new URLSearchParams(location.search);
     const hostelParam = (params.get("hostel") || params.get("table") || "").trim();
@@ -309,7 +362,7 @@
 
     function money(amount) {
       const symbol = (menuData && menuData.settings && menuData.settings.currency) || "₹";
-      return symbol + Number(amount).toLocaleString("en-IN");
+      return symbol + Number(amount || 0).toLocaleString("en-IN");
     }
 
     function toast(message) {
@@ -325,6 +378,19 @@
       return digits;
     }
 
+    function calculateDeliveryFee(distanceKm) {
+      const km = Math.max(0, Number(distanceKm) || 0);
+      if (km <= FREE_DELIVERY_KM) return 0;
+      return Math.ceil(km - FREE_DELIVERY_KM) * DELIVERY_CHARGE_PER_KM;
+    }
+
+    function deliveryHintText(distanceKm) {
+      const km = Math.max(0, Number(distanceKm) || 0);
+      const fee = calculateDeliveryFee(km);
+      if (fee === 0) return `✅ FREE delivery within ${FREE_DELIVERY_KM} km`;
+      return `🛵 Delivery charge: ${money(fee)} (${"₹"}${DELIVERY_CHARGE_PER_KM} per km above ${FREE_DELIVERY_KM} km)`;
+    }
+
     function getItem(id) {
       return menuData ? menuData.items.find((item) => item.id === id) : null;
     }
@@ -336,14 +402,16 @@
 
     function cartTotals() {
       let count = 0;
-      let total = 0;
+      let subtotal = 0;
       cart.forEach((line) => {
         const item = getItem(line.id);
         if (!item) return;
         count += line.qty;
-        total += Number(item.price) * line.qty;
+        subtotal += Number(item.price) * line.qty;
       });
-      return { count, total };
+      const distanceKm = Math.max(0, Number(deliveryDistance) || 0);
+      const deliveryFee = calculateDeliveryFee(distanceKm);
+      return { count, subtotal, distanceKm, deliveryFee, total: subtotal + deliveryFee };
     }
 
     function normalizeStatus(status) {
@@ -378,6 +446,14 @@
     function buildWhatsAppBill(order) {
       const symbol = order.currency || (menuData && menuData.settings && menuData.settings.currency) || "₹";
       const trackingUrl = buildTrackingUrl(order.orderId);
+      const orderSubtotal = Number(order.subtotal ?? order.total ?? 0);
+      const orderDeliveryFee = Number(order.deliveryFee ?? 0);
+      const orderTotal = Number(order.total ?? (orderSubtotal + orderDeliveryFee));
+      const distanceLine =
+        order.distanceKm !== undefined && order.distanceKm !== null
+          ? ` (${order.distanceKm} km)`
+          : "";
+
       const lines = (order.items || [])
         .map((item) => `• ${item.qty}x ${item.name} — ${symbol}${item.price * item.qty}`)
         .join("\n");
@@ -389,12 +465,17 @@
         `*Status:* ${statusTitle(order.status)}`,
         `*Student:* ${order.customerName || "Student"} (${order.phone || "—"})`,
         `*Delivery Address:* ${order.address || order.table || "Hostel"}`,
+        order.distanceKm !== undefined && order.distanceKm !== null
+          ? `*Distance:* ${order.distanceKm} km`
+          : null,
         order.note ? `*Note:* ${order.note}` : null,
         `━━━━━━━━━━━━━━━━━━`,
         `*Order Items:*`,
         lines,
         `━━━━━━━━━━━━━━━━━━`,
-        `*TOTAL BILL:* ${symbol}${order.total}`,
+        `*Subtotal:* ${symbol}${orderSubtotal}`,
+        `*Delivery${distanceLine}:* ${orderDeliveryFee === 0 ? "FREE" : symbol + orderDeliveryFee}`,
+        `*TOTAL BILL:* ${symbol}${orderTotal}`,
         `━━━━━━━━━━━━━━━━━━`,
         `📍 *Track live order status:*`,
         trackingUrl
@@ -596,13 +677,76 @@
     }
 
     /* ---------- Cart UI ---------- */
+    function updateDeliverySummary() {
+      const { count, subtotal, distanceKm, deliveryFee, total } = cartTotals();
+
+      if ($("sumSubtotal")) $("sumSubtotal").textContent = money(subtotal);
+      if ($("sumDelivery")) $("sumDelivery").textContent = deliveryFee === 0 ? "FREE" : money(deliveryFee);
+      if ($("sumDeliveryLabel")) $("sumDeliveryLabel").textContent = `Delivery (${distanceKm} km)`;
+      if ($("sumTotal")) $("sumTotal").textContent = money(total);
+      if ($("deliveryHint")) $("deliveryHint").textContent = deliveryHintText(distanceKm);
+
+      const warnEl = $("minOrderWarn");
+      if (warnEl) {
+        warnEl.textContent = `Minimum order value is ${money(MIN_ORDER_AMOUNT)}. Add ${money(Math.max(0, MIN_ORDER_AMOUNT - subtotal))} more to place your order.`;
+      }
+
+      const btn = $("placeBtn");
+      if (btn) {
+        const blocked = subtotal < MIN_ORDER_AMOUNT;
+        btn.disabled = blocked;
+        btn.textContent = blocked
+          ? `Add ${money(MIN_ORDER_AMOUNT - subtotal)} more to order`
+          : "Place Order & Get Live ID →";
+      }
+
+      if (count > 0) {
+        if (subtotal < MIN_ORDER_AMOUNT) {
+          $("cartBarTotal").textContent = money(subtotal);
+          $("cartBarCount").textContent = `${count} ${count === 1 ? "item" : "items"} · Add ${money(MIN_ORDER_AMOUNT - subtotal)} more`;
+        } else {
+          $("cartBarTotal").textContent = money(total);
+          $("cartBarCount").textContent = `${count} ${count === 1 ? "item" : "items"} · incl. delivery`;
+        }
+      }
+    }
+
+    function bindCheckoutEvents() {
+      const distInput = $("orderDistance");
+      if (distInput) {
+        distInput.addEventListener("input", () => {
+          deliveryDistance = Math.max(0, Number(distInput.value) || 0);
+          updateDeliverySummary();
+        });
+      }
+
+      document.querySelectorAll(".quick-km button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const km = Number(btn.dataset.km) || 1;
+          deliveryDistance = km;
+          if (distInput) distInput.value = km;
+          updateDeliverySummary();
+        });
+      });
+    }
+
     function renderCartUI() {
-      const { count, total } = cartTotals();
+      const { count, subtotal, distanceKm, deliveryFee, total } = cartTotals();
+
       $("cartCount").textContent = count;
       $("cartCount").hidden = count === 0;
+
       cartBar.classList.toggle("show", count > 0 && !cartDrawer.classList.contains("show"));
-      $("cartBarTotal").textContent = money(total);
-      $("cartBarCount").textContent = `${count} ${count === 1 ? "item" : "items"} in cart`;
+
+      if (count > 0) {
+        if (subtotal < MIN_ORDER_AMOUNT) {
+          $("cartBarTotal").textContent = money(subtotal);
+          $("cartBarCount").textContent = `${count} ${count === 1 ? "item" : "items"} · Add ${money(MIN_ORDER_AMOUNT - subtotal)} more`;
+        } else {
+          $("cartBarTotal").textContent = money(total);
+          $("cartBarCount").textContent = `${count} ${count === 1 ? "item" : "items"} · incl. delivery`;
+        }
+      }
 
       if (!cartDrawer.classList.contains("show") || stopTracking) return;
 
@@ -615,7 +759,7 @@
         body.innerHTML = `
           <div class="cart-empty">
             <strong>Your cart is empty</strong>
-            <span>Add your late-night cravings from the menu to place an order.</span>
+            <span>Add your late-night cravings from the menu to place an order. Minimum order ${money(MIN_ORDER_AMOUNT)}.</span>
             ${lastOrderId ? `<div style="margin-top:16px;"><button class="link-btn" type="button" id="resumeLastOrderBtn">📍 Track last order (${esc(lastOrderId)})</button></div>` : ""}
           </div>`;
         foot.innerHTML = "";
@@ -646,6 +790,8 @@
           </li>`;
       }).join("")}</ul>`;
 
+      const blockedByMin = subtotal < MIN_ORDER_AMOUNT;
+
       foot.innerHTML = `
         <div class="cart-form-grid">
           <div class="cart-field">
@@ -659,22 +805,58 @@
               placeholder="10-digit WhatsApp number" value="${esc(savedCustomer.phone || "")}" required>
           </div>
         </div>
+
         <div class="cart-field">
           <label for="orderAddress">Hostel / Block / Room / Drop Gate *</label>
           <input id="orderAddress" type="text" maxlength="100"
             placeholder="e.g. Boys Hostel B, Room 204 (Drop at Gate 2)"
             value="${esc(hostelParam || savedCustomer.address || "")}" required>
         </div>
+
+        <div class="cart-field">
+          <label for="orderDistance">Distance from Ni8Bite (km) *</label>
+          <div class="distance-row">
+            <input id="orderDistance" type="number" min="0" max="50" step="0.1"
+              value="${esc(String(distanceKm))}" required>
+            <div class="quick-km">
+              <button type="button" data-km="1">1 km</button>
+              <button type="button" data-km="2">2 km</button>
+              <button type="button" data-km="3">3 km</button>
+              <button type="button" data-km="5">5 km</button>
+            </div>
+          </div>
+          <span class="km-hint" id="deliveryHint">${deliveryHintText(distanceKm)}</span>
+        </div>
+
         <div class="cart-field">
           <label for="orderNote">Instructions for Chef / Rider (optional)</label>
           <textarea id="orderNote" maxlength="120" placeholder="Call when outside gate, don't ring bell, extra spicy…"></textarea>
         </div>
+
         ${fbReady ? "" : `<p class="cart-warn">Firebase isn't connected yet. Add your Firebase keys to <code>firebase-config.js</code> for live kitchen sync.</p>`}
-        <div class="cart-sum">
-          <span>Total Payable</span>
-          <strong>${money(total)}</strong>
+
+        ${blockedByMin ? `<p class="cart-warn cart-warn--min" id="minOrderWarn">Minimum order value is ${money(MIN_ORDER_AMOUNT)}. Add ${money(MIN_ORDER_AMOUNT - subtotal)} more to place your order.</p>` : ""}
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="sumSubtotal">${money(subtotal)}</strong>
+          </div>
+          <div class="summary-row">
+            <span id="sumDeliveryLabel">Delivery (${esc(String(distanceKm))} km)</span>
+            <strong id="sumDelivery">${deliveryFee === 0 ? "FREE" : money(deliveryFee)}</strong>
+          </div>
+          <div class="cart-sum summary-total">
+            <span>Total Payable</span>
+            <strong id="sumTotal">${money(total)}</strong>
+          </div>
         </div>
-        <button class="place-btn" id="placeBtn" type="button">Place Order &amp; Get Live ID →</button>`;
+
+        <button class="place-btn" id="placeBtn" type="button" ${blockedByMin ? "disabled" : ""}>
+          ${blockedByMin ? `Add ${money(MIN_ORDER_AMOUNT - subtotal)} more to order` : "Place Order & Get Live ID →"}
+        </button>`;
+
+      bindCheckoutEvents();
     }
 
     function openCart() {
@@ -731,6 +913,8 @@
       const phoneDigits = phoneRaw.replace(/\D/g, "");
       const address = ($("orderAddress")?.value || "").trim();
       const note = ($("orderNote")?.value || "").trim();
+      const distRaw = ($("orderDistance")?.value || "").trim();
+      const distanceKm = Number(distRaw);
 
       if (!customerName) {
         toast("Please enter your name");
@@ -747,8 +931,21 @@
         $("orderAddress")?.focus();
         return;
       }
+      if (!distRaw || !Number.isFinite(distanceKm) || distanceKm < 0) {
+        toast("Please enter distance from Ni8Bite in km");
+        $("orderDistance")?.focus();
+        return;
+      }
 
-      saveCustomer({ name: customerName, phone: phoneRaw, address });
+      deliveryDistance = distanceKm;
+
+      const preliminary = cartTotals();
+      if (preliminary.subtotal < MIN_ORDER_AMOUNT) {
+        toast(`Minimum order is ${money(MIN_ORDER_AMOUNT)}. Add ${money(MIN_ORDER_AMOUNT - preliminary.subtotal)} more.`);
+        return;
+      }
+
+      saveCustomer({ name: customerName, phone: phoneRaw, address, distance: distanceKm });
 
       placing = true;
       const button = $("placeBtn");
@@ -768,7 +965,10 @@
         };
       });
 
-      const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryFee = calculateDeliveryFee(distanceKm);
+      const total = subtotal + deliveryFee;
+
       let orderId;
       let savedOnline = false;
 
@@ -778,6 +978,9 @@
           const payload = {
             orderId,
             items,
+            subtotal,
+            distanceKm,
+            deliveryFee,
             total,
             currency: menuData.settings.currency || "₹",
             customerName,
@@ -801,6 +1004,9 @@
       const order = {
         orderId,
         items,
+        subtotal,
+        distanceKm,
+        deliveryFee,
         total,
         currency: menuData.settings.currency || "₹",
         customerName,
@@ -821,6 +1027,7 @@
 
       cart = [];
       saveCart();
+      renderCartUI();
       [...grid.querySelectorAll(".menu-card")].forEach((card) => refreshCardAction(card.dataset.id));
       showConfirmation(order, savedOnline);
       placing = false;
@@ -859,6 +1066,11 @@
     }
 
     function showConfirmation(order, savedOnline) {
+      if (stopTracking) {
+        stopTracking();
+        stopTracking = null;
+      }
+
       $("cartTitle").textContent = `Order ${order.orderId}`;
       $("cartSubtitle").textContent = order.address || "Hostel Delivery";
 
@@ -869,6 +1081,14 @@
         ? `https://wa.me/${cafePhone}?text=${encodedBill}`
         : `https://wa.me/?text=${encodedBill}`;
       const shareWaHref = `https://wa.me/?text=${encodedBill}`;
+
+      const orderSubtotal = Number(order.subtotal ?? order.total ?? 0);
+      const orderDeliveryFee = Number(order.deliveryFee ?? 0);
+      const orderTotal = Number(order.total ?? (orderSubtotal + orderDeliveryFee));
+      const distanceLabel =
+        order.distanceKm !== undefined && order.distanceKm !== null
+          ? ` (${esc(String(order.distanceKm))} km)`
+          : "";
 
       $("cartBody").innerHTML = `
         <div class="confirm">
@@ -896,6 +1116,7 @@
           <div class="delivery-card">
             <div><span>Student:</span> <strong>${esc(order.customerName || "—")} (${esc(order.phone || "—")})</strong></div>
             <div><span>Deliver to:</span> <strong>${esc(order.address || order.table || "—")}</strong></div>
+            ${order.distanceKm !== undefined && order.distanceKm !== null ? `<div><span>Distance:</span> <strong>${esc(String(order.distanceKm))} km</strong></div>` : ""}
             ${order.note ? `<div><span>Note:</span> <strong>${esc(order.note)}</strong></div>` : ""}
           </div>
 
@@ -906,9 +1127,17 @@
                   <span>${item.qty}× ${esc(item.name)}</span>
                   <b>${money(item.price * item.qty)}</b>
                 </li>`).join("")}
+              <li>
+                <span>Subtotal</span>
+                <b>${money(orderSubtotal)}</b>
+              </li>
+              <li>
+                <span>Delivery${distanceLabel}</span>
+                <b>${orderDeliveryFee === 0 ? "FREE" : money(orderDeliveryFee)}</b>
+              </li>
               <li class="receipt-total">
                 <span>Total Bill</span>
-                <b>${money(order.total)}</b>
+                <b>${money(orderTotal)}</b>
               </li>
             </ul>
           </div>
@@ -932,7 +1161,6 @@
       });
 
       if (savedOnline && fbReady) {
-        if (stopTracking) stopTracking();
         stopTracking = onValue(ref(db, `orders/${CAFE_ID}/${order.orderId}`), (snap) => {
           const liveOrder = snap.val();
           if (!liveOrder) return;
@@ -1072,6 +1300,65 @@
       if (event.key === "Escape" && cartDrawer.classList.contains("show")) closeCart();
     });
 
+    /* ========== QR CODE SCRIPT START (remove this block if you want to remove QR feature) ========== */
+    const qrDialog = $("qrDialog");
+    const qrImage = $("qrImage");
+    const qrTarget = $("qrTarget");
+    const qrImageLink = $("qrImageLink");
+    const qrHostelInput = $("qrHostelInput");
+    const qrHostelField = $("qrHostelField");
+    let qrMode = "menu";
+
+    function buildQrTarget() {
+      const base = new URL(window.location.href);
+      base.search = "";
+      base.hash = "";
+      if (qrMode === "kitchen") return new URL("kitchen.html", base).href;
+
+      const hostel = (qrHostelInput?.value || "").trim();
+      if (hostel) base.searchParams.set("hostel", hostel);
+      return base.href;
+    }
+
+    function refreshQr() {
+      const target = buildQrTarget();
+      const service = new URL("https://api.qrserver.com/v1/create-qr-code/");
+      service.searchParams.set("size", "420x420");
+      service.searchParams.set("margin", "14");
+      service.searchParams.set("data", target);
+      qrImage.src = service.toString();
+      qrImageLink.href = service.toString();
+      qrTarget.textContent = target;
+    }
+
+    $("qrOpen")?.addEventListener("click", () => {
+      qrMode = "menu";
+      document.querySelectorAll(".qr-tabs button").forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.qr === "menu");
+      });
+      if (qrHostelField) qrHostelField.hidden = false;
+      refreshQr();
+      qrDialog.showModal();
+    });
+
+    document.querySelectorAll(".qr-tabs button").forEach((button) => {
+      button.addEventListener("click", () => {
+        qrMode = button.dataset.qr;
+        document.querySelectorAll(".qr-tabs button").forEach((entry) => {
+          entry.classList.toggle("is-active", entry === button);
+        });
+        if (qrHostelField) qrHostelField.hidden = qrMode !== "menu";
+        refreshQr();
+      });
+    });
+
+    qrHostelInput?.addEventListener("input", refreshQr);
+    $("qrClose")?.addEventListener("click", () => qrDialog.close());
+    qrDialog?.addEventListener("click", (event) => {
+      if (event.target === qrDialog) qrDialog.close();
+    });
+    /* ========== QR CODE SCRIPT END ========== */
+
     /* ---------- Boot ---------- */
     $("year").textContent = new Date().getFullYear();
 
@@ -1087,6 +1374,11 @@
       menuData.settings = menuData.settings || {};
       loadCart();
       cart = cart.filter((line) => getItem(line.id));
+
+      const savedCustomer = loadSavedCustomer();
+      const savedDist = Number(savedCustomer.distance);
+      deliveryDistance =
+        Number.isFinite(savedDist) && savedDist >= 0 ? savedDist : 1;
 
       applySettings(menuData.settings);
       renderFilters();
