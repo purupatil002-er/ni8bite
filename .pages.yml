@@ -34,12 +34,10 @@ content:
           - name: menuNote
             label: Menu Footer Note
             type: text
-
       - name: categories
         label: Categories (Filter Buttons)
         type: string
         list: true
-
       - name: items
         label: Menu Items
         type: object
@@ -67,11 +65,11 @@ content:
             type: image
             required: false
           - name: tag
-            label: Top Badge Tag (e.g. ALL-NIGHTER FUEL)
+            label: Top Badge Tag
             type: string
             required: false
           - name: badge
-            label: Bottom Small Note (e.g. Extra cheesy)
+            label: Bottom Small Note
             type: string
             required: false
           - name: veg
