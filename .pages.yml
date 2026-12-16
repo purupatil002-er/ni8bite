@@ -58,7 +58,7 @@ content:
             label: Category
             type: select
             options:
-              values: [Maggies, Fries, Sandwiches, Snacks, Drinks]
+              values: [Bites, Burgers, Pizza, Drinks, Desserts]
           - name: image
             label: Dish photo
             type: image
