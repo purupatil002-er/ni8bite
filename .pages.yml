@@ -4,49 +4,52 @@ media:
 
 content:
   - name: menu
-    label: NightBite Menu
+    label: Ni8Bite Menu
     type: file
     path: menu-data.json
     format: json
     fields:
       - name: settings
-        label: NightBite settings
+        label: Ni8Bite Settings
         type: object
         fields:
           - name: cafeName
-            label: Brand name
+            label: Brand Name
             type: string
+            default: Ni8Bite
           - name: tagline
             label: Tagline
             type: string
+            default: LATE NIGHT HOSTEL DELIVERY
           - name: currency
-            label: Currency symbol
+            label: Currency Symbol
             type: string
+            default: ₹
           - name: whatsappNumber
-            label: NightBite WhatsApp number (with country code, e.g. 919876543210)
+            label: Ni8Bite WhatsApp Number (with country code, e.g. 919876543210)
             type: string
           - name: heroImage
-            label: Hero image
+            label: Hero Banner Image
             type: image
           - name: menuNote
-            label: Menu footer note
+            label: Menu Footer Note
             type: text
 
       - name: categories
-        label: Categories (filter buttons)
+        label: Categories (Filter Buttons)
         type: string
         list: true
 
       - name: items
-        label: Menu items
+        label: Menu Items
         type: object
         list: true
         fields:
           - name: id
-            label: ID (any unique text, e.g. item-13)
+            label: Unique Dish ID (e.g. item-26)
             type: string
           - name: name
-            label: Dish name
+            label: Dish Name
             type: string
           - name: description
             label: Description
@@ -58,19 +61,24 @@ content:
             label: Category
             type: select
             options:
-              values: [Bites, Burgers, Pizza, Drinks, Desserts]
+              values: [Maggies, Fries, Sandwiches, Snacks, Drinks]
           - name: image
-            label: Dish photo
+            label: Dish Photo
             type: image
+            required: false
           - name: tag
-            label: Image tag (e.g. ALL-NIGHTER FUEL)
+            label: Top Badge Tag (e.g. ALL-NIGHTER FUEL)
             type: string
+            required: false
           - name: badge
-            label: Small note (e.g. Extra cheesy)
+            label: Bottom Small Note (e.g. Extra cheesy)
             type: string
+            required: false
           - name: veg
-            label: Veg item
+            label: Veg Item
             type: boolean
+            default: true
           - name: available
-            label: Available (turn off for sold out)
+            label: Available Tonight (turn OFF if Sold Out)
             type: boolean
+            default: true
