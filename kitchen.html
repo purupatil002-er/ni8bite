@@ -8,436 +8,81 @@
   <title>Ni8Bite — Kitchen &amp; Dispatch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      color-scheme: light;
-      --bg: #fffaf5;
-      --white: #ffffff;
-      --surface-soft: #fff6db;
-      --ink: #1e1916;
-      --muted: #6e6259;
-      --red: #d9232d;
-      --red-dark: #b31822;
-      --red-soft: #ffecee;
-      --yellow: #ffc700;
-      --green: #15803d;
-      --green-soft: #dcfce7;
-      --border: rgba(30, 25, 22, 0.12);
-      --shadow: 0 10px 28px rgba(217, 35, 45, 0.08);
-    }
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    body {
-      min-width: 320px;
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse at 90% 0%, rgba(255, 199, 0, 0.18), transparent 28rem),
-        radial-gradient(ellipse at 0% 100%, rgba(217, 35, 45, 0.08), transparent 28rem),
-        var(--bg);
-      font-family: "DM Sans", sans-serif;
-      font-size: 14px;
-    }
-    button, a { font: inherit; color: inherit; text-decoration: none; }
-    h1, h2, h3 { font-family: "Outfit", sans-serif; }
-
-    /* Gate */
-    .gate { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; }
-    .gate-card {
-      width: min(370px, 100%);
-      padding: 34px 28px;
-      border: 2px solid var(--red);
-      border-radius: 24px;
-      background: var(--white);
-      box-shadow: 0 22px 50px rgba(217, 35, 45, 0.14);
-      text-align: center;
-    }
-    .gate-mark {
-      display: grid;
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 16px;
-      place-items: center;
-      border-radius: 16px;
-      background: var(--red);
-      color: var(--yellow);
-      font-family: "Outfit", sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-      transform: rotate(-5deg);
-    }
-    .gate-card h1 { margin: 0; font-size: 22px; }
-    .gate-card p { margin: 8px 0 18px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
-    .gate-card input {
-      width: 100%;
-      margin-bottom: 10px;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      outline: 0;
-      background: var(--bg);
-      color: var(--ink);
-      text-align: center;
-      font-size: 14px;
-    }
-    .gate-card input:focus { border-color: var(--red); background: var(--white); }
-    .gate-err { color: var(--red); font-size: 12px; font-weight: 600; margin: 0 0 10px; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 38px;
-      padding: 0 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      background: var(--white);
-      color: var(--ink);
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      transition: all 0.16s ease;
-    }
-    .btn:hover { border-color: var(--red); color: var(--red); }
-    .btn-primary { border-color: var(--red); background: var(--red); color: var(--white); }
-    .btn-primary:hover { background: var(--red-dark); border-color: var(--red-dark); color: var(--white); }
-    .btn-yellow { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
-    .btn-yellow:hover { filter: brightness(0.95); color: var(--ink); }
-    .btn-block { width: 100%; }
-    .btn-sm { min-height: 34px; padding: 0 12px; font-size: 11.5px; }
-    .btn-green { border-color: rgba(21,128,61,.35); background: var(--green-soft); color: var(--green); }
-    .btn-green:hover { border-color: var(--green); background: var(--green); color: var(--white); }
-    .btn-red { border-color: rgba(217,35,45,.35); background: var(--red-soft); color: var(--red); }
-    .btn-red:hover { border-color: var(--red); background: var(--red); color: var(--white); }
-
-    /* Topbar */
-    .topbar-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: var(--red);
-      color: var(--white);
-      box-shadow: 0 6px 20px rgba(217, 35, 45, 0.2);
-    }
-    .shell { max-width: 1120px; margin: 0 auto; padding: 0 18px 60px; }
-    .topbar-wrap .shell { padding-bottom: 0; }
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 0;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: "Outfit", sans-serif;
-      font-weight: 800;
-      font-size: 17px;
-      color: var(--white);
-    }
-    .brand em { color: var(--yellow); font-style: normal; }
-    .brand-mark {
-      display: grid;
-      width: 40px;
-      height: 40px;
-      place-items: center;
-      border-radius: 12px;
-      background: var(--yellow);
-      color: var(--red-dark);
-      font-size: 16px;
-      font-weight: 800;
-      transform: rotate(-5deg);
-    }
-    .topbar .btn {
-      border-color: rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--white);
-    }
-    .topbar .btn:hover { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
-    .topbar .btn-green { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
-    .topbar .btn-red { border-color: rgba(255,255,255,.45); background: rgba(0,0,0,.22); color: var(--white); }
-    .live {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--white);
-      color: var(--ink);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-    .live::before {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      content: "";
-      box-shadow: 0 0 8px rgba(21, 128, 61, 0.6);
-      animation: blink 2s infinite;
-    }
-    .live.off::before { background: var(--red); box-shadow: none; animation: none; }
-    @keyframes blink { 50% { opacity: 0.35; } }
-
-    /* Tabs */
-    .tabs { display: flex; gap: 8px; margin: 20px 0 22px; overflow-x: auto; scrollbar-width: none; }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tabs button {
-      flex: 0 0 auto;
-      min-height: 40px;
-      padding: 0 16px;
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      background: var(--white);
-      color: var(--ink);
-      cursor: pointer;
-      font-size: 12.5px;
-      font-weight: 700;
-      transition: all 0.16s ease;
-    }
-    .tabs button:hover { border-color: var(--red); color: var(--red); }
-    .tabs button b {
-      margin-left: 7px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 11px;
-    }
-    .tabs button.is-active { border-color: var(--red); background: var(--red); color: var(--white); }
-    .tabs button.is-active b { background: var(--yellow); color: var(--ink); }
-
-    /* Order cards */
-    .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-    .order {
-      display: flex;
-      flex-direction: column;
-      padding: 18px;
-      border: 1.5px solid var(--border);
-      border-top: 5px solid var(--red);
-      border-radius: 18px;
-      background: var(--white);
-      box-shadow: var(--shadow);
-    }
-    .order[data-status="confirmed"] { border-top-color: var(--red); animation: pop 350ms ease; }
-    .order[data-status="preparing"] { border-top-color: var(--yellow); }
-    .order[data-status="out_for_delivery"] { border-top-color: var(--green); }
-    @keyframes pop { from { transform: scale(0.97); opacity: 0; } }
-    .order-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .order-id {
-      display: block;
-      color: var(--red);
-      font-family: "Outfit", sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-    }
-    .order-time { color: var(--muted); font-size: 11px; }
-    .order-status-pill {
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .student-box {
-      display: grid;
-      gap: 5px;
-      margin-top: 12px;
-      padding: 11px 13px;
-      border: 1px solid rgba(255, 199, 0, 0.45);
-      border-radius: 12px;
-      background: var(--surface-soft);
-      font-size: 12px;
-    }
-    .student-box strong { color: var(--ink); }
-    .student-box span { color: var(--muted); }
-    .student-contacts { display: flex; gap: 7px; margin-top: 6px; }
-    .student-contacts a { flex: 1; }
-    .order-items { margin: 12px 0; padding: 0; list-style: none; }
-    .order-items li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 6px 0;
-      border-bottom: 1px dashed rgba(30, 25, 22, 0.08);
-      font-size: 13px;
-    }
-    .order-items li:last-child { border-bottom: 0; }
-    .order-items li span { color: var(--ink); font-weight: 500; }
-    .order-items li span i {
-      display: inline-block;
-      min-width: 24px;
-      color: var(--red);
-      font-style: normal;
-      font-weight: 800;
-      margin-right: 4px;
-    }
-    .order-items li b { color: var(--muted); font-weight: 600; white-space: nowrap; }
-    .order-note {
-      margin: 0 0 12px;
-      padding: 9px 12px;
-      border-left: 3px solid var(--red);
-      border-radius: 8px;
-      background: var(--red-soft);
-      color: var(--red-dark);
-      font-size: 11.5px;
-      line-height: 1.5;
-    }
-    .order-summary {
-      display: grid;
-      gap: 5px;
-      margin-top: 4px;
-      padding-top: 10px;
-      border-top: 1.5px dashed var(--border);
-    }
-    .order-summary-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .order-summary-row strong { color: var(--ink); font-weight: 700; }
-    .order-summary-total {
-      margin-top: 4px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--ink);
-      font-weight: 700;
-    }
-    .order-summary-total strong {
-      color: var(--red);
-      font-family: "Outfit", sans-serif;
-      font-size: 17px;
-      font-weight: 800;
-    }
-    .order-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .order-actions .btn { flex: 1; min-width: 120px; }
-    .empty-board {
-      grid-column: 1 / -1;
-      padding: 50px 20px;
-      border: 2px dashed rgba(217, 35, 45, 0.25);
-      border-radius: 18px;
-      background: var(--white);
-      color: var(--muted);
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-    .empty-board strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 15px; }
-    .warning {
-      margin: 16px 0 0;
-      padding: 12px 15px;
-      border: 1.5px solid var(--red);
-      border-radius: 14px;
-      background: var(--red-soft);
-      color: var(--red-dark);
-      font-size: 12px;
-      line-height: 1.7;
-    }
-
-    /* QR dialog */
-    .qr-dialog-k {
-      width: min(420px, calc(100% - 28px));
-      max-height: calc(100dvh - 32px);
-      margin: auto;
-      padding: 0;
-      overflow: auto;
-      border: 2px solid var(--red);
-      border-radius: 22px;
-      background: var(--white);
-      color: var(--ink);
-    }
-    .qr-dialog-k::backdrop { background: rgba(30,25,22,.55); backdrop-filter: blur(4px); }
-    .qr-content-k { position: relative; padding: 26px 22px; text-align: center; }
-    .qr-close-k {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 32px;
-      height: 32px;
-      border: 1.5px solid var(--border);
-      border-radius: 50%;
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 20px;
-      line-height: 1;
-      cursor: pointer;
-    }
-    .qr-content-k h2 { margin: 0 0 6px; font-size: 22px; }
-    .qr-desc-k { margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .qr-tabs-k {
-      display: flex;
-      gap: 6px;
-      padding: 4px;
-      margin-bottom: 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      background: var(--bg);
-    }
-    .qr-tabs-k button {
-      flex: 1;
-      min-height: 34px;
-      border: 0;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .qr-tabs-k button.is-active { background: var(--red); color: var(--white); }
-    .qr-frame-k {
-      width: 200px;
-      max-width: 100%;
-      aspect-ratio: 1;
-      margin: 0 auto 12px;
-      padding: 8px;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      background: #ffffff;
-    }
-    .qr-frame-k img { width: 100%; height: 100%; object-fit: contain; }
-    .qr-target-k { display: block; margin-bottom: 12px; word-break: break-all; color: var(--muted); font-size: 10px; }
-    .qr-link-k {
-      display: inline-flex;
-      min-height: 38px;
-      align-items: center;
-      padding: 0 16px;
-      border-radius: 999px;
-      background: var(--red);
-      color: var(--white);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    @media (max-width: 640px) {
-      .board { grid-template-columns: 1fr; }
-    }
+    :root{color-scheme:light;--bg:#fff8f0;--white:#fff;--surface-soft:#fff6db;--ink:#211713;--muted:#75665a;--red:#d9232d;--red-dark:#b31822;--red-soft:#ffecec;--yellow:#ffc700;--green:#15803d;--green-soft:#dcfce7;--border:rgba(33,23,19,.13);--shadow:0 10px 28px rgba(217,35,45,.08)}
+    *{box-sizing:border-box} [hidden]{display:none!important}
+    body{min-width:320px;margin:0;color:var(--ink);background:radial-gradient(ellipse at 90% 0%,rgba(255,199,0,.18),transparent 28rem),radial-gradient(ellipse at 0% 100%,rgba(217,35,45,.08),transparent 28rem),var(--bg);font-family:"DM Sans",sans-serif;font-size:14px}
+    button,a{font:inherit;color:inherit;text-decoration:none} h1,h2,h3{font-family:"Outfit",sans-serif}
+    .gate{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top right,rgba(255,199,0,.25),transparent 45%),radial-gradient(circle at bottom left,rgba(217,35,45,.14),transparent 45%),var(--bg)}
+    .gate-card{width:min(370px,100%);padding:34px 28px;border:2px solid var(--red);border-radius:24px;background:var(--white);box-shadow:0 22px 50px rgba(217,35,45,.14);text-align:center}
+    .gate-mark{display:grid;width:58px;height:58px;margin:0 auto 16px;place-items:center;border-radius:16px;background:var(--red);color:var(--yellow);font-family:"Outfit",sans-serif;font-size:22px;font-weight:800;transform:rotate(-5deg)}
+    .gate-card h1{margin:0;font-size:22px}.gate-card p{margin:8px 0 18px;color:var(--muted);font-size:12.5px;line-height:1.6}
+    .gate-card input{width:100%;margin-bottom:10px;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;outline:0;background:var(--bg);color:var(--ink);text-align:center;font-size:16px}
+    .gate-card input:focus{border-color:var(--red);background:#fff}
+    .gate-err{color:var(--red);font-size:12px;font-weight:700;margin:0 0 10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;border:1.5px solid var(--border);border-radius:999px;background:var(--white);color:var(--ink);cursor:pointer;font-size:12px;font-weight:700}
+    .btn:hover{border-color:var(--red);color:var(--red)}
+    .btn-primary{border-color:var(--red);background:var(--red);color:#fff}.btn-primary:hover{background:var(--red-dark);color:#fff}
+    .btn-yellow{border-color:var(--yellow);background:var(--yellow);color:var(--ink)}
+    .btn-block{width:100%}.btn-sm{min-height:34px;padding:0 12px;font-size:11.5px}
+    .btn-green{border-color:rgba(21,128,61,.35);background:var(--green-soft);color:var(--green)}
+    .btn-green:hover{border-color:var(--green);background:var(--green);color:#fff}
+    .btn-red{border-color:rgba(217,35,45,.35);background:var(--red-soft);color:var(--red)}
+    .btn-red:hover{border-color:var(--red);background:var(--red);color:#fff}
+    .topbar-wrap{position:sticky;top:0;z-index:10;background:var(--red);color:#fff;box-shadow:0 6px 20px rgba(217,35,45,.2)}
+    .shell{max-width:1120px;margin:0 auto;padding:0 18px 60px}.topbar-wrap .shell{padding-bottom:0}
+    .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:13px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-family:"Outfit",sans-serif;font-weight:800;font-size:17px;color:#fff}
+    .brand em{color:var(--yellow);font-style:normal}
+    .brand-mark{display:grid;width:40px;height:40px;place-items:center;border-radius:12px;background:var(--yellow);color:var(--red-dark);font-size:16px;font-weight:800;transform:rotate(-5deg)}
+    .topbar .btn{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff}
+    .topbar .btn:hover{border-color:var(--yellow);background:var(--yellow);color:var(--ink)}
+    .topbar .btn-green{border-color:var(--yellow);background:var(--yellow);color:var(--ink)}
+    .topbar .btn-red{border-color:rgba(255,255,255,.45);background:rgba(0,0,0,.22);color:#fff}
+    .live{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:#fff;color:var(--ink);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+    .live::before{width:7px;height:7px;border-radius:50%;background:var(--green);content:"";animation:blink 2s infinite}
+    .live.off::before{background:var(--red);animation:none}
+    @keyframes blink{50%{opacity:.35}}
+    .tabs{display:flex;gap:8px;margin:20px 0 22px;overflow-x:auto;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tabs button{flex:0 0 auto;min-height:40px;padding:0 16px;border:1.5px solid var(--border);border-radius:999px;background:#fff;cursor:pointer;font-size:12.5px;font-weight:700}
+    .tabs button b{margin-left:7px;padding:2px 8px;border-radius:999px;background:var(--surface-soft);font-size:11px}
+    .tabs button.is-active{border-color:var(--red);background:var(--red);color:#fff}
+    .tabs button.is-active b{background:var(--yellow);color:var(--ink)}
+    .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+    .order{display:flex;flex-direction:column;padding:18px;border:1.5px solid var(--border);border-top:5px solid var(--red);border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+    .order[data-status="confirmed"]{animation:pop .35s ease}
+    .order[data-status="preparing"]{border-top-color:var(--yellow)}
+    .order[data-status="out_for_delivery"]{border-top-color:var(--green)}
+    @keyframes pop{from{transform:scale(.97);opacity:0}}
+    .order-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+    .order-id{display:block;color:var(--red);font-family:"Outfit",sans-serif;font-size:20px;font-weight:800}
+    .order-time{color:var(--muted);font-size:11px}
+    .order-status-pill{padding:5px 10px;border-radius:999px;background:var(--surface-soft);color:var(--ink);font-size:11px;font-weight:700;white-space:nowrap}
+    .student-box{display:grid;gap:5px;margin-top:12px;padding:11px 13px;border:1px solid rgba(255,199,0,.45);border-radius:12px;background:var(--surface-soft);font-size:12px}
+    .student-box span{color:var(--muted)} .student-box strong{color:var(--ink)}
+    .student-contacts{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}.student-contacts a{flex:1}
+    .order-items{margin:12px 0;padding:0;list-style:none}
+    .order-items li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed rgba(33,23,19,.08);font-size:13px}
+    .order-items li:last-child{border-bottom:0}
+    .order-items li i{display:inline-block;min-width:24px;color:var(--red);font-style:normal;font-weight:800}
+    .order-items li b{color:var(--muted);font-weight:600;white-space:nowrap}
+    .order-note{margin:0 0 12px;padding:9px 12px;border-left:3px solid var(--red);border-radius:8px;background:var(--red-soft);color:var(--red-dark);font-size:11.5px;line-height:1.5}
+    .order-summary{border-top:1.5px dashed var(--border);padding-top:10px;display:grid;gap:5px}
+    .order-summary-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+    .order-summary-row strong{color:var(--ink)}
+    .order-summary-total{border-top:1px solid var(--border);padding-top:8px;margin-top:4px;font-size:13px;font-weight:700;color:var(--ink)}
+    .order-summary-total strong{color:var(--red);font-family:"Outfit",sans-serif;font-size:17px}
+    .order-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .order-actions .btn{flex:1;min-width:120px}
+    .empty-board{grid-column:1/-1;padding:50px 20px;border:2px dashed rgba(217,35,45,.25);border-radius:18px;background:#fff;color:var(--muted);text-align:center;font-size:13px;line-height:1.8}
+    .empty-board strong{display:block;margin-bottom:5px;color:var(--ink);font-size:15px}
+    .warning{margin:16px 0 0;padding:12px 15px;border:1.5px solid var(--red);border-radius:14px;background:var(--red-soft);color:var(--red-dark);font-size:12px;line-height:1.7}
+    @media(max-width:640px){.board{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <!-- Passcode gate -->
   <div class="gate" id="gate">
     <form class="gate-card" id="gateForm">
       <span class="gate-mark" aria-hidden="true">N8</span>
@@ -449,32 +94,20 @@
     </form>
   </div>
 
-  <!-- Kitchen board -->
   <div id="app" hidden>
-    <div class="topbar-wrap">
-      <div class="shell">
-        <header class="topbar">
-          <div class="brand">
-            <span class="brand-mark" aria-hidden="true">N8</span>
-            <span>Ni8<em>Bite</em> Kitchen &amp; Dispatch</span>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <span class="live" id="liveDot">Live</span>
-            <button class="btn btn-sm" id="soundBtn" type="button">🔔 Enable alerts</button>
-            <!-- ========== QR CODE START (delete this button to remove QR) ========== -->
-            <button class="btn btn-sm" id="qrOpenBtn" type="button">▦ QR Codes</button>
-            <!-- ========== QR CODE END ========== -->
-            <a class="btn btn-sm" href="index.html" target="_blank" rel="noopener">Menu ↗</a>
-            <button class="btn btn-sm btn-red" id="logoutBtn" type="button">Exit</button>
-          </div>
-        </header>
-      </div>
-    </div>
-
+    <div class="topbar-wrap"><div class="shell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">N8</span><span>Ni8<em>Bite</em> Kitchen &amp; Dispatch</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span class="live" id="liveDot">Live</span>
+          <button class="btn btn-sm" id="soundBtn" type="button">🔔 Enable alerts</button>
+          <a class="btn btn-sm" href="index.html" target="_blank" rel="noopener">Menu ↗</a>
+          <button class="btn btn-sm btn-red" id="logoutBtn" type="button">Exit</button>
+        </div>
+      </header>
+    </div></div>
     <div class="shell">
-      <div class="warning" id="setupWarning" hidden>
-        Firebase isn't connected yet. Add your keys to <code>firebase-config.js</code> so student orders reach this screen.
-      </div>
+      <div class="warning" id="setupWarning" hidden></div>
       <nav class="tabs" id="tabs" aria-label="Order status">
         <button type="button" data-tab="confirmed" class="is-active">Confirmed <b id="cConfirmed">0</b></button>
         <button type="button" data-tab="preparing">Preparing <b id="cPrep">0</b></button>
@@ -485,484 +118,197 @@
     </div>
   </div>
 
-  <!-- ========== QR CODE START (delete this dialog to remove QR) ========== -->
-  <dialog class="qr-dialog-k" id="qrDialog">
-    <div class="qr-content-k">
-      <button class="qr-close-k" id="qrClose" type="button" aria-label="Close">×</button>
-      <h2>Ni8Bite QR Codes</h2>
-      <p class="qr-desc-k">
-        <strong>Menu Card QR</strong> opens the ordering page. <strong>Kitchen QR</strong> opens this dispatch board.
-      </p>
-      <div class="qr-tabs-k">
-        <button type="button" data-qr="menu" class="is-active">Menu Card QR</button>
-        <button type="button" data-qr="kitchen">Kitchen QR</button>
-      </div>
-      <div class="qr-frame-k">
-        <img id="qrImage" src="" alt="QR code">
-      </div>
-      <code class="qr-target-k" id="qrTarget"></code>
-      <a class="qr-link-k" id="qrImageLink" href="#" target="_blank" rel="noopener noreferrer">
-        Open QR image ↗
-      </a>
-    </div>
-  </dialog>
-  <!-- ========== QR CODE END ========== -->
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
     import { firebaseConfig, CAFE_ID } from "./firebase-config.js";
 
-    const PASSCODE = "chef2024"; // ← change your kitchen passcode here
+    const PASSCODE = "chef2024"; // ← change this
     const AUTH_KEY = "ni8biteKitchenAuth";
     const $ = (id) => document.getElementById(id);
+    let db=null, fbReady=false, orders={}, activeTab="confirmed", initialised=false, started=false, soundOn=false, audioCtx=null;
 
-    let db = null;
-    let fbReady = false;
-    let orders = {};
-    let activeTab = "confirmed";
-    let initialised = false;
-    let soundOn = false;
-    let audioCtx = null;
-
-    function esc(value) {
-      return String(value ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
+    function esc(v){ return String(v ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"); }
+    function normalizeStatus(s){ if(!s||s==="new") return "confirmed"; if(s==="ready") return "out_for_delivery"; if(s==="completed") return "delivered"; return s; }
+    function statusLabel(s){ s=normalizeStatus(s); return {confirmed:"Order Confirmed ✅",preparing:"Preparing in Kitchen 🍳",out_for_delivery:"Out for Delivery 🛵",delivered:"Delivered 🎉",cancelled:"Cancelled ❌"}[s]||"Order Confirmed ✅"; }
+    function cleanPhone(raw){ const d=String(raw||"").replace(/\D/g,""); return d.length===10?"91"+d:d; }
+    function orderAmounts(order){
+      const items=order.items||[];
+      const calc=items.reduce((sum,i)=>sum+Number(i.price||0)*Number(i.qty||0),0);
+      const subtotal=Number(order.subtotal ?? calc ?? order.total ?? 0);
+      const deliveryFee=Number(order.deliveryFee ?? 0);
+      const total=Number(order.total ?? (subtotal+deliveryFee));
+      return {subtotal,deliveryFee,total};
     }
-
-    function normalizeStatus(status) {
-      if (!status || status === "new") return "confirmed";
-      if (status === "ready") return "out_for_delivery";
-      if (status === "completed") return "delivered";
-      return status;
-    }
-
-    function statusLabel(status) {
-      const s = normalizeStatus(status);
-      return {
-        confirmed: "Order Confirmed ✅",
-        preparing: "Preparing in Kitchen 🍳",
-        out_for_delivery: "Out for Delivery 🛵",
-        delivered: "Delivered 🎉",
-        cancelled: "Cancelled ❌"
-      }[s] || "Order Confirmed ✅";
-    }
-
-    function cleanPhone(raw) {
-      const digits = String(raw || "").replace(/\D/g, "");
-      if (digits.length === 10) return "91" + digits;
-      return digits;
-    }
-
-    function buildCustomerTrackUrl(orderId) {
-      const url = new URL("index.html", window.location.href);
-      url.search = "";
-      url.hash = "";
-      url.searchParams.set("order", orderId);
-      return url.href;
-    }
-
-    function buildStudentWhatsAppMessage(order) {
-      const symbol = order.currency || "₹";
-      const trackUrl = buildCustomerTrackUrl(order.orderId);
-      const subtotal = Number(order.subtotal ?? order.total ?? 0);
-      const deliveryFee = Number(order.deliveryFee ?? 0);
-      const total = Number(order.total ?? (subtotal + deliveryFee));
-      const distanceLine =
-        order.distanceKm !== undefined && order.distanceKm !== null
-          ? ` (${order.distanceKm} km)`
-          : "";
-
-      const itemsText = (order.items || [])
-        .map((item) => `• ${item.qty}x ${item.name} — ${symbol}${item.price * item.qty}`)
-        .join("\n");
-
-      const billRows = [
-        `*TOTAL BILL:* ${symbol}${total}`
-      ];
-
-      if (order.subtotal !== undefined) {
-        billRows.unshift(
-          `*Subtotal:* ${symbol}${subtotal}`,
-          `*Delivery${distanceLine}:* ${deliveryFee === 0 ? "FREE" : symbol + deliveryFee}`
-        );
+    function money(a,c){ return (c||"₹")+Number(a||0).toLocaleString("en-IN"); }
+    function buildCustomerTrackUrl(orderId){ const u=new URL("index.html",window.location.href); u.search=""; u.hash=""; u.searchParams.set("order",orderId); return u.href; }
+    function buildStudentWhatsAppMessage(order){
+      const symbol=order.currency||"₹"; const {subtotal,deliveryFee,total}=orderAmounts(order);
+      const dist=order.distanceKm!==undefined&&order.distanceKm!==null?` (${order.distanceKm} km)`:"";
+      const itemsText=(order.items||[]).map(i=>`• ${i.qty}x ${i.name} — ${symbol}${i.price*i.qty}`).join("\n");
+      const rows=[`🌙 *NI8BITE — ORDER UPDATE & ONLINE BILL*`,`━━━━━━━━━━━━━━━━━━`,`*Order ID:* ${order.orderId}`,`*Current Status:* ${statusLabel(order.status)}`,`*Student:* ${order.customerName||"Student"}`,`*Drop Point:* ${order.address||order.table||"Hostel"}`,
+        order.distanceKm!==undefined&&order.distanceKm!==null?`*Distance:* ${order.distanceKm} km`:null,
+        `━━━━━━━━━━━━━━━━━━`,`*Items:*`,itemsText,`━━━━━━━━━━━━━━━━━━`];
+      if(order.subtotal!==undefined||order.deliveryFee!==undefined||order.distanceKm!==undefined){
+        rows.push(`*Subtotal:* ${symbol}${subtotal}`,`*Delivery${dist}:* ${deliveryFee===0?"FREE":symbol+deliveryFee}`);
       }
-
-      return [
-        `🌙 *NI8BITE — ORDER UPDATE & ONLINE BILL*`,
-        `━━━━━━━━━━━━━━━━━━`,
-        `*Order ID:* ${order.orderId}`,
-        `*Current Status:* ${statusLabel(order.status)}`,
-        `*Student:* ${order.customerName || "Student"}`,
-        `*Drop Point:* ${order.address || order.table || "Hostel"}`,
-        order.distanceKm !== undefined && order.distanceKm !== null
-          ? `*Distance:* ${order.distanceKm} km`
-          : null,
-        `━━━━━━━━━━━━━━━━━━`,
-        `*Items:*`,
-        itemsText,
-        `━━━━━━━━━━━━━━━━━━`,
-        ...billRows,
-        `━━━━━━━━━━━━━━━━━━`,
-        `📍 *Track your order live here:*`,
-        trackUrl
-      ].filter(Boolean).join("\n");
+      rows.push(`*TOTAL BILL:* ${symbol}${total}`,`━━━━━━━━━━━━━━━━━━`,`📍 *Track your order live here:*`,buildCustomerTrackUrl(order.orderId));
+      return rows.filter(Boolean).join("\n");
     }
 
-    /* ---------- Auth gate ---------- */
-    function unlock() {
-      $("gate").hidden = true;
-      $("app").hidden = false;
-      start();
-    }
-
-    $("gateForm").addEventListener("submit", (event) => {
-      event.preventDefault();
-      if ($("gateInput").value === PASSCODE) {
-        sessionStorage.setItem(AUTH_KEY, "1");
-        $("gateError").hidden = true;
-        unlock();
-      } else {
-        $("gateError").hidden = false;
-        $("gateInput").value = "";
-        $("gateInput").focus();
-      }
+    function unlock(){ if($("gate").hidden) return; $("gate").hidden=true; $("app").hidden=false; start(); }
+    $("gateForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      if($("gateInput").value===PASSCODE){ sessionStorage.setItem(AUTH_KEY,"1"); $("gateError").hidden=true; unlock(); }
+      else { $("gateError").hidden=false; $("gateInput").value=""; $("gateInput").focus(); }
     });
+    $("logoutBtn").addEventListener("click",()=>{ sessionStorage.removeItem(AUTH_KEY); location.reload(); });
 
-    $("logoutBtn").addEventListener("click", () => {
-      sessionStorage.removeItem(AUTH_KEY);
-      location.reload();
-    });
-
-    /* ---------- Sound ---------- */
-    function unlockAudio() {
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.frequency.value = 660;
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
-        osc.connect(gain).connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.22);
-      } catch (error) { /* ignore */ }
+    function unlockAudio(){
+      try{
+        audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+        if(audioCtx.state==="suspended") audioCtx.resume();
+        const now=audioCtx.currentTime, osc=audioCtx.createOscillator(), g=audioCtx.createGain();
+        osc.frequency.value=660; g.gain.setValueAtTime(.0001,now); g.gain.exponentialRampToValueAtTime(.12,now+.02); g.gain.exponentialRampToValueAtTime(.0001,now+.2);
+        osc.connect(g).connect(audioCtx.destination); osc.start(now); osc.stop(now+.22);
+      }catch{}
     }
-
-    async function enableAlerts() {
-      unlockAudio();
-      soundOn = true;
-      $("soundBtn").textContent = "🔔 Alerts on";
-      $("soundBtn").classList.add("btn-green");
-      if ("Notification" in window && Notification.permission === "default") {
-        try { await Notification.requestPermission(); } catch (error) { /* ignore */ }
-      }
+    async function enableAlerts(){
+      unlockAudio(); soundOn=true;
+      $("soundBtn").textContent="🔔 Alerts on"; $("soundBtn").classList.add("btn-green");
+      if("Notification" in window&&Notification.permission==="default"){ try{ await Notification.requestPermission(); }catch{} }
     }
-
-    $("soundBtn").addEventListener("click", enableAlerts);
-
-    function beep() {
-      if (!soundOn || !audioCtx) return;
-      const now = audioCtx.currentTime;
-      [0, 0.2].forEach((offset, index) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = index === 0 ? 880 : 1180;
-        gain.gain.setValueAtTime(0.0001, now + offset);
-        gain.gain.exponentialRampToValueAtTime(0.25, now + offset + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.18);
-        osc.connect(gain).connect(audioCtx.destination);
-        osc.start(now + offset);
-        osc.stop(now + offset + 0.2);
-      });
+    $("soundBtn").addEventListener("click",enableAlerts);
+    function beep(){
+      if(!soundOn||!audioCtx) return;
+      try{
+        const now=audioCtx.currentTime;
+        [0,.2].forEach((off,idx)=>{
+          const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+          o.type="sine"; o.frequency.value=idx===0?880:1180;
+          g.gain.setValueAtTime(.0001,now+off); g.gain.exponentialRampToValueAtTime(.25,now+off+.02); g.gain.exponentialRampToValueAtTime(.0001,now+off+.18);
+          o.connect(g).connect(audioCtx.destination); o.start(now+off); o.stop(now+off+.2);
+        });
+      }catch{}
     }
-
-    let titleTimer = null;
-    function flashTitle() {
-      if (!document.hidden) return;
-      const original = "Ni8Bite — Kitchen & Dispatch";
-      let flip = false;
+    let titleTimer=null;
+    function flashTitle(){
+      if(!document.hidden) return;
+      const orig="Ni8Bite — Kitchen & Dispatch"; let flip=false;
       clearInterval(titleTimer);
-      titleTimer = setInterval(() => {
-        document.title = flip ? original : "🔔 NEW HOSTEL ORDER";
-        flip = !flip;
-      }, 900);
-      window.addEventListener("focus", () => {
-        clearInterval(titleTimer);
-        document.title = original;
-      }, { once: true });
+      titleTimer=setInterval(()=>{ document.title=flip?orig:"🔔 NEW HOSTEL ORDER"; flip=!flip; },900);
+      window.addEventListener("focus",()=>{ clearInterval(titleTimer); document.title=orig; },{once:true});
     }
 
-    /* ---------- Data ---------- */
-    const configured =
-      firebaseConfig &&
-      firebaseConfig.databaseURL &&
-      !firebaseConfig.databaseURL.includes("PASTE") &&
-      !firebaseConfig.apiKey.includes("PASTE");
-
-    function start() {
-      if (!configured) {
-        $("setupWarning").hidden = false;
-        $("liveDot").classList.add("off");
-        $("liveDot").textContent = "Offline";
-        render();
-        return;
+    const configured=firebaseConfig&&firebaseConfig.databaseURL&&!firebaseConfig.databaseURL.includes("PASTE")&&!firebaseConfig.apiKey.includes("PASTE");
+    function showWarning(html){ const w=$("setupWarning"); w.innerHTML=html; w.hidden=false; }
+    function start(){
+      if(started) return; started=true;
+      if(!configured){
+        $("liveDot").classList.add("off"); $("liveDot").textContent="Offline";
+        showWarning(`<strong>Firebase isn't connected.</strong> Add your real keys to <code>firebase-config.js</code> so student orders reach this screen.`);
+        render(); return;
       }
-      try {
-        db = getDatabase(initializeApp(firebaseConfig));
-        fbReady = true;
-      } catch (error) {
-        $("setupWarning").hidden = false;
-        return;
-      }
+      try{ db=getDatabase(initializeApp(firebaseConfig)); fbReady=true; }
+      catch(e){ showWarning(`<strong>Firebase failed to start.</strong> ${esc(e.message||e)}`); render(); return; }
 
-      onValue(ref(db, `orders/${CAFE_ID}`), (snap) => {
-        const next = snap.val() || {};
-        const beforeConfirmed = Object.values(orders)
-          .filter((o) => normalizeStatus(o.status) === "confirmed")
-          .map((o) => o.orderId);
-        const afterConfirmed = Object.values(next)
-          .filter((o) => normalizeStatus(o.status) === "confirmed")
-          .map((o) => o.orderId);
-        const fresh = afterConfirmed.filter((id) => !beforeConfirmed.includes(id));
-
-        orders = next;
-
-        if (initialised && fresh.length) {
-          beep();
-          flashTitle();
-          if ("Notification" in window && Notification.permission === "granted") {
-            try {
-              const first = orders[fresh[0]] || {};
-              new Notification("New Ni8Bite Hostel Order", {
-                body: `${fresh[0]} · ${first.customerName || "Student"} · ${first.address || ""}`
-              });
-            } catch (error) { /* ignore */ }
+      onValue(ref(db,`orders/${CAFE_ID}`),snap=>{
+        const raw=snap.val()||{};
+        const next={};
+        Object.entries(raw).forEach(([key,val])=>{ if(val&&typeof val==="object") next[key]={...val,orderId:val.orderId||key}; });
+        const before=Object.values(orders).filter(o=>normalizeStatus(o.status)==="confirmed").map(o=>o.orderId);
+        const after=Object.values(next).filter(o=>normalizeStatus(o.status)==="confirmed").map(o=>o.orderId);
+        const fresh=after.filter(id=>!before.includes(id));
+        orders=next;
+        $("setupWarning").hidden=true;
+        $("liveDot").classList.remove("off"); $("liveDot").textContent="Live";
+        if(initialised&&fresh.length){
+          beep(); flashTitle();
+          if("Notification" in window&&Notification.permission==="granted"){
+            try{ const f=orders[fresh[0]]||{}; new Notification("New Ni8Bite Hostel Order",{body:`${fresh[0]} · ${f.customerName||"Student"} · ${f.address||""}`}); }catch{}
           }
         }
-        initialised = true;
+        initialised=true; render();
+      },err=>{
+        console.error("Kitchen Firebase error:",err);
+        $("liveDot").classList.add("off"); $("liveDot").textContent="Offline";
+        showWarning(`<strong>Cannot load orders.</strong> ${esc(err.message||err)}<br>Check: 1) Rules published (from Step 0) &nbsp; 2) App Check set to <b>Monitor</b>, not Enforce &nbsp; 3) firebase-config.js is in the same folder as kitchen.html.`);
         render();
       });
     }
 
-    /* ---------- Rendering ---------- */
-    function timeAgo(ts) {
-      const seconds = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-      if (seconds < 60) return "just now";
-      const minutes = Math.floor(seconds / 60);
-      if (minutes < 60) return `${minutes} min ago`;
-      const hours = Math.floor(minutes / 60);
-      return `${hours} h ${minutes % 60} min ago`;
+    function timeAgo(ts){
+      const sec=Math.max(0,Math.floor((Date.now()-Number(ts||0))/1000));
+      if(sec<60) return "just now";
+      const min=Math.floor(sec/60); if(min<60) return `${min} min ago`;
+      return `${Math.floor(min/60)} h ${min%60} min ago`;
     }
-
-    function money(amount, currency) {
-      return (currency || "₹") + Number(amount || 0).toLocaleString("en-IN");
+    function statusButtons(order){
+      const id=esc(order.orderId), s=normalizeStatus(order.status);
+      if(s==="confirmed") return `<button class="btn btn-primary" type="button" data-act="preparing" data-id="${id}">🍳 Start Preparing</button><button class="btn btn-red" type="button" data-act="cancelled" data-id="${id}">Cancel</button>`;
+      if(s==="preparing") return `<button class="btn btn-yellow" type="button" data-act="out_for_delivery" data-id="${id}">🛵 Out for Delivery</button>`;
+      if(s==="out_for_delivery") return `<button class="btn btn-primary" type="button" data-act="delivered" data-id="${id}">✅ Complete Delivery</button>`;
+      return "";
     }
-
-    function statusButtons(order) {
-      const id = esc(order.orderId);
-      const s = normalizeStatus(order.status);
-      switch (s) {
-        case "confirmed":
-          return `
-            <button class="btn btn-primary" type="button" data-act="preparing" data-id="${id}">🍳 Start Preparing</button>
-            <button class="btn btn-red" type="button" data-act="cancelled" data-id="${id}">Cancel</button>`;
-        case "preparing":
-          return `
-            <button class="btn btn-yellow" type="button" data-act="out_for_delivery" data-id="${id}">🛵 Out for Delivery</button>`;
-        case "out_for_delivery":
-          return `
-            <button class="btn btn-primary" type="button" data-act="delivered" data-id="${id}">✅ Complete Delivery</button>`;
-        default:
-          return "";
+    function render(){
+      const list=Object.values(orders);
+      const count=k=>list.filter(o=>normalizeStatus(o.status)===k).length;
+      $("cConfirmed").textContent=count("confirmed"); $("cPrep").textContent=count("preparing"); $("cOut").textContent=count("out_for_delivery"); $("cDone").textContent=count("delivered");
+      const shown=list.filter(o=>normalizeStatus(o.status)===activeTab).sort((a,b)=>activeTab==="delivered"?b.createdAt-a.createdAt:a.createdAt-b.createdAt);
+      if(!shown.length){
+        const msg={confirmed:["No new hostel orders","New student orders pop up here automatically with a sound alert."],preparing:["Nothing in the kitchen","Tap “Start Preparing” on a confirmed order."],out_for_delivery:["No riders out right now","Tap “Out for Delivery” when the order leaves for the hostel."],delivered:["No delivered orders yet","Completed hostel deliveries are saved here."]}[activeTab];
+        $("board").innerHTML=`<div class="empty-board"><strong>${msg[0]}</strong>${msg[1]}</div>`; return;
       }
-    }
-
-    function render() {
-      const list = Object.values(orders);
-      $("cConfirmed").textContent = list.filter((o) => normalizeStatus(o.status) === "confirmed").length;
-      $("cPrep").textContent = list.filter((o) => normalizeStatus(o.status) === "preparing").length;
-      $("cOut").textContent = list.filter((o) => normalizeStatus(o.status) === "out_for_delivery").length;
-      $("cDone").textContent = list.filter((o) => normalizeStatus(o.status) === "delivered").length;
-
-      const shown = list
-        .filter((o) => normalizeStatus(o.status) === activeTab)
-        .sort((a, b) => (activeTab === "delivered" ? b.createdAt - a.createdAt : a.createdAt - b.createdAt));
-
-      if (!shown.length) {
-        const messages = {
-          confirmed: ["No new hostel orders", "New student orders pop up here automatically with a sound alert."],
-          preparing: ["Nothing in the kitchen", "Tap “Start Preparing” on a confirmed order."],
-          out_for_delivery: ["No riders out right now", "Tap “Out for Delivery” when the order leaves for the hostel."],
-          delivered: ["No delivered orders yet", "Completed hostel deliveries are saved here."]
-        }[activeTab];
-        $("board").innerHTML = `<div class="empty-board"><strong>${messages[0]}</strong>${messages[1]}</div>`;
-        return;
-      }
-
-      $("board").innerHTML = shown.map((order) => {
-        const s = normalizeStatus(order.status);
-        const waPhone = cleanPhone(order.phone || "");
-        const waText = encodeURIComponent(buildStudentWhatsAppMessage(order));
-        const waHref = waPhone
-          ? `https://wa.me/${waPhone}?text=${waText}`
-          : `https://wa.me/?text=${waText}`;
-
-        const subtotal = Number(order.subtotal ?? order.total ?? 0);
-        const deliveryFee = Number(order.deliveryFee ?? 0);
-        const total = Number(order.total ?? (subtotal + deliveryFee));
-        const distanceLabel =
-          order.distanceKm !== undefined && order.distanceKm !== null
-            ? ` (${esc(String(order.distanceKm))} km)`
-            : "";
-
-        const summaryBlock = order.subtotal !== undefined
-          ? `
-            <div class="order-summary">
-              <div class="order-summary-row">
-                <span>Subtotal</span>
-                <strong>${money(subtotal, order.currency)}</strong>
-              </div>
-              <div class="order-summary-row">
-                <span>Delivery${distanceLabel}</span>
-                <strong>${deliveryFee === 0 ? "FREE" : money(deliveryFee, order.currency)}</strong>
-              </div>
-              <div class="order-summary-row order-summary-total">
-                <span>Total Bill</span>
-                <strong>${money(total, order.currency)}</strong>
-              </div>
-            </div>`
-          : `
-            <div class="order-summary">
-              <div class="order-summary-row order-summary-total">
-                <span>Total Bill</span>
-                <strong>${money(total, order.currency)}</strong>
-              </div>
-            </div>`;
-
-        return `
-          <article class="order" data-status="${esc(s)}">
-            <div class="order-top">
-              <div>
-                <strong class="order-id">${esc(order.orderId)}</strong>
-                <span class="order-time" data-ts="${order.createdAt}">${timeAgo(order.createdAt)}</span>
-              </div>
-              <span class="order-status-pill">${esc(statusLabel(s))}</span>
+      $("board").innerHTML=shown.map(order=>{
+        const s=normalizeStatus(order.status);
+        const waPhone=cleanPhone(order.phone||"");
+        const waText=encodeURIComponent(buildStudentWhatsAppMessage(order));
+        const waHref=waPhone?`https://wa.me/${waPhone}?text=${waText}`:`https://wa.me/?text=${waText}`;
+        const {subtotal,deliveryFee,total}=orderAmounts(order);
+        const distLabel=order.distanceKm!==undefined&&order.distanceKm!==null?` (${esc(String(order.distanceKm))} km)`:"";
+        const hasBreakdown=order.subtotal!==undefined||order.deliveryFee!==undefined||order.distanceKm!==undefined;
+        const summary=hasBreakdown?`
+          <div class="order-summary">
+            <div class="order-summary-row"><span>Subtotal</span><strong>${money(subtotal,order.currency)}</strong></div>
+            <div class="order-summary-row"><span>Delivery${distLabel}</span><strong>${deliveryFee===0?"FREE":money(deliveryFee,order.currency)}</strong></div>
+            <div class="order-summary-row order-summary-total"><span>Total Bill</span><strong>${money(total,order.currency)}</strong></div>
+          </div>`
+          :`<div class="order-summary"><div class="order-summary-row order-summary-total"><span>Total Bill</span><strong>${money(total,order.currency)}</strong></div></div>`;
+        return `<article class="order" data-status="${esc(s)}">
+          <div class="order-top"><div><strong class="order-id">${esc(order.orderId)}</strong><span class="order-time" data-ts="${order.createdAt||0}">${timeAgo(order.createdAt)}</span></div><span class="order-status-pill">${esc(statusLabel(s))}</span></div>
+          <div class="student-box">
+            <div><span>Student:</span> <strong>${esc(order.customerName||"Hostel Student")}</strong></div>
+            <div><span>Phone:</span> <strong>${esc(order.phone||"—")}</strong></div>
+            <div><span>Hostel Drop:</span> <strong>${esc(order.address||order.table||"—")}</strong></div>
+            ${order.distanceKm!==undefined&&order.distanceKm!==null?`<div><span>Distance:</span> <strong>${esc(String(order.distanceKm))} km</strong></div>`:""}
+            <div class="student-contacts">
+              ${order.phone?`<a class="btn btn-sm" href="tel:${esc(order.phone)}">📞 Call Student</a>`:""}
+              <a class="btn btn-sm btn-green" href="${waHref}" target="_blank" rel="noopener noreferrer">💬 WhatsApp Bill &amp; Track</a>
             </div>
-            <div class="student-box">
-              <div><span>Student:</span> <strong>${esc(order.customerName || "Hostel Student")}</strong></div>
-              <div><span>Phone:</span> <strong>${esc(order.phone || "—")}</strong></div>
-              <div><span>Hostel Drop:</span> <strong>${esc(order.address || order.table || "—")}</strong></div>
-              ${order.distanceKm !== undefined && order.distanceKm !== null ? `<div><span>Distance:</span> <strong>${esc(String(order.distanceKm))} km</strong></div>` : ""}
-              <div class="student-contacts">
-                ${order.phone ? `<a class="btn btn-sm" href="tel:${esc(order.phone)}">📞 Call Student</a>` : ""}
-                <a class="btn btn-sm btn-green" href="${waHref}" target="_blank" rel="noopener noreferrer">
-                  💬 WhatsApp Bill &amp; Track
-                </a>
-              </div>
-            </div>
-            <ul class="order-items">
-              ${(order.items || []).map((item) => `
-                <li>
-                  <span><i>${item.qty}×</i>${esc(item.name)}</span>
-                  <b>${money(item.price * item.qty, order.currency)}</b>
-                </li>`).join("")}
-            </ul>
-            ${order.note ? `<p class="order-note">📝 ${esc(order.note)}</p>` : ""}
-            ${summaryBlock}
-            <div class="order-actions">${statusButtons(order)}</div>
-          </article>`;
+          </div>
+          <ul class="order-items">${(order.items||[]).map(i=>`<li><span><i>${i.qty}×</i>${esc(i.name)}</span><b>${money(i.price*i.qty,order.currency)}</b></li>`).join("")}</ul>
+          ${order.note?`<p class="order-note">📝 ${esc(order.note)}</p>`:""}
+          ${summary}
+          <div class="order-actions">${statusButtons(order)}</div>
+        </article>`;
       }).join("");
     }
 
-    $("tabs").addEventListener("click", (event) => {
-      const button = event.target.closest("button[data-tab]");
-      if (!button) return;
-      activeTab = button.dataset.tab;
-      $("tabs").querySelectorAll("button").forEach((entry) => {
-        entry.classList.toggle("is-active", entry === button);
-      });
+    $("tabs").addEventListener("click",e=>{
+      const b=e.target.closest("button[data-tab]"); if(!b) return;
+      activeTab=b.dataset.tab;
+      $("tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("is-active",x===b));
       render();
     });
-
-    $("board").addEventListener("click", async (event) => {
-      const button = event.target.closest("[data-act]");
-      if (!button || !fbReady) return;
-      const { act, id } = button.dataset;
-      button.disabled = true;
-      button.textContent = "Updating…";
-      try {
-        await update(ref(db, `orders/${CAFE_ID}/${id}`), { status: act });
-      } catch (error) {
-        button.disabled = false;
-        button.textContent = "Retry";
-      }
+    $("board").addEventListener("click",async e=>{
+      const b=e.target.closest("[data-act]"); if(!b||!fbReady) return;
+      const {act,id}=b.dataset; const old=b.textContent;
+      b.disabled=true; b.textContent="Updating…";
+      try{ await update(ref(db,`orders/${CAFE_ID}/${id}`),{status:act}); }
+      catch(err){ console.error(err); b.disabled=false; b.textContent="Retry"; }
     });
-
-    setInterval(() => {
-      document.querySelectorAll("[data-ts]").forEach((node) => {
-        node.textContent = timeAgo(Number(node.dataset.ts));
-      });
-    }, 30000);
-
-    /* ========== QR CODE SCRIPT START (delete this block to remove QR) ========== */
-    const qrDialog = $("qrDialog");
-    let qrMode = "menu";
-
-    function buildKitchenQrTarget() {
-      const base = new URL(window.location.href);
-      base.search = "";
-      base.hash = "";
-      if (qrMode === "kitchen") return new URL("kitchen.html", base).href;
-      return new URL("index.html", base).href;
-    }
-
-    function refreshKitchenQr() {
-      if (!qrDialog) return;
-      const target = buildKitchenQrTarget();
-      const service = new URL("https://api.qrserver.com/v1/create-qr-code/");
-      service.searchParams.set("size", "380x380");
-      service.searchParams.set("margin", "14");
-      service.searchParams.set("data", target);
-      $("qrImage").src = service.toString();
-      $("qrImageLink").href = service.toString();
-      $("qrTarget").textContent = target;
-    }
-
-    $("qrOpenBtn")?.addEventListener("click", () => {
-      if (!qrDialog) return;
-      qrMode = "menu";
-      qrDialog.querySelectorAll(".qr-tabs-k button").forEach((button) => {
-        button.classList.toggle("is-active", button.dataset.qr === "menu");
-      });
-      refreshKitchenQr();
-      qrDialog.showModal();
-    });
-
-    qrDialog?.querySelectorAll(".qr-tabs-k button").forEach((button) => {
-      button.addEventListener("click", () => {
-        qrMode = button.dataset.qr;
-        qrDialog.querySelectorAll(".qr-tabs-k button").forEach((entry) => {
-          entry.classList.toggle("is-active", entry === button);
-        });
-        refreshKitchenQr();
-      });
-    });
-
-    $("qrClose")?.addEventListener("click", () => qrDialog?.close());
-    qrDialog?.addEventListener("click", (event) => {
-      if (event.target === qrDialog) qrDialog.close();
-    });
-    /* ========== QR CODE SCRIPT END ========== */
-
-    if (sessionStorage.getItem(AUTH_KEY) === "1") unlock();
+    setInterval(()=>{ document.querySelectorAll("[data-ts]").forEach(n=>n.textContent=timeAgo(Number(n.dataset.ts))); },30000);
+    if(sessionStorage.getItem(AUTH_KEY)==="1") unlock();
   </script>
 </body>
 </html>
