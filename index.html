@@ -388,7 +388,7 @@
       const km = Math.max(0, Number(distanceKm) || 0);
       const fee = calculateDeliveryFee(km);
       if (fee === 0) return `✅ FREE delivery within ${FREE_DELIVERY_KM} km`;
-      return `🛵 Delivery charge: ${money(fee)} (${"₹"}${DELIVERY_CHARGE_PER_KM} per km above ${FREE_DELIVERY_KM} km)`;
+      return `🛵 Delivery charge: ${money(fee)} (₹${DELIVERY_CHARGE_PER_KM} per km above ${FREE_DELIVERY_KM} km)`;
     }
 
     function getItem(id) {
@@ -678,7 +678,7 @@
 
     /* ---------- Cart UI ---------- */
     function updateDeliverySummary() {
-      const { count, subtotal, distanceKm, deliveryFee, total } = cartTotals();
+      const { subtotal, distanceKm, deliveryFee, total } = cartTotals();
 
       if ($("sumSubtotal")) $("sumSubtotal").textContent = money(subtotal);
       if ($("sumDelivery")) $("sumDelivery").textContent = deliveryFee === 0 ? "FREE" : money(deliveryFee);
@@ -698,16 +698,6 @@
         btn.textContent = blocked
           ? `Add ${money(MIN_ORDER_AMOUNT - subtotal)} more to order`
           : "Place Order & Get Live ID →";
-      }
-
-      if (count > 0) {
-        if (subtotal < MIN_ORDER_AMOUNT) {
-          $("cartBarTotal").textContent = money(subtotal);
-          $("cartBarCount").textContent = `${count} ${count === 1 ? "item" : "items"} · Add ${money(MIN_ORDER_AMOUNT - subtotal)} more`;
-        } else {
-          $("cartBarTotal").textContent = money(total);
-          $("cartBarCount").textContent = `${count} ${count === 1 ? "item" : "items"} · incl. delivery`;
-        }
       }
     }
 
@@ -754,6 +744,13 @@
       const foot = $("cartFoot");
       const savedCustomer = loadSavedCustomer();
 
+      // Preserve whatever the customer has already typed
+      const curName = $("orderName") ? $("orderName").value : (savedCustomer.name || "");
+      const curPhone = $("orderPhone") ? $("orderPhone").value : (savedCustomer.phone || "");
+      const curAddress = $("orderAddress") ? $("orderAddress").value : (hostelParam || savedCustomer.address || "");
+      const curNote = $("orderNote") ? $("orderNote").value : "";
+      const curDistance = $("orderDistance") ? $("orderDistance").value : String(distanceKm);
+
       if (!cart.length) {
         const lastOrderId = localStorage.getItem(LAST_ORDER_KEY);
         body.innerHTML = `
@@ -797,12 +794,12 @@
           <div class="cart-field">
             <label for="orderName">Your Name *</label>
             <input id="orderName" type="text" maxlength="40"
-              placeholder="e.g. Rahul Sharma" value="${esc(savedCustomer.name || "")}" required>
+              placeholder="e.g. Rahul Sharma" value="${esc(curName)}" required>
           </div>
           <div class="cart-field">
             <label for="orderPhone">WhatsApp Phone Number *</label>
             <input id="orderPhone" type="tel" inputmode="numeric" maxlength="15"
-              placeholder="10-digit WhatsApp number" value="${esc(savedCustomer.phone || "")}" required>
+              placeholder="10-digit WhatsApp number" value="${esc(curPhone)}" required>
           </div>
         </div>
 
@@ -810,14 +807,14 @@
           <label for="orderAddress">Hostel / Block / Room / Drop Gate *</label>
           <input id="orderAddress" type="text" maxlength="100"
             placeholder="e.g. Boys Hostel B, Room 204 (Drop at Gate 2)"
-            value="${esc(hostelParam || savedCustomer.address || "")}" required>
+            value="${esc(curAddress)}" required>
         </div>
 
         <div class="cart-field">
           <label for="orderDistance">Distance from Ni8Bite (km) *</label>
           <div class="distance-row">
             <input id="orderDistance" type="number" min="0" max="50" step="0.1"
-              value="${esc(String(distanceKm))}" required>
+              value="${esc(curDistance)}" required>
             <div class="quick-km">
               <button type="button" data-km="1">1 km</button>
               <button type="button" data-km="2">2 km</button>
@@ -830,7 +827,7 @@
 
         <div class="cart-field">
           <label for="orderNote">Instructions for Chef / Rider (optional)</label>
-          <textarea id="orderNote" maxlength="120" placeholder="Call when outside gate, don't ring bell, extra spicy…"></textarea>
+          <textarea id="orderNote" maxlength="120" placeholder="Call when outside gate, don't ring bell, extra spicy…">${esc(curNote)}</textarea>
         </div>
 
         ${fbReady ? "" : `<p class="cart-warn">Firebase isn't connected yet. Add your Firebase keys to <code>firebase-config.js</code> for live kitchen sync.</p>`}
