@@ -1,8 +1,7 @@
-js
 export const firebaseConfig = {
   apiKey: "AIzaSyC4Y7Xn88JjgHMa2EP7OLfIhm0TL9aZ0aY",
   authDomain: "zorko-85d06.firebaseapp.com",
-  databaseURL: "https://zorko-85d06-default-rtdb.asia-southeast1.firebasestorage.app",
+  databaseURL: "https://zorko-85d06-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "zorko-85d06",
   storageBucket: "zorko-85d06.firebasestorage.app",
   messagingSenderId: "621023792052",
