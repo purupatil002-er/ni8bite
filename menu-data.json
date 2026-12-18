@@ -292,30 +292,6 @@
       "available": true
     },
     {
-      "id": "item-23",
-      "name": "Hot Coffee",
-      "description": "Freshly prepared hot coffee to keep your study sessions going.",
-      "price": 25,
-      "category": "Drinks",
-      "image": "images/images (25).jpeg",
-      "tag": "STUDY BOOSTER",
-      "badge": "Hot & refreshing",
-      "veg": true,
-      "available": false
-    },
-    {
-      "id": "item-24",
-      "name": "Bournvita (Hot)",
-      "description": "Warm, chocolaty Bournvita for a comforting late-night sip.",
-      "price": 39,
-      "category": "Drinks",
-      "image": "images/images (26).jpeg",
-      "tag": "COMFORT IN A CUP",
-      "badge": "Chocolate goodness",
-      "veg": true,
-      "available": false
-    },
-    {
       "id": "item-28",
       "name": "Magix",
       "description": " Crispy biscuits with refreshing orange flavour.\n",
@@ -350,6 +326,30 @@
       "badge": "Crunchy, creamy & delicious!",
       "veg": true,
       "available": true
+    },
+    {
+      "id": "item-23",
+      "name": "Hot Coffee",
+      "description": "Freshly prepared hot coffee to keep your study sessions going.",
+      "price": 25,
+      "category": "Drinks",
+      "image": "images/images (25).jpeg",
+      "tag": "STUDY BOOSTER",
+      "badge": "Hot & refreshing",
+      "veg": true,
+      "available": false
+    },
+    {
+      "id": "item-24",
+      "name": "Bournvita (Hot)",
+      "description": "Warm, chocolaty Bournvita for a comforting late-night sip.",
+      "price": 39,
+      "category": "Drinks",
+      "image": "images/images (26).jpeg",
+      "tag": "COMFORT IN A CUP",
+      "badge": "Chocolate goodness",
+      "veg": true,
+      "available": false
     },
     {
       "id": "item-25",
