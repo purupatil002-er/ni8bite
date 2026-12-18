@@ -160,6 +160,18 @@
       "available": true
     },
     {
+      "id": "item-29",
+      "name": "Crunchem Simply Salted ",
+      "description": "Crispy, crunchy biscuits with a delicious salted flavour.\n",
+      "price": 5,
+      "category": "Snacks",
+      "image": "images/download (5).jpeg",
+      "tag": " Classic Crunch",
+      "badge": "Simple, salty & satisfying!",
+      "veg": true,
+      "available": true
+    },
+    {
       "id": "item-13",
       "name": "Crunchem Masala Masti",
       "description": "Crunchy masala-flavoured snack for every little craving.",
@@ -348,18 +360,6 @@
       "image": "images/download (4).jpeg",
       "tag": "Orange Twist",
       "badge": "Sweet, tangy & crunchy!",
-      "veg": true,
-      "available": true
-    },
-    {
-      "id": "item-29",
-      "name": "Crunchem Simply Salted ",
-      "description": "Crispy, crunchy biscuits with a delicious salted flavour.\n",
-      "price": 5,
-      "category": "Snacks",
-      "image": "images/download (5).jpeg",
-      "tag": " Classic Crunch",
-      "badge": "Simple, salty & satisfying!",
       "veg": true,
       "available": true
     }
