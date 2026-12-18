@@ -145,7 +145,7 @@
       "tag": "FRESH BITE",
       "badge": "Light & tasty",
       "veg": true,
-      "available": false
+      "available": true
     },
     {
       "id": "item-12",
@@ -157,7 +157,7 @@
       "tag": "MELTY MAGIC",
       "badge": "Extra cheesy",
       "veg": true,
-      "available": false
+      "available": true
     },
     {
       "id": "item-13",
@@ -314,6 +314,42 @@
       "badge": "Everyday favourite",
       "veg": true,
       "available": false
+    },
+    {
+      "id": "item-26",
+      "name": "Bourbon ",
+      "description": "Chocolate biscuits with creamy chocolate filling.\n",
+      "price": 10,
+      "category": "Snacks",
+      "image": "images/download (2).jpeg",
+      "tag": " Choco Delight",
+      "badge": "Crunchy, creamy & delicious!",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-27",
+      "name": "Happy Happy",
+      "description": "Crispy chocolate biscuits with sweet cream.\n",
+      "price": 5,
+      "category": "Snacks",
+      "image": "images/download (3).jpeg",
+      "tag": "Sweet Treat",
+      "badge": ": Happiness in every bite!",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-28",
+      "name": "Magix",
+      "description": " Crispy biscuits with refreshing orange flavour.\n",
+      "price": 5,
+      "category": "Snacks",
+      "image": "images/download (4).jpeg",
+      "tag": "Orange Twist",
+      "badge": "Sweet, tangy & crunchy!",
+      "veg": true,
+      "available": true
     }
   ]
 }
