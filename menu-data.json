@@ -316,26 +316,14 @@
       "available": false
     },
     {
-      "id": "item-25",
-      "name": "Chai",
-      "description": "Freshly brewed Indian chai with aromatic tea leaves, milk and sugar.",
-      "price": 12,
-      "category": "Drinks",
-      "image": "images/images (28).jpeg",
-      "tag": "CHAI CLASSIC",
-      "badge": "Everyday favourite",
-      "veg": true,
-      "available": false
-    },
-    {
-      "id": "item-26",
-      "name": "Bourbon ",
-      "description": "Chocolate biscuits with creamy chocolate filling.\n",
-      "price": 10,
+      "id": "item-28",
+      "name": "Magix",
+      "description": " Crispy biscuits with refreshing orange flavour.\n",
+      "price": 5,
       "category": "Snacks",
-      "image": "images/download (2).jpeg",
-      "tag": " Choco Delight",
-      "badge": "Crunchy, creamy & delicious!",
+      "image": "images/download (4).jpeg",
+      "tag": "Orange Twist",
+      "badge": "Sweet, tangy & crunchy!",
       "veg": true,
       "available": true
     },
@@ -352,16 +340,28 @@
       "available": true
     },
     {
-      "id": "item-28",
-      "name": "Magix",
-      "description": " Crispy biscuits with refreshing orange flavour.\n",
-      "price": 5,
+      "id": "item-26",
+      "name": "Bourbon ",
+      "description": "Chocolate biscuits with creamy chocolate filling.\n",
+      "price": 10,
       "category": "Snacks",
-      "image": "images/download (4).jpeg",
-      "tag": "Orange Twist",
-      "badge": "Sweet, tangy & crunchy!",
+      "image": "images/download (2).jpeg",
+      "tag": " Choco Delight",
+      "badge": "Crunchy, creamy & delicious!",
       "veg": true,
       "available": true
+    },
+    {
+      "id": "item-25",
+      "name": "Chai",
+      "description": "Freshly brewed Indian chai with aromatic tea leaves, milk and sugar.",
+      "price": 12,
+      "category": "Drinks",
+      "image": "images/images (28).jpeg",
+      "tag": "CHAI CLASSIC",
+      "badge": "Everyday favourite",
+      "veg": true,
+      "available": false
     }
   ]
 }
