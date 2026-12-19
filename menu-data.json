@@ -121,7 +121,7 @@
       "tag": "CHEESE ATTACK",
       "badge": "Loaded with cheese",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-10",
