@@ -337,7 +337,7 @@
       "tag": "STUDY BOOSTER",
       "badge": "Hot & refreshing",
       "veg": true,
-      "available": false
+      "available": true
     },
     {
       "id": "item-24",
@@ -349,7 +349,7 @@
       "tag": "COMFORT IN A CUP",
       "badge": "Chocolate goodness",
       "veg": true,
-      "available": false
+      "available": true
     },
     {
       "id": "item-25",
@@ -361,7 +361,7 @@
       "tag": "CHAI CLASSIC",
       "badge": "Everyday favourite",
       "veg": true,
-      "available": false
+      "available": true
     }
   ]
 }
