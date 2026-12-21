@@ -280,18 +280,6 @@
       "available": true
     },
     {
-      "id": "item-21",
-      "name": "Crunchex Chilli Tadka",
-      "description": "Crunchy snack with a spicy chilli tadka flavour.",
-      "price": 10,
-      "category": "Snacks",
-      "image": "images/download (1).jpeg",
-      "tag": "CHILLI BLAST",
-      "badge": "Spicy crunch",
-      "veg": true,
-      "available": true
-    },
-    {
       "id": "item-22",
       "name": "Rumbles Pudina Twist",
       "description": "Refreshing crunchy snack with a minty pudina flavour.",
