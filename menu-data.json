@@ -304,6 +304,18 @@
       "available": true
     },
     {
+      "id": "Item-26",
+      "name": "Crunchex Chilli Tadka",
+      "description": "Crispy, crunchy potato sticks packed with a spicy chilli tadka flavour ",
+      "price": 10,
+      "category": "Snacks",
+      "image": "images/IMG_6195.jpeg",
+      "tag": "Spicy & Crunchy",
+      "badge": "A fiery crunch in every bite!",
+      "veg": true,
+      "available": true
+    },
+    {
       "id": "item-26",
       "name": "Bourbon ",
       "description": "Chocolate biscuits with creamy chocolate filling.\n",
