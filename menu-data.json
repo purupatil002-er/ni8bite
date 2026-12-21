@@ -256,6 +256,18 @@
       "available": true
     },
     {
+      "id": "item-31",
+      "name": "Farali Chevdo",
+      "description": "A delicious mix of crunchy farali ingredients with a perfect blend of traditional spices.\n\n",
+      "price": 5,
+      "category": "Snacks",
+      "image": "images/download (1)-1.jpeg",
+      "tag": "TRADITIONAL SPECIAL",
+      "badge": "Crunchy, Tasty & Perfect for Fasting!",
+      "veg": true,
+      "available": true
+    },
+    {
       "id": "item-20",
       "name": "Punjabi Tadka",
       "description": "A flavourful crunchy snack with Punjabi-style masala.",
@@ -288,6 +300,18 @@
       "image": "images/download.jpeg",
       "tag": "MINTY CRUNCH",
       "badge": "Chatpata taste",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "item-30",
+      "name": "Rumbles Hot Chilli",
+      "description": "Crispy, crunchy potato wafers with a bold and spicy hot chilli flavour.\n\n",
+      "price": 10,
+      "category": "Snacks",
+      "image": "images/Hot Chilli Rumbles Packaging Mockup (1).png",
+      "tag": " HOT & SPICY",
+      "badge": "Extra Crunch, Extra Spice! 🔥",
       "veg": true,
       "available": true
     },
