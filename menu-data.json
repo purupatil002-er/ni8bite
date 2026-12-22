@@ -145,7 +145,7 @@
       "tag": "FRESH BITE",
       "badge": "Light & tasty",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-12",
@@ -157,7 +157,7 @@
       "tag": "MELTY MAGIC",
       "badge": "Extra cheesy",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-29",
