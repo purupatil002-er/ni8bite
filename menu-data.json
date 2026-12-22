@@ -49,7 +49,7 @@
       "tag": "CHEESE LOVER",
       "badge": "Extra cheesy",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-04",
@@ -109,7 +109,7 @@
       "tag": "WAKE-UP SPICE",
       "badge": "For spice lovers",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-09",
