@@ -96,7 +96,7 @@
       "tag": "CRUNCH TIME",
       "badge": "Simply salted",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-08",
@@ -108,7 +108,7 @@
       "tag": "BEST SELLER ",
       "badge": "For spice lovers",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-09",
@@ -120,7 +120,7 @@
       "tag": "CHEESE ATTACK",
       "badge": "Loaded with cheese",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-10",
@@ -132,7 +132,7 @@
       "tag": "FIRE & CHEESE",
       "badge": "Spicy & cheesy",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-11",
