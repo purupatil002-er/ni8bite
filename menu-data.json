@@ -11,8 +11,7 @@
     "Maggies",
     "Fries",
     "Sandwiches",
-    "Snacks",
-    "Drinks"
+    "Snacks"
   ],
   "items": [
     {
@@ -336,42 +335,6 @@
       "image": "images/download (4).jpeg",
       "tag": "Orange Twist",
       "badge": "Sweet, tangy & crunchy!",
-      "veg": true,
-      "available": false
-    },
-    {
-      "id": "item-23",
-      "name": "Hot Coffee",
-      "description": "Freshly prepared hot coffee to keep your study sessions going.",
-      "price": 25,
-      "category": "Drinks",
-      "image": "images/images (25).jpeg",
-      "tag": "STUDY BOOSTER",
-      "badge": "Hot & refreshing",
-      "veg": true,
-      "available": false
-    },
-    {
-      "id": "item-24",
-      "name": "Bournvita (Hot)",
-      "description": "Warm, chocolaty Bournvita for a comforting late-night sip.",
-      "price": 39,
-      "category": "Drinks",
-      "image": "images/images (26).jpeg",
-      "tag": "COMFORT IN A CUP",
-      "badge": "Chocolate goodness",
-      "veg": true,
-      "available": false
-    },
-    {
-      "id": "item-25",
-      "name": "Chai",
-      "description": "Freshly brewed Indian chai with aromatic tea leaves, milk and sugar.",
-      "price": 12,
-      "category": "Drinks",
-      "image": "images/images (28).jpeg",
-      "tag": "CHAI CLASSIC",
-      "badge": "Everyday favourite",
       "veg": true,
       "available": false
     }
