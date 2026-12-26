@@ -228,7 +228,7 @@
       "tag": "MASALA MADNESS",
       "badge": "Desi flavour",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-18",
@@ -276,7 +276,7 @@
       "tag": "PUNJABI VIBES",
       "badge": "Masaledaar",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-22",
