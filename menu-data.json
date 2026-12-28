@@ -303,6 +303,18 @@
       "available": false
     },
     {
+      "id": "Item-25",
+      "name": "Crunchex Chilli Tadka",
+      "description": "Crispy, crunchy potato wafers with a bold and spicy hot chilli flavour.\n",
+      "price": 10,
+      "category": "Snacks",
+      "image": "images/IMG_6237.jpeg",
+      "tag": "SPICY CHILLI",
+      "badge": "Extra Crunch ",
+      "veg": true,
+      "available": false
+    },
+    {
       "id": "item-26",
       "name": "Bourbon ",
       "description": "Chocolate biscuits with creamy chocolate filling.\n",
