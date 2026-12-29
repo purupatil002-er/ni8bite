@@ -24,7 +24,7 @@
       "tag": "ALL-NIGHTER FUEL",
       "badge": "Ready in 2 minutes",
       "veg": true,
-      "available": false
+      "available": true
     },
     {
       "id": "item-02",
@@ -36,7 +36,7 @@
       "tag": "HEALTHY-ish CRAVING",
       "badge": "Veg loaded",
       "veg": true,
-      "available": false
+      "available": true
     },
     {
       "id": "item-03",
@@ -48,7 +48,7 @@
       "tag": "NI8BITE SPECIAL",
       "badge": "Extra cheesy",
       "veg": true,
-      "available": false
+      "available": true
     },
     {
       "id": "item-04",
@@ -60,7 +60,7 @@
       "tag": "NI8BITE SPECIAL",
       "badge": "Heavy & filling",
       "veg": true,
-      "available": false
+      "available": true
     },
     {
       "id": "item-05",
