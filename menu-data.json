@@ -18,13 +18,13 @@
       "id": "item-01",
       "name": "Classic Maggie",
       "description": "Hot, delicious masala Maggie made for your midnight cravings.",
-      "price": 29,
+      "price": 39,
       "category": "Maggies",
       "image": "images/images1.jpeg",
       "tag": "ALL-NIGHTER FUEL",
       "badge": "Ready in 2 minutes",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-02",
@@ -36,7 +36,7 @@
       "tag": "HEALTHY-ish CRAVING",
       "badge": "Veg loaded",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-03",
@@ -48,7 +48,7 @@
       "tag": "NI8BITE SPECIAL",
       "badge": "Extra cheesy",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-04",
@@ -60,7 +60,7 @@
       "tag": "NI8BITE SPECIAL",
       "badge": "Heavy & filling",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-05",
