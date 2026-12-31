@@ -11,7 +11,8 @@
     "Maggies",
     "Fries",
     "Sandwiches",
-    "Snacks"
+    "Snacks",
+    "Combos"
   ],
   "items": [
     {
@@ -347,6 +348,16 @@
       "image": "images/download (4).jpeg",
       "tag": "Orange Twist",
       "badge": "Sweet, tangy & crunchy!",
+      "veg": true,
+      "available": true
+    },
+    {
+      "id": "Combo 1 ",
+      "name": "Classic Maggi classic fries vegetable sandwich",
+      "price": 139,
+      "image": "images/Classic Combo.png",
+      "tag": "Ni8Bite Special",
+      "badge": "Best Combo for night owls ",
       "veg": true,
       "available": true
     }
