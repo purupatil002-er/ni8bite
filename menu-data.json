@@ -24,7 +24,7 @@
       "tag": "Ni8Bite Special",
       "badge": "Best Combo for night owls ",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "Combo 2 ",
@@ -35,7 +35,7 @@
       "tag": "Ni8Bite BestSeller",
       "badge": "Best for cheese lovers",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "Combo 3 ",
@@ -46,7 +46,7 @@
       "tag": "Best Selling",
       "badge": "Best for 31st December ",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-01",
@@ -58,7 +58,7 @@
       "tag": "ALL-NIGHTER FUEL",
       "badge": "Ready in 2 minutes",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-02",
@@ -70,7 +70,7 @@
       "tag": "HEALTHY-ish CRAVING",
       "badge": "Veg loaded",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-03",
@@ -82,7 +82,7 @@
       "tag": "NI8BITE SPECIAL",
       "badge": "Extra cheesy",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-04",
@@ -94,7 +94,7 @@
       "tag": "NI8BITE SPECIAL",
       "badge": "Heavy & filling",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-05",
@@ -106,7 +106,7 @@
       "tag": "SPICE ALERT",
       "badge": "Hot & spicy",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-06",
@@ -118,7 +118,7 @@
       "tag": "CHEESE OVERLOAD",
       "badge": "Extra cheesy",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-07",
@@ -130,7 +130,7 @@
       "tag": "CRUNCH TIME",
       "badge": "Simply salted",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-08",
@@ -142,7 +142,7 @@
       "tag": "BEST SELLER ",
       "badge": "For spice lovers",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-09",
@@ -154,7 +154,7 @@
       "tag": "CHEESE ATTACK",
       "badge": "Loaded with cheese",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-10",
@@ -166,7 +166,7 @@
       "tag": "FIRE & CHEESE",
       "badge": "Spicy & cheesy",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-11",
@@ -178,7 +178,7 @@
       "tag": "FRESH BITE",
       "badge": "Light & tasty",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-12",
@@ -190,7 +190,7 @@
       "tag": "MELTY MAGIC",
       "badge": "Extra cheesy",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-29",
@@ -202,7 +202,7 @@
       "tag": " Classic Crunch",
       "badge": "Simple, salty & satisfying!",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-13",
@@ -214,7 +214,7 @@
       "tag": "CRUNCH MODE",
       "badge": "Pocket friendly",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-14",
@@ -226,7 +226,7 @@
       "tag": "TOMATO BLAST",
       "badge": "Tangy & tasty",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-15",
@@ -238,7 +238,7 @@
       "tag": "CHATPATA MOOD",
       "badge": "Full of flavour",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-16",
@@ -250,7 +250,7 @@
       "tag": "TANGY ATTACK",
       "badge": "Tomato lovers",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-17",
@@ -262,7 +262,7 @@
       "tag": "MASALA MADNESS",
       "badge": "Desi flavour",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-18",
@@ -274,7 +274,7 @@
       "tag": "FUN CRUNCH",
       "badge": "Anytime snack",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-19",
@@ -286,7 +286,7 @@
       "tag": "DESI CRUNCH",
       "badge": "Crispy bites",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-31",
@@ -298,7 +298,7 @@
       "tag": "TRADITIONAL SPECIAL",
       "badge": "Crunchy, Tasty & Perfect for Fasting!",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-20",
@@ -310,7 +310,7 @@
       "tag": "PUNJABI VIBES",
       "badge": "Masaledaar",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-22",
@@ -322,7 +322,7 @@
       "tag": "MINTY CRUNCH",
       "badge": "Chatpata taste",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-30",
@@ -334,7 +334,7 @@
       "tag": " HOT & SPICY",
       "badge": "Extra Crunch, Extra Spice! 🔥",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "Item-25",
@@ -346,7 +346,7 @@
       "tag": "SPICY CHILLI",
       "badge": "Extra Crunch ",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-26",
@@ -358,7 +358,7 @@
       "tag": "Choco Delight",
       "badge": "Crunchy, creamy & delicious!",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-27",
@@ -370,7 +370,7 @@
       "tag": "Sweet Treat",
       "badge": "Happiness in every bite!",
       "veg": true,
-      "available": true
+      "available": false
     },
     {
       "id": "item-28",
@@ -382,7 +382,7 @@
       "tag": "Orange Twist",
       "badge": "Sweet, tangy & crunchy!",
       "veg": true,
-      "available": true
+      "available": false
     }
   ]
 }
