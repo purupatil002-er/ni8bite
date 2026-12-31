@@ -24,7 +24,7 @@
       "tag": "Ni8Bite Special",
       "badge": "Best Combo for night owls ",
       "veg": true,
-      "available": false
+      "available": true
     },
     {
       "id": "Combo 2 ",
@@ -35,7 +35,7 @@
       "tag": "Ni8Bite BestSeller",
       "badge": "Best for cheese lovers",
       "veg": true,
-      "available": false
+      "available": true
     },
     {
       "id": "Combo 3 ",
@@ -46,7 +46,7 @@
       "tag": "Best Selling",
       "badge": "Best for 31st December ",
       "veg": true,
-      "available": false
+      "available": true
     },
     {
       "id": "item-01",
