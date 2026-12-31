@@ -38,6 +38,17 @@
       "available": true
     },
     {
+      "id": "Combo 3 ",
+      "name": "Vegetable Maggi Peri Peri fries vegetable cheese sandwich",
+      "description": "A perfect treat for your hunger cravings! Enjoy flavourful Vegetable Maggi loaded with delicious veggies, crispy Peri Peri Fries bursting with spicy goodness, and a tasty Vegetable Cheese Sandwich filled with fresh veggies and melted cheese. A perfect mix of spice, crunch and cheesy happiness in every bite! 🔥🍜🍟�\n",
+      "price": 179,
+      "image": "images/IMG_6496.png",
+      "tag": "Best Selling",
+      "badge": "Best for 31st December ",
+      "veg": true,
+      "available": true
+    },
+    {
       "id": "item-01",
       "name": "Classic Maggie",
       "description": "Hot, delicious masala Maggie made for your midnight cravings.",
