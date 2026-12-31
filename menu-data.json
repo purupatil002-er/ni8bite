@@ -16,6 +16,17 @@
   ],
   "items": [
     {
+      "id": "Combo 1 ",
+      "name": "Classic Maggi classic fries vegetable sandwich",
+      "description": "Enjoy the perfect trio of happiness! Delicious Classic Maggi, crispy golden Classic Fries and a fresh, flavour-packed Vegetable Sandwich. A satisfying combination of taste, crunch and comfort — everything you crave in one combo! 🔥🍜🍟�\n",
+      "price": 139,
+      "image": "images/Classic Combo.png",
+      "tag": "Ni8Bite Special",
+      "badge": "Best Combo for night owls ",
+      "veg": true,
+      "available": true
+    },
+    {
       "id": "item-01",
       "name": "Classic Maggie",
       "description": "Hot, delicious masala Maggie made for your midnight cravings.",
@@ -348,16 +359,6 @@
       "image": "images/download (4).jpeg",
       "tag": "Orange Twist",
       "badge": "Sweet, tangy & crunchy!",
-      "veg": true,
-      "available": true
-    },
-    {
-      "id": "Combo 1 ",
-      "name": "Classic Maggi classic fries vegetable sandwich",
-      "price": 139,
-      "image": "images/Classic Combo.png",
-      "tag": "Ni8Bite Special",
-      "badge": "Best Combo for night owls ",
       "veg": true,
       "available": true
     }
